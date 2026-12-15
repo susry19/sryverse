@@ -512,6 +512,7 @@ export default function App() {
             <div className="fcol"><h5>Ürünler</h5>
               <a href="/skillmatch" onClick={e=>{e.preventDefault(); setPage('skillmatch')}}>SkillMatch AI</a>
               <a href="/estatematch" onClick={e=>{e.preventDefault(); setPage('estatematch')}}>EstateMatch AI</a>
+              <a href="https://memories.sryverse.com/tasarla" target="_blank" rel="noopener noreferrer">The Memory Book</a>
               <a href="#products" onClick={e=>{e.preventDefault(); go('#products')}}>Metraj AI <span style={{opacity:.5,fontSize:'.78em'}}>· yakında</span></a>
             </div>
             <div className="fcol"><h5>Şirket</h5>

@@ -10,6 +10,7 @@
 - **Deployed Products**:
   - **SkillMatch AI** - Recruitment intelligence platform
   - **EstateMatch AI** - Real estate portfolio & customer matching
+  - **The Memory Book** - Personalised digital guest book for events (separate app at memories.sryverse.com; showcased in `ProductShowcase` via `stories/MemoryStory.jsx`)
   - **Metraj AI** - AI quantity surveying (private beta)
 
 ---

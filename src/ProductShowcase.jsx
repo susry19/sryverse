@@ -4,6 +4,7 @@ import ShowcaseWeb from './ShowcaseWeb.jsx'
 import SkillStory from './stories/SkillStory.jsx'
 import EstateStory from './stories/EstateStory.jsx'
 import MetrajStory from './stories/MetrajStory.jsx'
+import MemoryStory, { MEMORY_URL } from './stories/MemoryStory.jsx'
 import './ProductShowcase.css'
 
 const PRODUCTS = [
@@ -26,6 +27,17 @@ const PRODUCTS = [
     page: 'estatematch',      // detay sayfası
     rgb: '56, 189, 248',      // camgöbeği
     Story: EstateStory,
+  },
+  {
+    key: 'memory',
+    name: 'The Memory Book',
+    category: 'Digital Guest Book',
+    desc: 'Nişan, düğün ve özel günler için kişiye özel dijital anı defteri — el yazısı, fotoğraf, video ve sesli mesaj; QR ile giriş.',
+    url: MEMORY_URL,
+    href: `${MEMORY_URL}/tasarla`,   // detay sayfası yok; kart doğrudan tasarım ekranına gider
+    cta: 'Defterini tasarla',
+    rgb: '236, 128, 156',     // gül
+    Story: MemoryStory,
   },
   {
     key: 'metraj',
@@ -85,6 +97,16 @@ function RailCard({ p, state, index, progress, onJump, onOpenPage }) {
         <p className="prcard__desc">{p.desc}</p>
         {p.soon ? (
           <span className="prcard__cta">Yakında <span>✦</span></span>
+        ) : p.href ? (
+          <a
+            className="prcard__cta prcard__cta--btn"
+            href={p.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={e => e.stopPropagation()}
+          >
+            {p.cta || 'Aç'} <span>→</span>
+          </a>
         ) : (
           <button
             type="button"

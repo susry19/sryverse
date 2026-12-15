@@ -26,6 +26,16 @@ Sistem emlak portföylerini analiz eder, müşteri ihtiyaçlarını yorumlar ve 
 EstateMatch AI; portföy yönetimi, akıllı müşteri eşleştirme, ilan içeriği üretimi, satış/kiralama takibi ve müşteri analizlerini tek platformda birleştirir.`,
   },
   {
+    id: 'memorybook',
+    label: 'The Memory Book nedir?',
+    keywords: ['memory book', 'memorybook', 'ani defteri', 'anı defteri', 'defter', 'nisan', 'nişan', 'dugun', 'düğün', 'kina', 'kına', 'dogum gunu', 'doğum günü', 'misafir', 'qr'],
+    answer: `The Memory Book, nişan, düğün, kına ve doğum günü gibi özel günler için hazırlanan kişiye özel dijital anı defteridir.
+
+Misafirler masadaki QR kodu telefonlarıyla okutur ya da etkinlikteki iPad'e kalemle yazar; el yazısı not, fotoğraf, video ve sesli mesaj bırakır. Uygulama indirmek gerekmez. Etkinlik sahibi tüm anıları parolayla girdiği albüm panelinde görür, PDF kitap ve yedek olarak indirir.
+
+Defterinizi memories.sryverse.com/tasarla adresinde kendiniz tasarlayabilirsiniz: konsept, isim, tarih ve defter rengi seçtikçe kapak canlı değişir. Tasarlamak ücretsizdir; defteri açmak için erişim kodu gerekir — kod için iletişim formundan ya da WhatsApp'tan bize ulaşabilirsiniz.`,
+  },
+  {
     id: 'metraj',
     label: 'Metraj AI ne zaman geliyor?',
     keywords: ['metraj', 'quantity surveying', 'mimari', 'insaat', 'inşaat'],

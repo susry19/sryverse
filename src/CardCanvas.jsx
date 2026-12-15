@@ -4,6 +4,7 @@ const PALETTES = {
   skill:   { p: 'rgba(29,200,120,', s: 'rgba(16,240,160,' },
   estate:  { p: 'rgba(29,130,220,', s: 'rgba(16,180,255,' },
   future:  { p: 'rgba(160,100,240,', s: 'rgba(200,150,255,' },
+  memory:  { p: 'rgba(214,96,128,', s: 'rgba(232,196,150,' },
   metraj:  { p: 'rgba(200,155,60,', s: 'rgba(232,196,120,' },
 }
 
@@ -15,7 +16,7 @@ export default function CardCanvas({ variant = 'skill' }) {
     const canvas = canvasRef.current
     if (!canvas) return
     const ctx = canvas.getContext('2d')
-    const pal = PALETTES[variant]
+    const pal = PALETTES[variant] || PALETTES.skill
     let W, H, animId
     let cmx = -999, cmy = -999, scmx = -999, scmy = -999
     let orbPh = Math.random() * Math.PI * 2, wt = 0
