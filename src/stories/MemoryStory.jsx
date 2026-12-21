@@ -123,6 +123,9 @@ export default function MemoryStory({ onDemo }) {
             <a className="pbtn pbtn--solid" href={DESIGN_URL} target="_blank" rel="noopener noreferrer">
               Defterini tasarla <span>→</span>
             </a>
+            <a className="pbtn pbtn--ghost" href={MEMORY_URL} target="_blank" rel="noopener noreferrer">
+              Memory Book sitesine git <span>↗</span>
+            </a>
             <button className="pbtn pbtn--ghost" onClick={onDemo}>
               İletişime geç <span>→</span>
             </button>

@@ -33,7 +33,7 @@ EstateMatch AI; portföy yönetimi, akıllı müşteri eşleştirme, ilan içeri
 
 Misafirler masadaki QR kodu telefonlarıyla okutur ya da etkinlikteki iPad'e kalemle yazar; el yazısı not, fotoğraf, video ve sesli mesaj bırakır. Uygulama indirmek gerekmez. Etkinlik sahibi tüm anıları parolayla girdiği albüm panelinde görür, PDF kitap ve yedek olarak indirir.
 
-Defterinizi memories.sryverse.com/tasarla adresinde kendiniz tasarlayabilirsiniz: konsept, isim, tarih ve defter rengi seçtikçe kapak canlı değişir. Tasarlamak ücretsizdir; defteri açmak için erişim kodu gerekir — kod için iletişim formundan ya da WhatsApp'tan bize ulaşabilirsiniz.`,
+The Memory Book'un kendi sitesi var: memories.sryverse.com — örnek etkinlikleri ve koleksiyonları orada görebilirsiniz. Defterinizi memories.sryverse.com/tasarla adresinde kendiniz tasarlayabilirsiniz: konsept, isim, tarih ve defter rengi seçtikçe kapak canlı değişir. Tasarlamak ücretsizdir; defteri açmak için erişim kodu gerekir — kod için iletişim formundan ya da WhatsApp'tan bize ulaşabilirsiniz.`,
   },
   {
     id: 'metraj',

@@ -41,6 +41,7 @@
 .nlink{text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:500;padding:.5rem 1rem;position:relative;transition:color .2s;letter-spacing:.01em}
 .nlink::after{content:'';position:absolute;bottom:2px;left:.95rem;right:.95rem;height:1px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
 .nlink:hover{color:var(--primary)}.nlink:hover::after{transform:scaleX(1)}
+.nlink--dis{white-space:nowrap}.nlink--dis span{font-size:.8em;opacity:.7}
 .nlink--cur{color:var(--primary)}.nlink--cur::after{transform:scaleX(1)}
 .hdr__act{margin-left:auto;display:flex;gap:.75rem;flex-shrink:0}
 .hbtn{font-size:.95rem;font-weight:500;font-family:var(--fn);padding:.72rem 1.5rem;border-radius:9px;text-decoration:none;cursor:pointer;border:none;transition:all .2s;white-space:nowrap}
@@ -326,6 +327,11 @@
   .hbtn{padding:.65rem 1.05rem;font-size:.88rem}
   .hdr__tag{display:none}
 }
+/* Menüye Memory Book eklenince tablet genişliğinde başlık taşmasın:
+   'Ürünleri Keşfet' menüdeki 'Ürünler' ile aynı yere gider, önce o gizlenir */
+@media(max-width:1500px){.hdr__act .hbtn--g{display:none}}
+@media(min-width:1101px) and (max-width:1300px){.hdr:not(.hdr--em) .hdr__nav{gap:0}.hdr:not(.hdr--em) .nlink{padding:.5rem .7rem;font-size:.9rem}.hdr:not(.hdr--em) .hdr__logo{margin-right:2rem}}
+@media(min-width:769px) and (max-width:960px){.hdr:not(.hdr--em) .hdr__act{display:none}.hdr:not(.hdr--em) .nlink{padding:.5rem .5rem;font-size:.86rem}}
 @media(max-width:1024px){.cgrid2{gap:3rem}.pgrid{grid-template-columns:1fr;max-width:560px;margin:0 auto}.method{grid-template-columns:1fr;gap:3rem}.method__stage{min-height:230px}.lticker__grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.cgrid2{grid-template-columns:1fr;gap:3.5rem}.footer__in{grid-template-columns:1fr;gap:3rem}.cgrid{grid-template-columns:repeat(2,1fr)}.iflow{flex-wrap:wrap;gap:1rem}.vpage__grid{grid-template-columns:1fr}}
 @media(max-width:768px){

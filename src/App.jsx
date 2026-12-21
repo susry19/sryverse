@@ -4,6 +4,7 @@ import Terminal from './Terminal.jsx'
 import SkillMatchPage from './SkillMatchPage.jsx'
 import EstateMatchPage from './EstateMatchPage.jsx'
 import EstateFeaturesPage from './EstateFeaturesPage.jsx'
+import { MEMORY_URL } from './stories/MemoryStory.jsx'
 import ProductShowcase from './ProductShowcase.jsx'
 import SiteAssistant from './SiteAssistant.jsx'
 import useRoute from './useRoute.js'
@@ -372,6 +373,10 @@ export default function App() {
             {page === 'estatematch'
               ? estateNav.map(n => <a key={n.label} href={n.target === 'features' ? '/estatematch/features' : n.target} className="nlink" onClick={e=>{e.preventDefault(); goInPage(n.target)}}>{n.label}</a>)
               : nav.map(n => <a key={n.label} href={n.target==='vision'?'/vizyon':n.target} className={`nlink${(n.target==='vision'&&page==='vision') ? ' nlink--cur' : ''}`} onClick={e=>{e.preventDefault(); go(n.target)}}>{n.label}</a>)}
+            {/* Memory Book ayrı bir sitedir; sayfa içi gezinmeye karışmaz */}
+            {page !== 'estatematch' && page !== 'estatematchFeatures' && (
+              <a href={MEMORY_URL} className="nlink nlink--dis" target="_blank" rel="noopener noreferrer" aria-label="Memory Book sitesi (yeni sekmede açılır)" onClick={()=>setMenuOpen(false)}>Memory Book <span aria-hidden="true">↗</span></a>
+            )}
           </nav>
           <div className="hdr__act">
             {page === 'estatematch' || page === 'estatematchFeatures' ? (
@@ -512,7 +517,7 @@ export default function App() {
             <div className="fcol"><h5>Ürünler</h5>
               <a href="/skillmatch" onClick={e=>{e.preventDefault(); setPage('skillmatch')}}>SkillMatch AI</a>
               <a href="/estatematch" onClick={e=>{e.preventDefault(); setPage('estatematch')}}>EstateMatch AI</a>
-              <a href="https://memories.sryverse.com/tasarla" target="_blank" rel="noopener noreferrer">The Memory Book</a>
+              <a href={MEMORY_URL} target="_blank" rel="noopener noreferrer">The Memory Book</a>
               <a href="#products" onClick={e=>{e.preventDefault(); go('#products')}}>Metraj AI <span style={{opacity:.5,fontSize:'.78em'}}>· yakında</span></a>
             </div>
             <div className="fcol"><h5>Şirket</h5>

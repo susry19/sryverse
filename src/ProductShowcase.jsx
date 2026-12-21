@@ -34,8 +34,8 @@ const PRODUCTS = [
     category: 'Digital Guest Book',
     desc: 'Nişan, düğün ve özel günler için kişiye özel dijital anı defteri — el yazısı, fotoğraf, video ve sesli mesaj; QR ile giriş.',
     url: MEMORY_URL,
-    href: `${MEMORY_URL}/tasarla`,   // detay sayfası yok; kart doğrudan tasarım ekranına gider
-    cta: 'Defterini tasarla',
+    href: MEMORY_URL,   // ayrı bir site; kart onun ana sayfasına gider
+    cta: 'Memory Book sitesine git',
     rgb: '236, 128, 156',     // gül
     Story: MemoryStory,
   },
