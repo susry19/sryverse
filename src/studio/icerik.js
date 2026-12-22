@@ -131,11 +131,9 @@ const tr = {
   iletisim: {
     baslik: 'Henüz var olmayan bir şeyi birlikte hayal edelim.', konu: 'Ne hakkında konuşalım?',
     konular: ['İş birliği', 'Kurumsal ürün demosu', 'Proje geliştirme', 'Yaratıcı teknoloji'],
-    ad: 'Adınız', eposta: 'E-posta', mesaj: 'Aklınızdaki şey', gonder: 'Gönder', gonderWa: 'WhatsApp’ta gönder', gidiyor: 'Gönderiliyor',
-    hata: { ad: 'Size nasıl hitap edelim? Adınızı yazın.', eposta: 'Geçerli bir e-posta yazın, örneğin ad@alan.com.', mesaj: 'Birkaç kelime de olsa yazın.' },
-    notWa: 'Mesajınız WhatsApp’ta hazır olarak açılır, siz gönderdiğinizde bize ulaşır. Bu sayfa bilgilerinizi saklamaz.',
-    not: 'Bilgileriniz yalnızca size dönmek için kullanılır.',
-    ok: 'Mesajınız bize ulaştı. Teşekkürler.', okWa: 'WhatsApp açıldı. Mesaj, orada gönder’e bastığınızda bize ulaşır. Açılmadıysa:', tekrar: 'WhatsApp’ı yeniden aç', kopya: 'Metni kopyala', kopyalandi: 'Kopyalandı',
+    ad: 'Adınız', eposta: 'E-posta', sirket: 'Şirket (varsa)', onay: 'Bilgilerimin bu mesaja dönüş yapılması amacıyla işlenmesini kabul ediyorum.', mesaj: 'Aklınızdaki şey', gonder: 'Gönder', gidiyor: 'Gönderiliyor',
+    hata: { ad: 'Size nasıl hitap edelim? Adınızı yazın.', eposta: 'Geçerli bir e-posta yazın, örneğin ad@alan.com.', mesaj: 'Birkaç kelime de olsa yazın.', onay: 'Size dönebilmemiz için onayınız gerekli.' },
+    ok: 'Mesajınız bize ulaştı. Teşekkürler.',
     err: 'Gönderilemedi. Yazdıklarınız duruyor; yeniden deneyin ya da WhatsApp’tan iletin.', direkt: 'Doğrudan yazmak isterseniz', selam: 'Merhaba SRYVERSE,', el: 'Auguste Rodin, El etüdü, yaklaşık 1895. The Met, CC0.',
   },
   kurumsal: {
@@ -261,11 +259,9 @@ const en = {
   iletisim: {
     baslik: 'Let’s imagine something that does not exist yet.', konu: 'What shall we talk about?',
     konular: ['Collaboration', 'Corporate product demo', 'Project development', 'Creative technology'],
-    ad: 'Your name', eposta: 'Email', mesaj: 'What you have in mind', gonder: 'Send', gonderWa: 'Send on WhatsApp', gidiyor: 'Sending',
-    hata: { ad: 'What should we call you? Please add your name.', eposta: 'Please enter a valid email, such as name@domain.com.', mesaj: 'Please write a few words.' },
-    notWa: 'Your message opens in WhatsApp, ready to go, and reaches us when you send it. This page does not store your details.',
-    not: 'We use your details only to reply to you.',
-    ok: 'Your message has reached us. Thank you.', okWa: 'WhatsApp is open. The message reaches us once you press send there. If it did not open:', tekrar: 'Open WhatsApp again', kopya: 'Copy the text', kopyalandi: 'Copied',
+    ad: 'Your name', eposta: 'Email', sirket: 'Company (if any)', onay: 'I agree to my details being processed so you can reply to this message.', mesaj: 'What you have in mind', gonder: 'Send', gidiyor: 'Sending',
+    hata: { ad: 'What should we call you? Please add your name.', eposta: 'Please enter a valid email, such as name@domain.com.', mesaj: 'Please write a few words.', onay: 'We need your consent to get back to you.' },
+    ok: 'Your message has reached us. Thank you.',
     err: 'It could not be sent. Your text is still here; try again or use WhatsApp.', direkt: 'Prefer to write directly?', selam: 'Hello SRYVERSE,', el: 'Auguste Rodin, Study of a hand, ca. 1895. The Met, CC0.',
   },
   kurumsal: {

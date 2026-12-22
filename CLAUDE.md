@@ -57,8 +57,9 @@ Avoid: robot heads, neon, purple-blue gradients, fake terminals, generic SaaS ca
 
 ## Contact form
 
-Set `VITE_CONTACT_ENDPOINT` to a URL that accepts a JSON POST with
-`konu, ad, eposta, mesaj, kaynak, dil`. Without it the form prepares a WhatsApp message and says so.
+Posts to `api/demo.js`, the same Vercel function as the SkillMatch demo form, with `kaynak: 'anasayfa'`, the topic in
+`urun`, and an optional company. `VITE_CONTACT_ENDPOINT` overrides the URL. Only `{ ok: true }` counts as sent; on failure
+the input stays and the same text is offered on WhatsApp.
 
 ## SkillMatch page (`src/SkillMatchPage.jsx`)
 

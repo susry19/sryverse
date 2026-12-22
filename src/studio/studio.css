@@ -48,9 +48,10 @@
 .ust--acik { color: var(--murekkep); }
 .ust::before { content: ''; position: absolute; inset: 0 0 -1.5rem; background: rgba(11, 19, 16, .84); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent); opacity: 0; transition: opacity .4s; pointer-events: none; }
 .ust--acik::before { background: rgba(228, 224, 213, .9); }
+.ust { pointer-events: none; } .ust__logo, .ust__nav, .ust__arac, .atla { pointer-events: auto; }
 .ust[data-ustte]::before { opacity: 1; }
 .ust__logo, .ust__nav, .ust__arac { transition: transform .6s var(--hiz), opacity .4s; }
-.ust[data-cekik]:not([data-acik], :focus-within) :is(.ust__logo, .ust__nav, .ust__arac) { transform: translateY(-5rem); opacity: 0; }
+.ust[data-cekik]:not([data-acik], :focus-within) :is(.ust__logo, .ust__nav, .ust__arac) { transform: translateY(-5rem); opacity: 0; pointer-events: none; }
 .ust[data-cekik]:not([data-acik], :focus-within)::before { opacity: 0; }
 .ust__logo { display: flex; align-items: center; gap: .7rem; text-decoration: none; font: 500 1.3rem/1 var(--serif); letter-spacing: .06em; margin-right: auto; position: relative; z-index: 2; }
 .ust__logo img { width: 38px; }
@@ -315,7 +316,7 @@ html:not(.mo) .sr__kagit > :is(.sr-soru, .sr-not, .sr-renk, .sr-cizgi, .sr-kod) 
 .form__iki { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
 .alan { display: grid; gap: .4rem; align-content: start; } .alan :is(input, textarea) { width: 100%; background: rgba(13, 15, 14, .6); color: inherit; border: 0; border-bottom: 1px solid rgba(243, 241, 234, .6); padding: .8rem .2rem; font: 400 1.125rem/1.4 var(--sans); border-radius: 0; resize: vertical; }
 .alan [aria-invalid=true] { border-color: #f0a893; } .alan__hata { color: #f6bba9; font-size: .95rem; }
-.form .dugme { justify-self: start; } .form__not { font-size: .9rem; opacity: .8; max-width: 34em; }
+.form .dugme { justify-self: start; } .form .form__onay { display: flex; gap: .8rem; align-items: flex-start; font-size: .95rem; line-height: 1.5; cursor: pointer; } .form .form__onay input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--bronz-acik); }
 .form__son:empty { display: none; } .form__son button { background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; padding: .4em; }
 .ile__kunye { position: relative; margin-top: clamp(3rem, 8vw, 8rem) !important; }
 .alt { background: #0d0f0e; padding: 4rem var(--kenar) 2rem; }
