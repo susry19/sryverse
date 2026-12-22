@@ -48,31 +48,16 @@ Sayfa kırılmaz — o sekmede animasyonlu bir yer tutucu görünür.
 
 # SkillMatch AI ekranları
 
-| Dosya | Ekran |
+SkillMatch sayfasının görselleri artık burada değil, `public/sk/` altında:
+
+| Klasör | İçerik |
 |---|---|
-| `skill-dashboard.png` | Genel Bakış — aktif pozisyonlar, günün programı, AI asistan |
-| `skill-workforce.png` | Kadro İhtiyaçları — FTE açığı, bütçe, aksiyon planı |
-| `skill-wizard.png` | Pozisyon Açma — 6 adımlı akış |
-| `skill-positions.png` | Pozisyon Yönetimi — açık kadrolar ve pipeline |
-| `skill-pool.png` | Aday Havuzu — yetkinlikler ve AI uyum oranı |
-| `skill-profile.png` | Aday Profili — özet, yetkinlik haritası, AI mesaj taslakları |
+| `sk/screens/` | Ürün ekranları (avif + webp, `-760` mobil boyutu) |
+| `sk/film/` | Tanıtım filmi, 8 kısa bölüm, posterler, ön görüşme sesi |
+| `sk/face/` | Portre yükseklik haritaları (Lee Perry-Smith taraması, CC BY 3.0) |
+| `sk/og.jpg` | Sosyal medya paylaşım görseli |
 
-Sıra ve açıklamalar `src/SkillMatchPage.jsx` içindeki `SCREENS` dizisinde.
-
-## ⚠️ Bu görsellerde gerçek kişisel veri var
-
-`skill-pool.png` ve `skill-profile.png` içinde **gerçek görünen aday
-isimleri, e-posta adresleri ve telefon numaraları** bulunuyor:
-
-- Aday havuzunda tam ad + gmail adresleri (10+ kişi)
-- Aday profilinde ad, e-posta ve cep telefonu birlikte
-
-Bu sayfa yayına gidecek. Yayın öncesi bu iki görseli demo veriyle
-yeniden alman ya da kişisel alanları bulanıklaştırman gerekiyor —
-istersen bulanıklaştırmayı ben yapabilirim.
-
-Diğer dört ekranda kişisel veri görünmüyor.
-
-## Optimizasyon
-
-1600px genişlik, 200 renkli palet: 1.37 MB → 667 KB.
+Ekranların adı, alt metni ve "gerçek ekran / temsili gösterim" etiketi
+`src/skill/bits.jsx` içindeki `SHOTS` listesindedir. Yeni ekran eklerken yalnızca
+demo verisi kullanın; gerçek aday adı, e-posta veya telefon içeren görsel koymayın.
+Otomasyonlar ve Setup Center için henüz ekran yok.

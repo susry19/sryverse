@@ -65,7 +65,7 @@ Key utility classes:
 **Page States**:
 1. `page === 'home'` → Homepage with hero, products, methodology, use cases
 2. `page === 'vision'` → Vision & Mission page (separate dark theme)
-3. `page === 'skillmatch'` → SkillMatch 3D interactive page
+3. `page === 'skillmatch'` → SkillMatch product experience (lazy loaded, TR/EN)
 4. `page === 'estatematch'` → EstateMatch 3D interactive page
 
 **Header**: Fixed, sticky navigation with logo, menu (responsive burger), CTAs
@@ -101,15 +101,21 @@ Simulates a system boot terminal with:
 - Used in ProductCard component for visual polish
 - Renders inside `.pcard` elements
 
-#### 4. **SkillMatchPage.jsx** (3D Interactive Page)
-Full-page Three.js scene for SkillMatch product:
-- **3D Network**: 16 floating nodes with connecting lines
-- **Mouse Interaction**: Rotation based on mouse movement
-- **Lighting**: Ambient + directional + point lights (green glow)
-- **Dark Theme**: Custom background
+#### 4. **SkillMatchPage.jsx** (Product Experience)
+Lazy-loaded page; its sections live in `src/skill/`:
+- `opening.jsx` (hero, hiring journey), `intelligence.jsx` (matching, assistant, voice), `operations.jsx` (decision, enterprise, automation), `closing.jsx` (product tour, film, trust/plans, demo form)
+- `Portrait.jsx`: line portrait on a 2D canvas, no WebGL. Falls back to a static image
+- `data.js`: fictional candidates and the matching demo. No live data is ever read
+- `bits.jsx`: `SHOTS` with honesty tags (`real`, `rep`, `demo`, `dev`). Every visual must carry the right one
+- `skill.css`: page tokens (Deep Forest `#102619`, Pearl `#E9EDE5`, Gold `#B9966A`) and Source Serif 4
+- Text uses `useL()` → `L('Türkçe', 'English')`. Each scene sits in its own `ErrorBoundary`
+- Pinned scroll only from 768px up, and never with reduced motion
+- `skillmatch.html` is a second Vite entry so `/skillmatch` has its own meta/OG tags (rewrite in `vercel.json`)
+
+**Demo form** posts to `api/demo.js` (Vercel function, sends via Resend). Required env: `RESEND_API_KEY`, `DEMO_TO_EMAIL`, `DEMO_FROM_EMAIL`. Without them it returns 503 and the form tells the visitor the request was not sent.
 
 #### 5. **EstateMatchPage.jsx** (3D Interactive Page)
-Parallel implementation to SkillMatchPage for EstateMatch product
+Three.js interactive page for the EstateMatch product
 
 ---
 
