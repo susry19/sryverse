@@ -64,13 +64,19 @@ the input stays and the same text is offered on WhatsApp.
 ## SkillMatch page (`src/SkillMatchPage.jsx`)
 
 Lazy-loaded page; its sections live in `src/skill/`:
-- `opening.jsx` (hero, hiring journey), `intelligence.jsx` (matching, assistant, voice), `operations.jsx` (decision, enterprise, automation), `closing.jsx` (product tour, film, trust/plans, demo form)
+- Order is a narrative, keep it: human, beyond the CV, philosophy, what SkillMatch is, a new way to recruit, product tour, responsible intelligence, research to reality, film, demo, plans/FAQ. No product screen appears before the tour
+- `opening.jsx` (first three chapters, one act), `idea.jsx` (definition, comparison, matching demo, hiring journey), `tour.jsx` (product tour, nine modules in `MOD`), `closing.jsx` (responsible AI, research, film, demo form, plans/FAQ)
+- `intelligence.jsx` and `operations.jsx` hold the interactive demos that the tour embeds
+- `Lines.jsx`: one 2D canvas behind the first act. The same 104 lines are portrait, CV rings, opportunity network, then strands. Geometry is read from `data-iz` / `data-kisi` / `data-beceri` / `data-firsat` elements
+- The portrait is a metaphor. Never present it as face or appearance analysis
+- `closing.jsx > Research`: only verified facts. Do not add an institution, year or publication that the owner has not confirmed
+- `turAc(id)` in `bits.jsx` opens the tour on a module
 - `Portrait.jsx`: line portrait on a 2D canvas, no WebGL. Falls back to a static image
 - `data.js`: fictional candidates and the matching demo. No live data is ever read
 - `bits.jsx`: `SHOTS` with honesty tags (`real`, `rep`, `demo`, `dev`). Every visual must carry the right one
 - `skill.css`: page tokens (Deep Forest `#102619`, Pearl `#E9EDE5`, Gold `#B9966A`) and Source Serif 4
 - Text uses `useL()` → `L('Türkçe', 'English')`. Each scene sits in its own `ErrorBoundary`
-- Pinned scroll only from 768px up, and never with reduced motion
+- No pinned scenes. All text is visible without canvas, observer or animation
 - `skillmatch.html` is a second Vite entry so `/skillmatch` has its own meta/OG tags (rewrite in `vercel.json`)
 
 **Demo form** posts to `api/demo.js` (Vercel function, sends via Resend). Required env: `RESEND_API_KEY`, `DEMO_TO_EMAIL`, `DEMO_FROM_EMAIL`. Without them it returns 503 and the form tells the visitor the request was not sent.

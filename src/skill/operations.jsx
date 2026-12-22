@@ -13,12 +13,7 @@ export function Decision() {
   const sec = k => { setAi(k); setKar(null); setNed('') }
   const r = eslestir(a, p), notlar = puan[a.id] || {}
   return (
-    <section className="sk-sec sk-ivory" aria-labelledby="sk-d-h">
-      <div className="sk-w">
-        <div className="sk-head">
-          <h2 id="sk-d-h">{L(<>Sistem gösterir.<br /><em>İnsan karar verir.</em></>, <>The system shows.<br /><em>People decide.</em></>)}</h2>
-          <p className="sk-lead">{L('Eşleşme yalnızca yetkinlik, deneyim ve pozisyon gereksinimlerinden hesaplanır. Ad, cinsiyet ve fotoğraf değerlendirmeye girmez. Hiçbir aday otomatik elenmez veya işe alınmaz.', 'Matching uses only skills, experience and position requirements. Name, gender and photo are never scored. No candidate is rejected or hired automatically.')}</p>
-        </div>
+    <div>
         <div className="sk-dc">
           <div className="sk-dc__t">
             <div role="tablist" className="sk-tabs" aria-label={L('Karar merkezi görünümleri', 'Decision center views')}>{sek.map((x, k) => <button key={x} id={`sk-dt${k}`} role="tab" type="button" aria-controls="sk-dp" aria-selected={k === s} tabIndex={k === s ? 0 : -1} onKeyDown={okTusu(4, s, setS)} onClick={() => setS(k)}>{x}</button>)}</div>
@@ -43,8 +38,7 @@ export function Decision() {
             <small>{L('Gerekçe yazılmadan karar düğmeleri açılmaz.', 'Decision buttons stay locked until you write a reason.')}</small>
           </div>
         </div>
-      </div>
-    </section>)
+    </div>)
 }
 
 /* ── Sahne F: kurumsal yapı ── */
@@ -87,12 +81,7 @@ export function Enterprise() {
   const yol = dis ? [[L('Talep', 'Request'), L('kadro planından', 'from the plan')], [L('Departman Müdürü', 'Department Manager'), L('ilk onay', 'first approval')], [L('Finans (FC)', 'Finance (FC)'), L('bütçe kontrolü', 'budget check')], [L('Genel Müdür', 'General Manager'), L('nihai onay', 'final approval')], [L('İK', 'HR'), L('pozisyonu açar', 'opens the position')]]
     : [[L('Talep', 'Request'), L('kadro planından', 'from the plan')], [L('Departman Müdürü', 'Department Manager'), L('ilk onay', 'first approval')], [L('İK', 'HR'), L('pozisyonu açar', 'opens the position')]]
   return (
-    <section id="cozumler" className="sk-sec sk-pearl" aria-labelledby="sk-e-h">
-      <div className="sk-w">
-        <div className="sk-head">
-          <h2 id="sk-e-h">{L(<>Tek grup, çok lokasyon,<br /><em>net sınırlar.</em></>, <>One group, many sites,<br /><em>clear boundaries.</em></>)}</h2>
-          <p className="sk-lead">{L('Yapıda gezinin, ardından rolü değiştirin. Kapsam dışındaki kayıtlar kapanır.', 'Walk through the structure, then change the role. Records outside its scope close.')}</p>
-        </div>
+    <div>
         <div className="sk-org">
           <div className="sk-org__r"><div className="sk-tabs" role="group" aria-label={L('Rol', 'Role')}>{rol_.map((r, k) => <button type="button" key={k} aria-pressed={k === rol} onClick={() => rolSec(k)}>{r[0]}</button>)}</div><p aria-live="polite">{rol_[rol][1]}</p><Tag kind="demo" /></div>
           <div className="sk-org__g" ref={kap}>
@@ -108,8 +97,7 @@ export function Enterprise() {
           <div><h3>{L('Onay yolu bütçeye göre değişir.', 'The approval path follows the budget.')}</h3><div className="sk-tabs" role="group" aria-label={L('Bütçe durumu', 'Budget status')}><button type="button" aria-pressed={!dis} onClick={() => setDis(false)}>{L('Bütçe içi', 'In budget')}</button><button type="button" aria-pressed={dis} onClick={() => setDis(true)}>{L('Bütçe dışı', 'Out of budget')}</button></div></div>
           <ol key={String(dis)}>{yol.map((a, i) => <li key={a[0]} style={{ '--i': i }}><b>{a[0]}</b><span>{a[1]}</span></li>)}</ol>
         </div>
-      </div>
-    </section>)
+    </div>)
 }
 
 /* ── Sahne G: otomasyon ── */
@@ -130,14 +118,8 @@ export function Automation() {
     return () => clearInterval(z)
   }, [k, gor, tur])
   return (
-    <section className="sk-sec sk-forest" aria-labelledby="sk-g-h">
-      <div className="sk-w" ref={ref}>
-        <div className="sk-head">
-          <h2 id="sk-g-h">{L(<>Tekrar eden adımlar<br /><em>kendiliğinden ilerler.</em></>, <>Repeated steps<br /><em>move on their own.</em></>)}</h2>
-          <p className="sk-lead">{L('Bir akış seçin ve ilerleyişini izleyin. Karar gerektiren her noktada akış durur ve bir insanı bekler.', 'Choose a flow and follow it. Wherever a decision is needed, it stops and waits for a person.')}</p>
-        </div>
+    <div ref={ref}>
         <div className="sk-au__t"><div role="tablist" className="sk-tabs" aria-label={L('Otomasyon örnekleri', 'Automation examples')}>{A.map((a, i) => <button key={i} role="tab" type="button" aria-selected={i === k} tabIndex={i === k ? 0 : -1} onKeyDown={okTusu(3, k, setK)} onClick={() => setK(i)}>{a[0]}</button>)}</div><button type="button" className="sk-link" onClick={() => setTur(x => x + 1)}>{L('Yeniden oynat', 'Replay')}</button><Tag kind="rep" on="dark" /></div>
         <ol className="sk-au" style={{ '--n': Math.max(0, n) / 3 }}>{A[k][1].map((m, i) => <li key={k + '-' + i} className={i === n ? 'is-now' : i < n ? 'is-done' : ''}><span>{T[i]}</span><p>{m}</p></li>)}</ol>
-      </div>
-    </section>)
+    </div>)
 }

@@ -3,13 +3,15 @@ import { usePageSeo, usePageSchema } from './pageParts.jsx'
 import ErrorBoundary from './ErrorBoundary.jsx'
 import { LangCtx } from './skill/lang.js'
 import { Lightbox } from './skill/bits.jsx'
-import { Hero, Journey } from './skill/opening.jsx'
-import { Match, Assistant, Voice } from './skill/intelligence.jsx'
-import { Decision, Enterprise, Automation } from './skill/operations.jsx'
-import { Showcase, Film, Trust, Demo } from './skill/closing.jsx'
+import { Opening } from './skill/opening.jsx'
+import { What, NewWay } from './skill/idea.jsx'
+import { Tour } from './skill/tour.jsx'
+import { Responsible, Research, Film, Demo, Details } from './skill/closing.jsx'
 import './skill/skill.css'
 
 /* SkillMatch ürün sayfası. Üst menü, alt bilgi ve asistan App kabuğundan gelir.
+   Anlatım sırası: insan, özgeçmişin ötesi, felsefe, SkillMatch nedir, yeni bakış, ürün,
+   sorumlu zekâ, araştırmadan gerçeğe, film, demo. Ürün ekranı ilk kez Tour'da görünür.
    WebGL kullanılmaz; her sahne kendi hata sınırındadır, biri düşerse diğerleri ayakta kalır. */
 const SEO = {
   tr: ['SkillMatch | AI Yetenek Zekâsı ve İşe Alım Operasyonları Platformu', 'Kadro planından işe girişe kadar işe alım operasyonlarını, gerekçeli aday eşleştirmeyi ve insan odaklı kararları tek platformda birleştirin.'],
@@ -23,7 +25,7 @@ export default function SkillMatchPage({ lang = 'tr' }) {
   return (
     <LangCtx.Provider value={lang}>
       <main className="sk"><Lightbox>
-        {[Hero, Journey, Match, Assistant, Voice, Decision, Enterprise, Automation, Showcase, Film, Trust, Demo].map((S, i) => <ErrorBoundary key={i}><S /></ErrorBoundary>)}
+        {[Opening, What, NewWay, Tour, Responsible, Research, Film, Demo, Details].map((S, i) => <ErrorBoundary key={i}><S /></ErrorBoundary>)}
       </Lightbox></main>
     </LangCtx.Provider>)
 }

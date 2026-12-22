@@ -81,6 +81,7 @@ export default function UrunKabugu({ page, setPage }) {
   ]
 
   const skNav = [
+    { label: T('Yaklaşımımız', 'Our Approach'), target: 'yaklasim' },
     { label: 'Platform', target: 'platform' },
     { label: 'AI Intelligence', target: 'intelligence' },
     { label: T('Çözümler', 'Solutions'), target: 'cozumler' },

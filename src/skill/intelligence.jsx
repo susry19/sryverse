@@ -30,10 +30,10 @@ export function Match() {
   }, [r, p, dil])
   const kullanilan = new Set([...r.var_.map(q => r.kanit[q]), ...(r.yil ? [0] : [])])
   return (
-    <section id="intelligence" className="sk-sec sk-pearl" aria-labelledby="sk-m-h">
+    <div id="intelligence" className="sk-es sk-pearl">
       <div className="sk-w">
         <div className="sk-head">
-          <h2 id="sk-m-h">{L(<>Skor adayın değil,<br /><em>ilişkinin.</em></>, <>The score belongs<br /><em>to the relationship.</em></>)}</h2>
+          <h3 className="sk-h">{L(<>Skor adayın değil,<br /><em>ilişkinin.</em></>, <>The score belongs<br /><em>to the relationship.</em></>)}</h3>
           <p className="sk-lead">{L('Aynı insan bir pozisyonda zayıf, başka birinde güçlü olabilir. Bir aday ve bir pozisyon seçin; dayanakların nasıl yer değiştirdiğini izleyin.', 'The same person can be weak for one role and strong for another. Pick a candidate and a position, then watch the evidence shift.')}</p>
         </div>
         <div className="sk-lab" ref={gorRef}>
@@ -81,7 +81,7 @@ export function Match() {
           </div>
         </div>
       </div>
-    </section>)
+    </div>)
 }
 
 /* ── Sahne C: AI Asistan ── */
@@ -103,11 +103,8 @@ export function Assistant() {
   const sor = k => { if (yaz) return; setIs(''); setLog(x => [...x.slice(-3), { k }]); setYaz(true); zm.current = setTimeout(() => setYaz(false), azHareket() ? 0 : 850) }
   const mx = Math.max(...KADRO.map(x => x[1]))
   return (
-    <section className="sk-sec sk-forest" aria-labelledby="sk-a-h">
-      <div className="sk-w sk-as">
+    <div className="sk-as">
         <div>
-          <h2 id="sk-a-h">{L(<>Veriyi aramayın.<br /><em>Sorun.</em></>, <>Stop searching<br />for data. <em>Ask.</em></>)}</h2>
-          <p className="sk-lead">{L('Asistan yalnızca yetkiniz kapsamındaki kayıtlarla yanıt verir. Bir işlem gerekiyorsa önce sizden onay ister.', 'The assistant answers only from records within your permissions. If an action is needed, it asks for your approval first.')}</p>
           <ul className="sk-qs">{Q.map((q, k) => <li key={k}><button type="button" onClick={() => sor(k)} disabled={yaz}>{q.s}</button></li>)}</ul>
           <Tag kind="demo" on="dark" />
         </div>
@@ -133,8 +130,7 @@ export function Assistant() {
           </div>
           <p className="sk-chat__f">{L('Başka bir örnek soru seçin. Bu demo canlı verilere bağlanmaz.', 'Pick another sample question. This demo never touches live data.')}</p>
         </div>
-      </div>
-    </section>)
+    </div>)
 }
 
 /* ── Sahne D: sesli ön görüşme ── */
@@ -193,12 +189,8 @@ export function Voice() {
   const suan = mod === 'hazir' ? null : S.filter(s => t >= s.b).pop()
   const bitti = mod === 'bitti'
   return (
-    <section className="sk-sec sk-deep sk-vo" aria-labelledby="sk-v-h">
-      <div className="sk-w">
-        <div className="sk-head">
-          <h2 id="sk-v-h">{L(<>İlk görüşme,<br /><em>bir konuşma kadar doğal.</em></>, <>A first interview,<br /><em>as natural as talking.</em></>)}</h2>
-          <div><Tag kind="dev" on="dark" /><p className="sk-lead">{L('Sesli AI ön görüşme henüz yayında değil. Aşağıdaki kayıt, üzerinde çalıştığımız deneyimin temsili bir örneğidir.', 'AI voice pre-interviews are not live yet. The recording below illustrates the experience we are building.')}</p></div>
-        </div>
+    <div className="sk-vo">
+        <div className="sk-vo__n"><Tag kind="dev" on="dark" /><p className="sk-lead">{L('Sesli AI ön görüşme henüz yayında değil. Aşağıdaki kayıt, üzerinde çalıştığımız deneyimin temsili bir örneğidir.', 'AI voice pre-interviews are not live yet. The recording below illustrates the experience we are building.')}</p></div>
         <div className={`sk-call${akiyor ? ' is-on' : ''}`} data-k={suan?.k}>
           <div className="sk-call__p sk-call__p--ai"><i aria-hidden="true" /><b>SkillMatch AI</b><small>{L('Sesli asistan', 'Voice assistant')}</small></div>
           <canvas ref={cnv} aria-hidden="true" />
@@ -222,6 +214,5 @@ export function Voice() {
             <p>{bitti ? L('Aday 8 yıl steward deneyimi ve gece vardiyası geçmişi belirtti. Kimyasal dozajlama konuşulmadı; yüz yüze görüşmede sorulması önerilir. İlerletme kararı İK’dadır.', 'The candidate reported 8 years as a steward and night shift history. Chemical dosing was not discussed; ask about it in person. Moving forward is HR’s decision.') : L('Özet, görüşme bitince burada oluşur.', 'The summary appears here when the call ends.')}</p></div>
         </div>
         <audio ref={ses} src="/sk/film/ongorusme.m4a" preload="none" onEnded={() => { saat.current = SURE; setMod('bitti') }} />
-      </div>
-    </section>)
+    </div>)
 }
