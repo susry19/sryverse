@@ -359,6 +359,7 @@ export default function App() {
   const [skLang, setSkLang] = useSkillLang(sk)
   const T = (tr, en) => (sk && skLang === 'en' ? en : tr)
   const skNav = [
+    {label:T('Yaklaşımımız','Our Approach'),      target:'yaklasim'},
     {label:T('Platform','Platform'),              target:'platform'},
     {label:T('AI Intelligence','AI Intelligence'), target:'intelligence'},
     {label:T('Çözümler','Solutions'),             target:'cozumler'},

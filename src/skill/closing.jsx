@@ -2,45 +2,53 @@ import { useEffect, useRef, useState } from 'react'
 import { useL } from './lang.js'
 import ErrorBoundary from '../ErrorBoundary.jsx'
 import Portrait from './Portrait.jsx'
-import { Shot, Rise, skGo } from './bits.jsx'
+import { skGo } from './bits.jsx'
 
-/* ── Ürün vitrini ──
-   Yeni ekran eklemek: görseli public/sk/screens/<id>.webp|.avif (+ -760) olarak koyup
-   bits.jsx > SHOTS'a boyutunu yazın, ardından ilgili modülün s alanına <id> verin.
-   s boşsa modül "ekran demo görüşmesinde gösterilir" der; uydurma ekran çizilmez. */
-const MOD = L => [
-  ['dashboard', L('Dashboard', 'Dashboard'), L('Bekleyen aday, açık kadro, pipeline ve günün öncelikli işi.', 'Waiting candidates, open headcount, pipeline and today’s priorities.')],
-  ['disc', L('Aday 360', 'Candidate 360'), L('Testler, başvurular, notlar ve mülakatlar tek profilde.', 'Tests, applications, notes and interviews in a single profile.')],
-  ['karar', L('Karar Merkezi', 'Decision Center'), L('Ön elemeden karara beş adım. Her skorun gerekçesi yazılı.', 'Five steps from screening to decision. Every score has a written reason.')],
-  ['plan', L('Mülakat Yönetimi', 'Interview Management'), L('Pozisyona özel sorular, görüşmeci notu ve sesle yazma.', 'Position-specific questions, interviewer notes and dictation.')],
-  ['asistan', L('AI Assistant', 'AI Assistant'), L('Yetki kapsamında yanıt, istenince hazır rapor.', 'Answers within your permissions, and reports on request.')],
-  ['kadro', L('Pozisyon ve Kadro Yönetimi', 'Position and Workforce Management'), L('Plan, mevcut ve açık kadro. Satırdan ilana tek adım.', 'Planned, current and open headcount. One step from row to job post.')],
-  ['', L('Otomasyonlar', 'Automations'), L('Tetikleyici, koşul ve işlemle ilerleyen işe alım akışları.', 'Hiring flows driven by triggers, conditions and actions.')],
-  ['rapor', L('Rapor Kitaplığı', 'Report Library'), L('Boyutu ve ölçüyü seçin, rapor sorunuza göre şekillensin.', 'Choose a dimension and a measure; the report follows your question.')],
-  ['', L('Setup Center', 'Setup Center'), L('Organizasyon, rol ve süreç ayarlarının yönetildiği kurulum alanı.', 'Where organisation, roles and processes are configured.')],
-  ['havuz', L('Aday Havuzu', 'Candidate Pool'), L('Filtre kurmadan, kendi cümlenizle arayın.', 'Search in your own words, no filters required.')],
-]
-export function Showcase() {
-  const L = useL(), M = MOD(L), ray = useRef(null), [i, setI] = useState(0)
-  const git = k => { const r = ray.current, e = r.children[Math.max(0, Math.min(M.length - 1, k))]; r.scrollTo({ left: e.offsetLeft - r.children[0].offsetLeft, behavior: 'smooth' }) }
-  const olc = () => { const r = ray.current, sol = r.scrollLeft, u = [...r.children].map(e => Math.abs(e.offsetLeft - r.children[0].offsetLeft - sol)); let k = u.indexOf(Math.min(...u)); if (sol + r.clientWidth >= r.scrollWidth - 4) k = M.length - 1; setI(k) }
+/* ── Sorumlu zekâ ── */
+export function Responsible() {
+  const L = useL()
+  const G = [
+    [L('Gerekçesi olmayan puan yok', 'No score without a reason'), L('Her eşleşmenin özgeçmişteki dayanağı yanında yazar. Bulunamayan bilgi olumsuz sayılmaz, “doğrulanacak” olarak işaretlenir.', 'Every match shows its evidence from the CV. Missing information is not held against the person; it is marked “to be verified”.')],
+    [L('Yalnızca iş için gereken', 'Only what the job requires'), L('Eşleştirme deneyime, yetkinliğe ve pozisyonun gereksinimlerine bakar. Ad, cinsiyet ve fotoğraf değerlendirmeye girmez.', 'Matching looks at experience, skills and the requirements of the position. Name, gender and photo are never part of it.')],
+    [L('Son söz ekibinizde', 'Your team has the last word'), L('Hiçbir aday kendiliğinden elenmez veya işe alınmaz. İlerletme, bekletme ve teklif kararını bir insan verir.', 'No candidate is rejected or hired automatically. A person decides to advance, hold or make an offer.')],
+    [L('Kişisel veriye saygı', 'Respect for personal data'), L('Ad, telefon ve e-posta yapay zekâya gönderilmeden önce maskelenir. Her organizasyonun verisi ayrı tutulur.', 'Name, phone and email are masked before anything reaches the AI. Each organisation’s data is kept separate.')],
+    [L('Herkes kendi alanında', 'Everyone within their scope'), L('Kimin hangi kaydı göreceğini rolü belirler. Asistan da aynı sınırın içinde kalır; onay adımları kayda geçer.', 'Roles decide who sees which record. The assistant stays within the same limits, and approval steps are recorded.')],
+  ]
   return (
-    <section id="tur" className="sk-sec sk-deep sk-tur" aria-labelledby="sk-t-h">
-      <div className="sk-w sk-tur__h">
-        <h2 id="sk-t-h">{L(<>Ürünün içinde<br /><em>dolaşın.</em></>, <>Walk around<br /><em>inside the product.</em></>)}</h2>
-        <div className="sk-tur__n"><button type="button" onClick={() => git(i - 1)} disabled={i === 0} aria-label={L('Önceki modül', 'Previous module')}><Ok y={-1} /></button><button type="button" onClick={() => git(i + 1)} disabled={i === M.length - 1} aria-label={L('Sonraki modül', 'Next module')}><Ok y={1} /></button></div>
-      </div>
-      <div className="sk-w"><nav className="sk-tur__i" aria-label={L('Modüller', 'Modules')}>{M.map((m, k) => <button type="button" key={m[1]} aria-current={k === i ? 'true' : undefined} onClick={() => git(k)}>{m[1]}</button>)}</nav></div>
-      <div className="sk-ray" ref={ray} onScroll={olc} tabIndex={0} role="region" aria-label={L('Ürün ekranları', 'Product screens')}>
-        {M.map(([s, ad, m]) => (
-          <article key={ad} className="sk-mod">
-            <div className="sk-mod__s">{s ? <Shot id={s} alt={`SkillMatch ${ad}`} tagOn="dark" sizes="(max-width: 767px) 86vw, 64vw" /> : <div className="sk-mod__b"><p>{L('Bu modülün ekranını demo görüşmesinde canlı gösteriyoruz.', 'We show this module live during the demo call.')}</p><a href="#demo" className="sk-link" onClick={e => { e.preventDefault(); skGo('demo') }}>{L('Demo talep et', 'Request a demo')}</a></div>}</div>
-            <h3>{ad}</h3><p>{m}</p>
-          </article>))}
+    <section id="guven" className="sk-so sk-deep" aria-labelledby="sk-so-h">
+      <svg className="sk-so__c" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        {Array.from({ length: 46 }, (_, i) => { const y = 8 + i * 5.4, z = 130 + (i - 22.5) * 0.9; return <path key={i} d={`M0 ${y}C420 ${y} 620 ${z.toFixed(1)} 1012 ${z.toFixed(1)}`} /> })}
+        <circle cx="1040" cy="130" r="11" /><path className="is-a" d="M1052 130C1180 130 1240 78 1440 70" /><path className="is-k" d="M1052 130C1180 130 1240 186 1440 194" />
+      </svg>
+      <div className="sk-w sk-so__g">
+        <div><h2 id="sk-so-h">{L(<>Teknoloji destekler.<br /><em>İnsan karar verir.</em></>, <>Technology supports.<br /><em>People decide.</em></>)}</h2>
+          <p className="sk-lead">{L('Bu sayfadaki portre bir metafordur. SkillMatch yüzü veya dış görünüşü analiz etmez; insanı yaptığı iş ve bildikleriyle ele alır.', 'The portrait on this page is a metaphor. SkillMatch does not analyse faces or appearance; it considers people through their work and what they know.')}</p></div>
+        <dl>{G.map(g => <div key={g[0]}><dt>{g[0]}</dt><dd>{g[1]}</dd></div>)}</dl>
       </div>
     </section>)
 }
-const Ok = ({ y }) => <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d={y > 0 ? 'M4 12h16M14 6l6 6-6 6' : 'M20 12H4M10 6l-6 6 6 6'} /></svg>
+
+/* ── Araştırmadan gerçeğe ──
+   Buraya yalnızca doğrulanmış bilgi yazılır. Araştırmanın yapıldığı kurum, tez/yayın adı veya
+   tarih netleştiğinde ilk maddeye eklenebilir; o zamana kadar uydurma ayrıntı konmaz. */
+export function Research() {
+  const L = useL()
+  const Y = [
+    [L('Araştırma', 'Research'), L('SkillMatch bir özellik listesinden değil, bir araştırma sorusundan doğdu: İnsanların yetkinlikleri ile organizasyonların ihtiyaçları, açıklanabilir bir biçimde nasıl buluşturulur?', 'SkillMatch began not with a feature list but with a research question: how can people’s skills and an organisation’s needs be brought together in a way that can be explained?')],
+    [L('Mühendislik', 'Engineering'), L('Soru, SRYVERSE’ün çalışma disipliniyle ele alındı. Önce işe alımın gerçek akışı gözlemlendi ve modellendi, ardından tekrar eden adımlar otomasyona, karar anları insana bırakıldı.', 'The question was taken up with SRYVERSE’s way of working. The real flow of hiring was observed and modelled first; then repeated steps went to automation, and moments of decision stayed with people.')],
+    [L('Ürün', 'Product'), L('Bugün kadro planından işe girişe uzanan, çalışan bir platform. Sesli ön görüşme gibi yeni yetenekler ise geliştirilmeye devam ediyor ve yayına alınmadan tamamlanmış gibi sunulmuyor.', 'Today it is a working platform that runs from workforce plan to onboarding. New abilities such as voice pre-interviews are still in development, and are not presented as finished before they are.')],
+  ]
+  return (
+    <section id="arastirma" className="sk-ar sk-ivory" aria-labelledby="sk-ar-h">
+      <div className="sk-w">
+        <h2 id="sk-ar-h">{L(<>Bir araştırma sorusundan, <em>çalışan bir ürüne.</em></>, <>From a research question <em>to a working product.</em></>)}</h2>
+        <svg className="sk-ar__c" viewBox="0 0 1360 200" preserveAspectRatio="none" aria-hidden="true">
+          {Array.from({ length: 24 }, (_, i) => { let d = ''; for (let x = 0; x <= 1360; x += 17) { const k = Math.min(1, Math.max(0, (x - 180) / 760)), z = 1 - k * k * (3 - 2 * k); d += `${x ? 'L' : 'M'}${x} ${(16 + i * 7.3 + z * (Math.sin(x * 0.011 + i * 1.9) * 34 + Math.sin(x * 0.023 + i * 0.7) * 22) * (0.5 + ((i * 7) % 5) / 7)).toFixed(1)}` } return <path key={i} d={d} className={i === 11 ? 'is-a' : ''} vectorEffect="non-scaling-stroke" /> })}
+        </svg>
+        <ol>{Y.map(y => <li key={y[0]}><h3>{y[0]}</h3><p>{y[1]}</p></li>)}</ol>
+      </div>
+    </section>)
+}
 
 /* ── Tanıtım filmi ── Bölümler ayrı dosyadır; ziyaretçi seçmeden hiçbir video indirilmez. */
 const FILM = L => [
@@ -55,39 +63,32 @@ const FILM = L => [
   ['rapor', '0:28', L('Raporlama ve asistan', 'Reporting and assistant')],
 ]
 export function Film() {
-  const L = useL(), F = FILM(L), [i, setI] = useState(0), [oyna, setOyna] = useState(false), [hata, setHata] = useState(false), v = useRef(null)
-  const sec = k => { setHata(false); setI(k); setOyna(true) }
-  const [id, , ad] = F[i]
-  useEffect(() => { if (oyna) v.current?.focus({ preventScroll: true }) }, [oyna, i])
+  const L = useL(), F = FILM(L), [i, setI] = useState(-1), [hata, setHata] = useState(false), v = useRef(null), dug = useRef(null), sahne = useRef(null)
+  const ac = k => { setHata(false); setI(k); const r = sahne.current.getBoundingClientRect(); if (r.top < -40 || r.top > 160) sahne.current.scrollIntoView({ block: 'start' }) }
+  const kapat = () => { setI(-1); setTimeout(() => dug.current?.focus(), 30) }
+  useEffect(() => { if (i >= 0) v.current?.focus({ preventScroll: true }) }, [i])
   return (
-    <section className="sk-sec sk-deep sk-film" aria-labelledby="sk-f-h">
-      <div className="sk-w">
-        <h2 id="sk-f-h">{L(<>Dört buçuk dakikada <em>bütün hikâye.</em></>, <>The whole story <em>in four and a half minutes.</em></>)}</h2>
-        <div className="sk-film__g">
-          <div className="sk-film__v">
-            {oyna && !hata ? <video ref={v} key={id} src={`/sk/film/${id}.mp4`} poster={`/sk/film/${id}.webp`} controls autoPlay playsInline onError={() => setHata(true)} aria-label={ad} />
-              : <button type="button" onClick={() => { setHata(false); setOyna(true) }} aria-label={L(`${ad}, sesli oynat`, `${ad}, play with sound`)}>
-                <img src={`/sk/film/${id}.webp`} srcSet={`/sk/film/${id}-640.webp 640w, /sk/film/${id}.webp 1280w`} sizes="(max-width: 1023px) 94vw, 62vw" width="1280" height="720" alt="" loading="lazy" />
-                <span><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" /></svg>{hata ? L('Oynatılamadı, yeniden dene', 'Could not play, try again') : L('Sesli oynat', 'Play with sound')}</span>
-              </button>}
-          </div>
-          <ol>{F.map((f, k) => <li key={f[0]}><button type="button" aria-current={k === i ? 'true' : undefined} onClick={() => sec(k)}><span>{f[2]}</span><time>{f[1]}</time></button></li>)}</ol>
-        </div>
-        <p className="sk-small">{L('Film Türkçedir. Filmdeki kişiler ve veriler kurgusaldır.', 'The film is in Turkish. People and data shown are fictional.')}</p>
+    <section id="film" className="sk-fi" aria-labelledby="sk-f-h">
+      <div className="sk-fi__s" ref={sahne}>
+        <img className="sk-fi__a" src="/sk/film/afis.webp" srcSet="/sk/film/afis-900.webp 900w, /sk/film/afis.webp 2400w" sizes="100vw" width="2400" height="1350" alt="" loading="lazy" />
+        {i >= 0 && !hata ? (
+          <div className="sk-fi__v"><video ref={v} key={F[i][0]} src={`/sk/film/${F[i][0]}.mp4`} poster={`/sk/film/${F[i][0]}.webp`} controls autoPlay playsInline onError={() => setHata(true)} aria-label={F[i][2]} /><button type="button" onClick={kapat}>{L('Afişe dön', 'Back to poster')}</button></div>
+        ) : (
+          <div className="sk-w sk-fi__t">
+            <h2 id="sk-f-h">{L(<>Potansiyeli <em>görme sanatı</em></>, <>The art of <em>finding potential</em></>)}</h2>
+            <p>{L('Bir işe alım ihtiyacının doğuşundan ilk iş gününe uzanan bir SkillMatch filmi.', 'A SkillMatch film, from the first sign of a need to someone’s first day.')}</p>
+            <button type="button" ref={dug} className="sk-fi__o" onClick={() => ac(0)}><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></i><span>{hata ? L('Oynatılamadı, yeniden deneyin', 'Could not play, try again') : L('Filmi izle', 'Watch the film')}<small>{L('Sesli, Türkçe', 'With sound, in Turkish')} · {F[0][1]}</small></span></button>
+          </div>)}
       </div>
+      <div className="sk-w sk-fi__b"><h3>{L('Filmden sahneler', 'Scenes from the film')}</h3>
+        <ul>{F.slice(1).map((f, k) => <li key={f[0]}><button type="button" aria-current={i === k + 1 ? 'true' : undefined} onClick={() => ac(k + 1)}>{f[2]}</button></li>)}</ul>
+        <p className="sk-small">{L('Filmdeki kişiler ve veriler kurgusaldır.', 'People and data in the film are fictional.')}</p></div>
     </section>)
 }
 
-/* ── Güven, ölçek, sorular ── */
-export function Trust() {
+/* ── Paketler ve sorular ── */
+export function Details() {
   const L = useL()
-  const G = [
-    [L('Veri ayrımı', 'Data separation'), L('Her organizasyonun verisi birbirinden izole tutulur.', 'Each organisation’s data is kept isolated from the others.')],
-    [L('Maskeleme', 'Masking'), L('Ad, telefon ve e-posta gibi kişisel bilgiler yapay zekâya gönderilmeden önce maskelenir.', 'Personal details such as name, phone and email are masked before anything reaches the AI.')],
-    [L('Yetkilendirme', 'Permissions'), L('Kimin hangi lokasyonu ve kaydı göreceğini rol belirler. Asistan da aynı kapsamla sınırlıdır.', 'Roles decide who sees which site and record. The assistant is bound by the same scope.')],
-    [L('Denetim izi', 'Audit trail'), L('Onay adımları bir kişiye atanır, her karar kayda geçer.', 'Approval steps are assigned to a person and every decision is recorded.')],
-    [L('İnsan kontrolü', 'Human control'), L('Öneriler gerekçeleriyle gelir. İlerletme, bekletme ve teklif kararı ekibinizdedir.', 'Suggestions come with reasons. Advancing, holding and offering stay with your team.')],
-  ]
   const P = [
     ['Starter', L('Tek lokasyon', 'Single site'), L('5 kullanıcı, 10 aktif pozisyon, ayda 250 CV analizi', '5 users, 10 active positions, 250 CV analyses a month')],
     ['Professional', L('Çok lokasyonlu ekipler', 'Multi-site teams'), L('20 kullanıcı, 5 lokasyon, sınırsız pozisyon, ayda 2.000 CV analizi', '20 users, 5 sites, unlimited positions, 2,000 CV analyses a month')],
@@ -100,12 +101,8 @@ export function Trust() {
     [L('Pilot süreç nasıl işliyor?', 'How does a pilot work?'), L('Kadro planlama ve işe alım akışınızı birlikte inceler, sınırlı sayıda pozisyonla başlarız. Aktarım, eğitim ve uyarlamayı biz yürütürüz.', 'We review your planning and hiring flow together, then start with a limited number of positions. We handle import, training and setup.')],
   ]
   return (
-    <section className="sk-sec sk-ivory" aria-labelledby="sk-tr-h">
+    <section className="sk-sec sk-ivory" aria-label={L('Paketler ve sorular', 'Plans and questions')}>
       <div className="sk-w">
-        <div className="sk-tr">
-          <h2 id="sk-tr-h">{L(<>Güven, yapının<br /><em>içinde.</em></>, <>Trust is<br /><em>built in.</em></>)}</h2>
-          <dl>{G.map(g => <Rise key={g[0]} className="sk-tr__r"><dt>{g[0]}</dt><dd>{g[1]}</dd></Rise>)}</dl>
-        </div>
         <div className="sk-pl"><h3>{L('Ekibiniz neredeyse, oradan başlayın.', 'Start from where your team is.')}</h3>
           <ul>{P.map(p => <li key={p[0]}><b>{p[0]}</b><span>{p[1]}</span><p>{p[2]}</p></li>)}</ul>
           <a className="sk-link" href="#demo" onClick={e => { e.preventDefault(); skGo('demo') }}>{L('Kapsamı birlikte belirleyelim', 'Let’s define the scope together')}</a></div>
@@ -159,8 +156,9 @@ export function Demo() {
     <section id="demo" className="sk-demo sk-deep" aria-labelledby="sk-dm-h">
       <div className="sk-w sk-demo__g">
         <div className="sk-demo__l">
-          <h2 id="sk-dm-h">{L(<>Doğru fırsat,<br /><em>doğru soruyla başlar.</em></>, <>The right opportunity<br /><em>starts with a question.</em></>)}</h2>
-          <p className="sk-lead">{L('Sürecinizi anlatın, SkillMatch’i kendi senaryonuz üzerinde birlikte açalım.', 'Tell us about your process and we will open SkillMatch on your own scenario.')}</p>
+          <h2 id="sk-dm-h">{L(<>SkillMatch ile <em>tanışın.</em></>, <>Discover <em>SkillMatch.</em></>)}</h2>
+          <p className="sk-lead">{L('Nasıl işe aldığınızı anlatın. SkillMatch’i sizin senaryonuz üzerinden birlikte inceleyelim.', 'Tell us how you hire. We will walk through SkillMatch together on your own scenario.')}</p>
+          <p className="sk-demo__w">{L('Yazışmayı tercih ederseniz', 'If you would rather write')}: <a className="sk-link" href="https://wa.me/905315178170" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
           <div className="sk-demo__p"><ErrorBoundary><Portrait flat={duz} cx={0.22} cxM={0.5} size={0.96} sizeM={0.96} ilk={1} /></ErrorBoundary></div>
         </div>
         {d === 'ok' ? <div className="sk-form sk-form--ok" ref={sonuc} tabIndex={-1} role="status"><h3>{L('Talebiniz bize ulaştı.', 'We received your request.')}</h3><p>{L(`Teşekkürler ${f.ad}. ${f.eposta} adresinden size döneceğiz.`, `Thank you, ${f.ad}. We will reply to ${f.eposta}.`)}</p></div> : (
