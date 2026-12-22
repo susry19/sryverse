@@ -1,21 +1,19 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
-import { usePageSeo } from './pageParts.jsx'
-import SkillMatchPage from './SkillMatchPage.jsx'
+import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react'
+import ErrorBoundary from './ErrorBoundary.jsx'
+import { useSkillLang } from './skill/lang.js'
+import { skGo } from './skill/bits.jsx'
 import EstateMatchPage from './EstateMatchPage.jsx'
 import EstateFeaturesPage from './EstateFeaturesPage.jsx'
 import SiteAssistant from './SiteAssistant.jsx'
+import { yol } from './useRoute.js'
 import { MEMORY_URL } from './studio/baglantilar.js'
 import './App.css'
 
 /* Ürün sayfalarının kabuğu: başlık, alt bilgi ve yüzen asistan.
-   Ürün sayfalarının kendisi değişmemiştir; yalnızca menüleri yeni siteye bağlanır. */
+   SkillMatch iki dillidir (skill/lang.js) ve menüsü sayfanın kendi bölümlerine gider. */
 const FONTLAR = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap'
 
-// EstateMatch sayfaları kendi başlığını kurar; SkillMatch'inki yoktu
-function SkillMatchSeo() {
-  usePageSeo({ title: 'SkillMatch AI | İşe alım zekâsı | SRYVERSE', description: 'Kadro ihtiyacından ilk iş gününe kadar bütün işe alım sürecini tek yerde tutan, yetenekleri anlamlarıyla eşleştiren platform.', path: '/skillmatch' })
-  return null
-}
+const SkillMatchPage = lazy(() => import('./SkillMatchPage.jsx'))
 
 export default function UrunKabugu({ page, setPage }) {
   const [scrollY, setScrollY] = useState(0)
@@ -57,7 +55,13 @@ export default function UrunKabugu({ page, setPage }) {
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prevOverflow }
   }, [menuOpen])
 
-  const git = useCallback((sayfa, hash = '') => (e) => { e?.preventDefault?.(); setMenuOpen(false); setPage(sayfa, { hash }) }, [setPage])
+  const sk = page === 'skillmatch'
+  const [skLang, setSkLang] = useSkillLang(sk)
+  const dil = sk && skLang === 'en' ? 'en' : 'tr'
+  const T = (tr, en) => (dil === 'en' ? en : tr)
+  const adres = (sayfa, hash = '') => yol(sayfa, dil) + hash
+
+  const git = useCallback((sayfa, hash = '') => (e) => { e?.preventDefault?.(); setMenuOpen(false); setPage(sayfa, { hash, dil }) }, [setPage, dil])
   const goDemo = useCallback((e) => git('home', '#contact')(e), [git])
   const estate = page === 'estatematch' || page === 'estatematchFeatures'
 
@@ -76,6 +80,19 @@ export default function UrunKabugu({ page, setPage }) {
     { label: 'İletişim',        target: '#iletisim' },
   ]
 
+  const skNav = [
+    { label: 'Platform', target: 'platform' },
+    { label: 'AI Intelligence', target: 'intelligence' },
+    { label: T('Çözümler', 'Solutions'), target: 'cozumler' },
+    { label: T('Ürün Turu', 'Product Tour'), target: 'tur' },
+  ]
+  const skGit = (id) => (e) => { e.preventDefault(); setMenuOpen(false); requestAnimationFrame(() => skGo(id)) }
+  const skDil = (
+    <span className="hdr__lang" role="group" aria-label={T('Dil', 'Language')}>
+      {['tr', 'en'].map(l => <button key={l} type="button" lang={l} aria-label={l === 'tr' ? 'Türkçe' : 'English'} aria-pressed={skLang === l} onClick={() => setSkLang(l)}>{l.toUpperCase()}</button>)}
+    </span>)
+  const skDemo = <a href="#demo" className="hbtn hbtn--s" onClick={skGit('demo')}>{T('Demo Talep Et', 'Request a Demo')}</a>
+
   const goInPage = useCallback((target) => {
     setMenuOpen(false)
     if (target === 'features') { setPage('estatematchFeatures'); return }
@@ -92,23 +109,24 @@ export default function UrunKabugu({ page, setPage }) {
 
   return (
     <div className="site">
-      <header className={`hdr${scrollY > 30 ? ' hdr--solid' : ''}${page === 'skillmatch' ? ' hdr--dark' : ''}${estate ? ' hdr--em' : ''}`}>
+      <header className={`hdr${scrollY > 30 ? ' hdr--solid' : ''}${sk ? ' hdr--dark hdr--sk' : ''}${estate ? ' hdr--em' : ''}`}>
         <div className="hdr__in">
-          <a href="/" className="hdr__logo" onClick={git('home')}>
-            <img src={page === 'skillmatch' ? '/sryverse-badge-white.png' : '/sryverse-badge.png'} alt="SRYVERSE" className="hdr__badge" />
+          <a href={adres('home')} className="hdr__logo" onClick={git('home')}>
+            <img src={sk ? '/sryverse-badge-white.png' : '/sryverse-badge.png'} alt="SRYVERSE" className="hdr__badge" />
             <span className="hdr__wordwrap">
               <span className="hdr__word">SRYVERSE</span>
               <span className="hdr__tag" lang="en">Creative Technology Studio</span>
             </span>
           </a>
           <nav ref={navRef} id="site-nav" className={`hdr__nav${menuOpen ? ' hdr__nav--open' : ''}`} aria-label="Site gezinmesi">
-            {page === 'estatematch'
+            {sk
+              ? <>{skNav.map(n => <a key={n.target} href={`#${n.target}`} className="nlink" onClick={skGit(n.target)}>{n.label}</a>)}<a href={adres('home', '#studio')} className="nlink" onClick={git('home', '#studio')}>Studio</a><div className="hdr__mob">{skDil}{skDemo}</div></>
+              : page === 'estatematch'
               ? estateNav.map(n => <a key={n.label} href={n.target} className="nlink" onClick={e => { e.preventDefault(); goInPage(n.target) }}>{n.label}</a>)
               : nav.map(n => <a key={n.label} href={n.href} className="nlink" onClick={git(n.page, n.hash)}>{n.label}</a>)}
           </nav>
           <div className="hdr__act">
-            {!estate && <a href="/#work" className="hbtn hbtn--g" onClick={git('home', '#work')}>Diğer ürünler</a>}
-            <a href="/#contact" className="hbtn hbtn--s" onClick={goDemo}>Demo Planla →</a>
+            {sk ? <>{skDil}{skDemo}</> : <a href="/#contact" className="hbtn hbtn--s" onClick={goDemo}>Demo Planla →</a>}
           </div>
           <button ref={burgerRef} className={`burger${menuOpen ? ' burger--x' : ''}`} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Menüyü kapat' : 'Menü'} aria-expanded={menuOpen} aria-controls="site-nav">
             <span/><span/><span/>
@@ -116,12 +134,15 @@ export default function UrunKabugu({ page, setPage }) {
         </div>
       </header>
 
-      {page === 'skillmatch' && <SkillMatchSeo />}
-      {page === 'skillmatch' ? <SkillMatchPage goBack={git('home')} onDemo={goDemo} />
+      {sk
+        ? <ErrorBoundary fallback={<main className="sk-fall"><h1>{T('Her insan, doğru fırsatı hak eder.', 'Every person deserves the right opportunity.')}</h1><p>{T('Sayfa yüklenemedi. Yenileyebilir veya bize doğrudan yazabilirsiniz.', 'The page could not load. Refresh, or write to us directly.')}</p><a className="hbtn hbtn--s" href="https://wa.me/905315178170" target="_blank" rel="noopener noreferrer">WhatsApp</a></main>}>
+            <Suspense fallback={<main className="sk-fall" aria-busy="true" />}><SkillMatchPage lang={skLang} /></Suspense>
+          </ErrorBoundary>
         : page === 'estatematch' ? <EstateMatchPage goBack={git('home')} onFeatures={git('estatematchFeatures')} onDemo={goDemo} />
         : <EstateFeaturesPage goBack={git('estatematch')} onDemo={goDemo} />}
 
-      <SiteAssistant />
+      {/* Asistanın içeriği Türkçedir; İngilizce görünümde gösterilmez */}
+      {dil === 'tr' && <SiteAssistant />}
 
       <footer className="footer">
         <div className="wrap footer__in">
@@ -130,28 +151,28 @@ export default function UrunKabugu({ page, setPage }) {
               <img src="/sryverse-badge-white.png" alt="SRYVERSE" className="footer__badge"/>
               <span className="footer__word">SRYVERSE</span>
             </div>
-            <p className="footer__tag">Anlamı olan teknoloji. Ruhu olan tasarımlar.</p>
+            <p className="footer__tag">{T('Anlamı olan teknoloji. Ruhu olan tasarımlar.', 'Technology with purpose. Design with soul.')}</p>
           </div>
           <div className="footer__links">
-            <div className="fcol"><h5>Ürünler</h5>
+            <div className="fcol"><h5>{T('Ürünler', 'Products')}</h5>
               <a href="/skillmatch" onClick={git('skillmatch')}>SkillMatch AI</a>
               <a href="/estatematch" onClick={git('estatematch')}>EstateMatch AI</a>
               <a href={MEMORY_URL} target="_blank" rel="noopener noreferrer">Memories</a>
-              <a href="/metraj" onClick={git('metraj')}>Metraj AI <span style={{opacity:.5,fontSize:'.78em'}}>· geliştiriliyor</span></a>
+              <a href={adres('metraj')} onClick={git('metraj')}>Metraj AI <span style={{opacity:.5,fontSize:'.78em'}}>· {T('geliştiriliyor', 'in development')}</span></a>
             </div>
-            <div className="fcol"><h5>Stüdyo</h5>
-              <a href="/vizyon" onClick={git('vision')}>Felsefe ve manifesto</a>
-              <a href="/kurumsal" onClick={git('corporate')}>Kurumsal çözümler</a>
-              <a href="/lab" onClick={git('lab')}>SRYVERSE LAB</a>
+            <div className="fcol"><h5>{T('Stüdyo', 'Studio')}</h5>
+              <a href={adres('vision')} onClick={git('vision')}>{T('Felsefe ve manifesto', 'Philosophy and manifesto')}</a>
+              <a href={adres('corporate')} onClick={git('corporate')}>{T('Kurumsal çözümler', 'Corporate solutions')}</a>
+              <a href={adres('lab')} onClick={git('lab')}>SRYVERSE LAB</a>
             </div>
-            <div className="fcol"><h5>İletişim</h5>
+            <div className="fcol"><h5>{T('İletişim', 'Contact')}</h5>
               <a href="https://wa.me/905315178170?text=Merhaba%2C%20SRYVERSE%20%C3%BCr%C3%BCnleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              <a href="/#contact" onClick={goDemo}>Demo talep et</a>
+              <a href={sk ? '#demo' : '/#contact'} onClick={sk ? skGit('demo') : goDemo}>{T('Demo talep et', 'Request a demo')}</a>
             </div>
           </div>
         </div>
         <div className="wrap footer__bot">
-          <span>© 2026 SRYVERSE. Tüm hakları saklıdır.</span>
+          <span>{T('© 2026 SRYVERSE. Tüm hakları saklıdır.', '© 2026 SRYVERSE. All rights reserved.')}</span>
           <div className="footer__social">
             <a href="https://www.linkedin.com/company/sryverse" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14.8H.2V8zm7.6 0h4.4v2h.06c.62-1.16 2.12-2.4 4.36-2.4 4.66 0 5.52 3.06 5.52 7.04v8.16h-4.6v-7.24c0-1.72-.04-3.94-2.4-3.94-2.4 0-2.78 1.88-2.78 3.82v7.36H7.8V8z"/></svg>

@@ -5,7 +5,7 @@ import { wa } from './baglantilar.js'
 /* Gönderim adresi tanımlıysa (VITE_CONTACT_ENDPOINT) form oraya JSON olarak gider ve
    ancak sunucu onaylarsa "ulaştı" denir. Tanımlı değilse mesaj WhatsApp'ta hazırlanır;
    ziyaretçiye gönderilmemiş bir mesaj asla gönderilmiş gibi gösterilmez. */
-const ADRES = import.meta.env.VITE_CONTACT_ENDPOINT || import.meta.env.VITE_DEMO_ENDPOINT || ''
+const ADRES = import.meta.env.VITE_CONTACT_ENDPOINT || ''
 
 export default function Iletisim() {
   const { t } = useSite(), T = t.iletisim

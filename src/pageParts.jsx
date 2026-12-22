@@ -20,7 +20,7 @@ export function usePageSeo({ title, description, path, ogImage }) {
       return { el, existed, prevValue, attr }
     }
 
-    const url = `https://sryverse.com${path}`
+    const url = `https://www.sryverse.com${path}`
     const records = [
       upsert('meta[name="description"]', () => { const m = document.createElement('meta'); m.setAttribute('name', 'description'); return m }, 'content', description),
       upsert('link[rel="canonical"]', () => { const l = document.createElement('link'); l.setAttribute('rel', 'canonical'); return l }, 'href', url),

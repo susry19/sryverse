@@ -14,7 +14,7 @@ export function donusumKur(tuval, katman) {
   }).catch(() => {})
 
   function ilerle(p, zorla) {
-    if (p < 0 || (p === sonP && !zorla)) return
+    if (olu || !katman[0] || p < 0 || (p === sonP && !zorla)) return
     sonP = p
     const [y, l, e] = katman
     const nokta = !!veri

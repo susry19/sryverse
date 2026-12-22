@@ -5,13 +5,13 @@ import { useState, useEffect, useCallback } from 'react'
  *
  * Stüdyo sayfaları iki dillidir; İngilizce adresler /en ile başlar.
  *   /  /lab  /kurumsal  /vizyon  /metraj      ve   /en  /en/lab  /en/corporate  /en/philosophy  /en/metraj
- * Ürün sayfaları tek dillidir ve adresleri değişmemiştir:
+ * Ürün sayfalarının adresleri değişmemiştir; yalnızca SkillMatch iki dillidir (?lang=en):
  *   /skillmatch  /estatematch  /estatematch/features
  */
 export const PATHS = {
   home: ['/', '/en'], lab: ['/lab', '/en/lab'], corporate: ['/kurumsal', '/en/corporate'],
   vision: ['/vizyon', '/en/philosophy'], metraj: ['/metraj', '/en/metraj'],
-  skillmatch: ['/skillmatch'], estatematch: ['/estatematch'], estatematchFeatures: ['/estatematch/features'],
+  skillmatch: ['/skillmatch', '/skillmatch?lang=en'], estatematch: ['/estatematch'], estatematchFeatures: ['/estatematch/features'],
 }
 export const yol = (page, dil = 'tr') => (PATHS[page] || PATHS.home)[dil === 'en' ? 1 : 0] || PATHS[page][0]
 
@@ -41,7 +41,7 @@ export default function useRoute() {
   const setPage = useCallback((page, { dil, hash = '' } = {}) => {
     const y = dil || oku().dil
     const hedef = yol(page, y) + hash
-    if (window.location.pathname + window.location.hash !== hedef) window.history.pushState({ page }, '', hedef)
+    if (window.location.pathname + window.location.search + window.location.hash !== hedef) window.history.pushState({ page }, '', hedef)
     setDurum({ page, dil: y })
   }, [])
 

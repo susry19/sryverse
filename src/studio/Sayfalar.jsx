@@ -21,7 +21,7 @@ const ESKI = { '#products': '#work', '#methodology': 'corporate#methodology', '#
 function Seo() {
   const { t, dil, page } = useSite()
   useEffect(() => {
-    const [b, a] = t.seo[page], kok = 'https://sryverse.com', url = kok + yol(page, dil)
+    const [b, a] = t.seo[page], kok = 'https://www.sryverse.com', url = kok + yol(page, dil)
     document.title = b; document.documentElement.lang = dil
     const et = (sec, yap, alan, v) => { let e = document.head.querySelector(sec); if (!e) { e = Object.assign(document.createElement(yap[0]), {}); Object.entries(yap[1]).forEach(([k, d]) => e.setAttribute(k, d)); document.head.appendChild(e) } e.setAttribute(alan, v) }
     const m = (k, v, ad = 'property') => et(`meta[${ad}="${k}"]`, ['meta', { [ad]: k }], 'content', v)
@@ -92,5 +92,5 @@ function Icerik() {
 
 export default function Studyo({ page, dil, setPage }) {
   useHareket()
-  return <Saglayici {...{ page, dil, setPage }}><div className="st"><Seo /><Ust /><Icerik key={page + dil} /><Alt /></div></Saglayici>
+  return <Saglayici {...{ page, dil, setPage }}><div className="studyo"><Seo /><Ust /><Icerik key={page + dil} /><Alt /></div></Saglayici>
 }

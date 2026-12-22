@@ -1,21 +1,21 @@
 /* ═══ SRYVERSE stüdyo sayfaları ═══
    Kural: bu dosyadaki temel hâl, betiksiz ve hareketsiz de eksiksiz okunur.
    Sabitlenen sahneler ve gizli başlangıçlar yalnızca html.mo altındadır. */
-.st {
+.studyo {
   --orman: #0b3d2e; --orman-koyu: #062b20; --oniks: #0b1310; --tas: #d6d2c6; --tas-acik: #e9e6dd; --kirik: #f3f1ea;
   --bronz: #7a5a32; --bronz-acik: #c9a673; --bordo: #3a0e18; --murekkep: #14211c;
   --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif; --sans: 'Instrument Sans Variable', system-ui, sans-serif;
   --kenar: clamp(1.25rem, 4.4vw, 5rem); --ara: clamp(6rem, 14vw, 13rem); --hiz: cubic-bezier(.2, .7, .1, 1);
   background: var(--oniks); color: var(--kirik); font: 400 1.0625rem/1.62 var(--sans); overflow-x: clip;
 }
-:where(.st) :is(h1, h2, h3, h4, p, dl, dd, ol, ul, figure, fieldset, blockquote) { margin: 0; padding: 0; border: 0; }
-:where(.st) :is(ol, ul) { list-style: none; }
-:where(.st) img { display: block; height: auto; }
-:where(.st) a { color: inherit; }
-.st :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.st [tabindex="-1"]:focus { outline: none; }
-.st ::selection { background: var(--bronz-acik); color: #101; }
-.st .gizli-yazi { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:where(.studyo) :is(h1, h2, h3, h4, p, dl, dd, ol, ul, figure, fieldset, blockquote) { margin: 0; padding: 0; border: 0; }
+:where(.studyo) :is(ol, ul) { list-style: none; }
+:where(.studyo) img { display: block; height: auto; }
+:where(.studyo) a { color: inherit; }
+.studyo :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.studyo [tabindex="-1"]:focus { outline: none; }
+.studyo ::selection { background: var(--bronz-acik); color: #101; }
+.studyo .gizli-yazi { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .dev, .buyuk, .orta, .urun-adi { font-family: var(--serif); font-weight: 500; letter-spacing: -.022em; text-wrap: balance; }
 .dev { font-size: clamp(2.9rem, 7.4vw, 8rem); line-height: .95; }
@@ -333,7 +333,7 @@ html:not(.mo) .sr__kagit > :is(.sr-soru, .sr-not, .sr-renk, .sr-cizgi, .sr-kod) 
   .sr__ic { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; } .sr__bas { grid-column: 1 / -1; } .sr__kagit { height: min(60svh, 40rem); }
 }
 @media (max-width: 820px) {
-  .st { font-size: 1rem; }
+  .studyo { font-size: 1rem; }
   .ust { padding-block: .7rem; } .ust__logo span { font-size: 1.15rem; }
   .mo .soru { height: 230vh; }
   .heykel__img { right: -16vw; top: 9svh; height: 76svh !important; }
@@ -366,3 +366,4 @@ html:not(.mo) .sr__kagit > :is(.sr-soru, .sr-not, .sr-renk, .sr-cizgi, .sr-kod) 
 /* Yatay telefon ve çok alçak pencereler: sabitleme kapanır gibi davranmasın diye sıkışık düzen */
 @media (max-height: 520px) and (min-width: 600px) { .dev { font-size: 3.4rem; } .buyuk { font-size: 2.4rem; } .mj__svg { max-height: 40svh; } .mj__tablo caption { display: none; } .mj__ic { padding-top: 4rem; } }
 @media print { .mo .bel, .mo .soru__iki span { opacity: 1; transform: none; } }
+body:has(.studyo) { background: #0b1310; }

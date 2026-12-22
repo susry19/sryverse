@@ -95,7 +95,7 @@ export function IsGiris() {
 }
 const Eylem = ({ U, detayAd, appAd }) => {
   const { t } = useSite(), dis = U.detay.startsWith('http')
-  return <p className="eylem"><Bag href={U.detay} className="dugme">{detayAd || t.is.detay}{!dis && t.is.trSayfa}</Bag><Dis href={U.app} className="bag">{appAd || t.is.uygulama}</Dis></p>
+  return <p className="eylem"><Bag href={U.detay} className="dugme">{detayAd || t.is.detay}{!dis && U.detay !== '/skillmatch' && t.is.trSayfa}</Bag><Dis href={U.app} className="bag">{appAd || t.is.uygulama}</Dis></p>
 }
 
 const YUZ = ['547860', '547951', '437869', '547856', '267426', '437397', '435802', '547768']
