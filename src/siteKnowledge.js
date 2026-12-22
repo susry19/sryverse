@@ -41,7 +41,7 @@ The Memory Book'un kendi sitesi var: memories.sryverse.com — örnek etkinlikle
     keywords: ['metraj', 'quantity surveying', 'mimari', 'insaat', 'inşaat'],
     answer: `Metraj AI, mimari projelerden otomatik metraj çıkarma üzerine çalıştığımız yeni ürünümüz — şu anda private beta aşamasında.
 
-Erken erişim veya güncellemeler için demo talep formunu doldurabilir ya da WhatsApp'tan bize ulaşabilirsiniz.`,
+Erken erişim veya güncellemeler için iletişim formunu doldurabilir ya da WhatsApp'tan bize ulaşabilirsiniz.`,
   },
   {
     id: 'approach',
@@ -78,7 +78,7 @@ Kısacası: karmaşık operasyonları akıllı sistemlere dönüştürüyoruz.`,
     keywords: ['fiyat', 'ucret', 'ücret', 'demo', 'pilot', 'satin al', 'satın al', 'paket'],
     answer: `Fiyatlandırma ekibinizin büyüklüğüne ve kullanım hacmine göre değişir; bu yüzden genel bir liste yerine önce kısa bir demo/pilot görüşmesi yapıyoruz.
 
-"Demo Talep Et" formunu doldurun ya da WhatsApp'tan yazın — 24 saat içinde dönüş yapıyoruz.`,
+İletişim formunu doldurun ya da WhatsApp'tan yazın.`,
   },
   {
     id: 'privacy',
@@ -92,9 +92,7 @@ Sözleşme, veri işleme ve saklama süreleri gibi kurumsal detaylar için lütf
     id: 'contact',
     label: 'İletişim',
     keywords: ['iletisim', 'iletişim', 'whatsapp', 'telefon', 'mail', 'e-posta', 'ulasmak', 'ulaşmak'],
-    answer: `Bize İletişim bölümündeki formdan ya da doğrudan WhatsApp üzerinden ulaşabilirsiniz: +90 531 517 8170.
-
-Ortalama yanıt süremiz 24 saattir.`,
+    answer: `Bize İletişim bölümündeki formdan ya da doğrudan WhatsApp üzerinden ulaşabilirsiniz: +90 531 517 8170.`,
   },
 ]
 

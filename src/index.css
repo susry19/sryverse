@@ -21,7 +21,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   /* Yatay taşmayı kökten engelle; iOS Safari'de body tek başına yetmez */
   overflow-x: hidden;
   max-width: 100%;
@@ -51,3 +50,5 @@ h1, h2, h3, h4, p, li, a, span, label, button { overflow-wrap: break-word; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+@media (prefers-reduced-motion: no-preference) { html:not(:has(.studyo)) { scroll-behavior: smooth; } }

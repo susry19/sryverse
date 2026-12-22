@@ -1,7 +1,11 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import App from './App.jsx'
+import '@fontsource/cormorant-garamond/400.css'
+import '@fontsource/cormorant-garamond/500.css'
+import '@fontsource/cormorant-garamond/500-italic.css'
+import '@fontsource-variable/instrument-sans/wght.css'
 import './index.css'
+import App from './App.jsx'
 
 /* Gözlemci desteklemeyen tarayıcıda hiçbir içerik gizli kalmasın: her öğe görünür sayılır */
 if (typeof window.IntersectionObserver === 'undefined') {

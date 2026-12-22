@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://www.sryverse.com/</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en"/></url>
+  <url><loc>https://www.sryverse.com/en</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en"/></url>
+  <url><loc>https://www.sryverse.com/lab</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/lab"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en/lab"/></url>
+  <url><loc>https://www.sryverse.com/en/lab</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/lab"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en/lab"/></url>
+  <url><loc>https://www.sryverse.com/kurumsal</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/kurumsal"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en/corporate"/></url>
+  <url><loc>https://www.sryverse.com/en/corporate</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/kurumsal"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en/corporate"/></url>
+  <url><loc>https://www.sryverse.com/vizyon</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/vizyon"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en/philosophy"/></url>
+  <url><loc>https://www.sryverse.com/en/philosophy</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/vizyon"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en/philosophy"/></url>
+  <url><loc>https://www.sryverse.com/metraj</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/metraj"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en/metraj"/></url>
+  <url><loc>https://www.sryverse.com/en/metraj</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/metraj"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en/metraj"/></url>
+  <url><loc>https://www.sryverse.com/skillmatch</loc></url>
+  <url><loc>https://www.sryverse.com/estatematch</loc></url>
+  <url><loc>https://www.sryverse.com/estatematch/features</loc></url>
+</urlset>

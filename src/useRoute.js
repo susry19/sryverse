@@ -1,78 +1,49 @@
 import { useState, useEffect, useCallback } from 'react'
 
 /**
- * Sayfa durumunu tarayici adresiyle esitler.
+ * Sayfa durumunu tarayıcı adresiyle eşitler (harici router yok, History API).
  *
- * Harici router kutuphanesi yerine History API kullaniyoruz: uygulama
- * zaten tek `page` state'i uzerinden calisiyordu, buraya sadece adres
- * senkronizasyonu ekleniyor.
- *
- * /            -> home
- * /skillmatch  -> skillmatch
- * /estatematch -> estatematch
- * /vizyon      -> vision
+ * Stüdyo sayfaları iki dillidir; İngilizce adresler /en ile başlar.
+ *   /  /lab  /kurumsal  /vizyon  /metraj      ve   /en  /en/lab  /en/corporate  /en/philosophy  /en/metraj
+ * Ürün sayfalarının adresleri değişmemiştir; yalnızca SkillMatch iki dillidir (?lang=en):
+ *   /skillmatch  /estatematch  /estatematch/features
  */
-
-const PATHS = {
-  home: '/',
-  skillmatch: '/skillmatch',
-  estatematch: '/estatematch',
-  estatematchFeatures: '/estatematch/features',
-  vision: '/vizyon',
+export const PATHS = {
+  home: ['/', '/en'], lab: ['/lab', '/en/lab'], corporate: ['/kurumsal', '/en/corporate'],
+  vision: ['/vizyon', '/en/philosophy'], metraj: ['/metraj', '/en/metraj'],
+  skillmatch: ['/skillmatch', '/skillmatch?lang=en'], estatematch: ['/estatematch'], estatematchFeatures: ['/estatematch/features'],
 }
+export const yol = (page, dil = 'tr') => (PATHS[page] || PATHS.home)[dil === 'en' ? 1 : 0] || PATHS[page][0]
 
-// Adres -> sayfa anahtari. Eski/alternatif yazimlar da kabul edilir.
+// Adres -> sayfa anahtarı. Eski/alternatif yazımlar da kabul edilir.
 const ROUTES = {
-  '': 'home',
-  'skillmatch': 'skillmatch',
-  'skillmatch-ai': 'skillmatch',
-  'estatematch': 'estatematch',
-  'estatematch-ai': 'estatematch',
-  'estatematch/features': 'estatematchFeatures',
-  'estatematch/ozellikler': 'estatematchFeatures',
-  'vizyon': 'vision',
-  'vision': 'vision',
+  '': 'home', 'lab': 'lab', 'sryverse-lab': 'lab', 'kurumsal': 'corporate', 'kurumsal-cozumler': 'corporate', 'corporate': 'corporate',
+  'skillmatch': 'skillmatch', 'skillmatch-ai': 'skillmatch', 'estatematch': 'estatematch', 'estatematch-ai': 'estatematch',
+  'estatematch/features': 'estatematchFeatures', 'estatematch/ozellikler': 'estatematchFeatures',
+  'vizyon': 'vision', 'vision': 'vision', 'felsefe': 'vision', 'philosophy': 'vision', 'metraj': 'metraj', 'metraj-ai': 'metraj',
 }
 
-/* Kendi SEO'sunu usePageSeo ile yoneten sayfalar burada YOK; boylece
-   sayfa basligi cift kez yazilip birbirini ezmiyor. */
-const TITLES = {
-  home: 'SRYVERSE — Operasyonel Karmaşıklıktan Akıllı Sistem Çözümlerine',
-  vision: 'Vizyon & Misyon | SRYVERSE',
-}
-
-function pageFromLocation() {
-  const seg = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase()
-  return ROUTES[seg] || 'home'
+function oku() {
+  let seg = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase(), dil = 'tr'
+  if (seg === 'en' || seg.startsWith('en/')) { dil = 'en'; seg = seg.slice(3) }
+  return { page: ROUTES[seg] || 'home', dil }
 }
 
 export default function useRoute() {
-  const [page, setPageState] = useState(pageFromLocation)
+  const [durum, setDurum] = useState(oku)
 
-  // Geri/ileri tuslari
   useEffect(() => {
-    const onPop = () => setPageState(pageFromLocation())
+    const onPop = () => setDurum(oku())
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [])
 
-  // Sekme basligi
-  useEffect(() => {
-    const t = TITLES[page]
-    if (t) document.title = t
-  }, [page])
-
-  /**
-   * Sayfayi degistirir ve adresi gunceller.
-   * `replace` true ise gecmise yeni kayit eklemez.
-   */
-  const setPage = useCallback((next, { replace = false } = {}) => {
-    const path = PATHS[next] || '/'
-    if (window.location.pathname !== path) {
-      window.history[replace ? 'replaceState' : 'pushState']({ page: next }, '', path)
-    }
-    setPageState(next)
+  const setPage = useCallback((page, { dil, hash = '' } = {}) => {
+    const y = dil || oku().dil
+    const hedef = yol(page, y) + hash
+    if (window.location.pathname + window.location.search + window.location.hash !== hedef) window.history.pushState({ page }, '', hedef)
+    setDurum({ page, dil: y })
   }, [])
 
-  return [page, setPage]
+  return [durum.page, setPage, durum.dil]
 }

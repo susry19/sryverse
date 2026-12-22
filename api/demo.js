@@ -1,5 +1,5 @@
 /* POST /api/demo: SkillMatch demo formunu ve ana sayfadaki iletişim formunu e-posta olarak
-   iletir (Vercel fonksiyonu). kaynak 'anasayfa' ise sektör yerine ilgilenilen ürün istenir.
+   iletir (Vercel fonksiyonu). kaynak 'anasayfa' ise sektör yerine konu istenir ve şirket boş olabilir.
    Gerekli ortam değişkenleri (Vercel > Settings > Environment Variables):
      RESEND_API_KEY   Resend API anahtarı
      DEMO_TO_EMAIL    Taleplerin düşeceği adres
@@ -16,7 +16,7 @@ export default async function handler(req, res) {
   const f = {}
   for (const k in SINIR) {
     f[k] = String(b[k] ?? '').trim()
-    if (!f[k] || f[k].length > SINIR[k]) return res.status(400).json({ error: 'invalid', field: k })
+    if ((!f[k] && !(ana && k === 'sirket')) || f[k].length > SINIR[k]) return res.status(400).json({ error: 'invalid', field: k })
   }
   if (!EPOSTA.test(f.eposta)) return res.status(400).json({ error: 'invalid', field: 'eposta' })
   if (b.onay !== true) return res.status(400).json({ error: 'invalid', field: 'onay' })
@@ -29,8 +29,8 @@ export default async function handler(req, res) {
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         from: DEMO_FROM_EMAIL, to: [DEMO_TO_EMAIL], reply_to: f.eposta,
-        subject: `${ana ? 'Web sitesi talebi' : 'SkillMatch demo talebi'}: ${f.sirket}`.replace(/[\r\n]+/g, ' '),
-        text: `Ad Soyad: ${f.ad}\nŞirket: ${f.sirket}\nE-posta: ${f.eposta}\n${ana ? `İlgilendiği ürün: ${f.urun}` : `Sektör: ${f.sektor}`}\nDil: ${b.dil === 'en' ? 'en' : 'tr'}\n\n${f.mesaj}`,
+        subject: `${ana ? 'Web sitesi talebi' : 'SkillMatch demo talebi'}: ${f.sirket || f.ad}`.replace(/[\r\n]+/g, ' '),
+        text: `Ad Soyad: ${f.ad}\nŞirket: ${f.sirket || '-'}\nE-posta: ${f.eposta}\n${ana ? `Konu: ${f.urun}` : `Sektör: ${f.sektor}`}\nDil: ${b.dil === 'en' ? 'en' : 'tr'}\n\n${f.mesaj}`,
       }),
     })
     if (!r.ok) { console.error('resend', r.status); return res.status(502).json({ error: 'send_failed' }) }
