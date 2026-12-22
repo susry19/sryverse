@@ -418,6 +418,9 @@
 .hdr__lang button:focus-visible{outline:2px solid #D0AE82}
 .hdr__mob{display:none}
 @media(max-width:1100px){.hdr--sk .hdr__in{justify-content:space-between}}
+@media(min-width:1101px){.hdr--sk .hdr__logo{margin-right:clamp(1.2rem,3vw,4rem)}.hdr--sk .hdr__nav{gap:0}.hdr--sk .nlink{padding-inline:clamp(.45rem,.85vw,1rem)}}
+.hdr--sk .nlink{white-space:nowrap}
+@media(min-width:769px) and (max-width:1100px){.hdr--sk .hdr__nav .nlink[href="/vizyon"]{display:none}}
 @media(min-width:769px) and (max-width:960px){.hdr.hdr--sk .hdr__act{display:flex;gap:.6rem}.hdr.hdr--sk .hdr__logo{margin-right:1rem}.hdr--sk .hdr__logo>:not(:first-child){display:none}}
 @media(max-width:768px){.hdr--sk .hdr__nav{background:#102619}.hdr__mob{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:1rem}}
 .sk-fall{min-height:100vh;background:#102619;color:#E9EDE5;display:flex;flex-direction:column;gap:1.4rem;align-items:flex-start;justify-content:center;padding:8vw}

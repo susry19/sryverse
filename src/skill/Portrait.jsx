@@ -5,11 +5,11 @@ import { azHareket } from './bits.jsx'
    G ışık, B maske) 2D canvas'ta satır satır kalınlaşan çizgilere çevrilir.
    Kaynak tarama: "Infinite, 3D Head Scan" Lee Perry-Smith, CC BY 3.0.
    Canvas veya görsel yüklenemezse altındaki durağan görsel kalır. */
-const SAT = 104, SUT = 132, YUZ = ['/sk/face/p1.png', '/sk/face/p2.png', '/sk/face/p3.png']
+export const SAT = 104, SUT = 132, YUZ = ['/sk/face/p1.png', '/sk/face/p2.png', '/sk/face/p3.png']
 const BEKLE = 5200, GECIS = 2200
 const yum = x => x * x * (3 - 2 * x), sik = x => Math.min(1, Math.max(0, x))
 
-async function oku(src) {
+export async function oku(src) {
   const im = new Image(); im.src = src; await im.decode()
   const c = document.createElement('canvas'); c.width = SUT; c.height = SAT
   const x = c.getContext('2d', { willReadFrequently: true })

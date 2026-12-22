@@ -57,7 +57,7 @@ export function Shot({ id, alt, sizes, eager, tagOn, className = '' }) {
   const L = useL()
   const ac = useLightbox()
   return (
-    <figure className={`sk-shot ${className}`}>
+    <figure className={`sk-shot ${className}`} style={{ '--en': SHOTS[id][0] }}>
       <button type="button" className="sk-shot__b" onClick={() => ac({ id, alt })} aria-label={`${alt}. ${L('Büyüt', 'Enlarge')}`}>
         <Pic id={id} alt="" sizes={sizes} eager={eager} />
       </button>
@@ -65,7 +65,7 @@ export function Shot({ id, alt, sizes, eager, tagOn, className = '' }) {
     </figure>)
 }
 
-/* Görünür olunca bir kez açılır. Gözlemci yoksa içerik zaten görünür kalır. */
+/* Görünür olunca bir kez açılır. İçerik görünürlüğü hiçbir zaman buna bağlı değildir. */
 export function useSeen(th = 0.25, once = true) {
   const ref = useRef(null)
   const [on, setOn] = useState(typeof IntersectionObserver === 'undefined')
@@ -77,14 +77,12 @@ export function useSeen(th = 0.25, once = true) {
   }, [th, once])
   return [ref, on]
 }
-export function Rise({ children, as: T = 'div', className = '', d = 0, ...r }) {
-  const [ref, on] = useSeen(0.12)
-  return <T ref={ref} className={`sk-rise${on ? ' is-on' : ''} ${className}`} style={{ '--d': `${d}ms` }} {...r}>{children}</T>
-}
-
 export const azHareket = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+/* Ürün turunu istenen modülde açar */
+export function turAc(modul) { window.dispatchEvent(new CustomEvent('sk-tur', { detail: modul })); skGo('tur') }
 export function skGo(id) {
+  if (id === 'cozumler') return turAc('kurumsal')
   const el = document.getElementById(id); if (!el) return
   const h = document.querySelector('.hdr')?.offsetHeight || 72
   window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (el.dataset.full ? 0 : h - 1), behavior: azHareket() ? 'auto' : 'smooth' })
