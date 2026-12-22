@@ -187,35 +187,57 @@ function UseCases() {
 }
 
 /* ── Contact Form ── */
+const FORM_UC = import.meta.env.VITE_DEMO_ENDPOINT || '/api/demo'
 function ContactForm() {
-  const [sent, setSent] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const submit = e => { e.preventDefault(); setLoading(true); setTimeout(()=>{setLoading(false);setSent(true)},900) }
-  if (sent) return (
-    <div className="form-ok glass">
+  const [durum, setDurum] = useState('idle') /* idle | busy | ok | gecersiz | hata */
+  const [wa, setWa] = useState('')
+  const okRef = useRef(null), loading = durum === 'busy'
+  useEffect(() => { if (durum === 'ok') okRef.current?.focus() }, [durum])
+  const submit = async e => {
+    e.preventDefault()
+    const f = Object.fromEntries(new FormData(e.currentTarget))
+    setWa('https://wa.me/905315178170?text=' + encodeURIComponent(`Merhaba, web sitesinden yazıyorum.\nAd Soyad: ${f.ad}\nŞirket: ${f.sirket}\nE-posta: ${f.eposta}\nÜrün: ${f.urun}\nMesaj: ${f.mesaj}`))
+    setDurum('busy')
+    const ab = new AbortController(), z = setTimeout(() => ab.abort(), 15000)
+    try {
+      const r = await fetch(FORM_UC, { method: 'POST', signal: ab.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...f, onay: f.onay === 'on', kaynak: 'anasayfa' }) })
+      /* SPA yönlendirmesi 200 + HTML dönebilir; yalnızca açık JSON onayı başarı sayılır */
+      const j = await r.json().catch(() => null)
+      setDurum(r.ok && j?.ok === true ? 'ok' : r.status === 400 ? 'gecersiz' : 'hata')
+    } catch { setDurum('hata') }
+    clearTimeout(z)
+  }
+  if (durum === 'ok') return (
+    <div className="form-ok glass" role="status" ref={okRef} tabIndex={-1}>
       <div className="form-ok__icon">✓</div>
       <p className="form-ok__title">Mesajınız alındı.</p>
       <p className="form-ok__sub">24 saat içinde dönüş yapacağız.</p>
     </div>
   )
   return (
-    <form className="cform glass" onSubmit={submit}>
+    <form className="cform glass" onSubmit={submit} aria-busy={loading}>
       <div className="cform__row">
-        <div className="cf"><label>Ad Soyad</label><input type="text" placeholder="Adınız" required /></div>
-        <div className="cf"><label>Şirket</label><input type="text" placeholder="Şirket adı" required /></div>
+        <div className="cf"><label htmlFor="cf-ad">Ad Soyad</label><input id="cf-ad" name="ad" type="text" autoComplete="name" maxLength={120} placeholder="Adınız" required /></div>
+        <div className="cf"><label htmlFor="cf-sirket">Şirket</label><input id="cf-sirket" name="sirket" type="text" autoComplete="organization" maxLength={160} placeholder="Şirket adı" required /></div>
       </div>
-      <div className="cf"><label>E-posta</label><input type="email" placeholder="isim@sirket.com" required /></div>
+      <div className="cf"><label htmlFor="cf-eposta">E-posta</label><input id="cf-eposta" name="eposta" type="email" autoComplete="email" maxLength={200} pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" title="Örnek: isim@sirket.com" placeholder="isim@sirket.com" required /></div>
       <div className="cf">
-        <label>İlgilendiğiniz Ürün</label>
-        <select required defaultValue="">
+        <label htmlFor="cf-urun">İlgilendiğiniz Ürün</label>
+        <select id="cf-urun" name="urun" required defaultValue="">
           <option value="" disabled>Seçiniz</option>
           <option>SkillMatch AI</option><option>EstateMatch AI</option><option>Özel çözüm</option>
         </select>
       </div>
-      <div className="cf"><label>Mesaj</label><textarea rows="4" placeholder="Operasyonunuzu veya dönüştürmek istediğiniz süreci anlatın..." required /></div>
+      <div className="cf"><label htmlFor="cf-mesaj">Mesaj</label><textarea id="cf-mesaj" name="mesaj" rows="4" maxLength={4000} placeholder="Operasyonunuzu veya dönüştürmek istediğiniz süreci anlatın..." required /></div>
+      <input className="cform__hp" type="text" name="web" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <label className="cform__onay"><input type="checkbox" name="onay" required /><span>Bilgilerimin talebime dönüş yapılması amacıyla işlenmesini kabul ediyorum.</span></label>
       <button type="submit" className={`cform__btn${loading?' cform__btn--loading':''}`} disabled={loading}>
         {loading ? 'Gönderiliyor...' : 'Demo Talep Et →'}
       </button>
+      <div role="alert" className="cform__err">
+        {durum === 'gecersiz' && 'Bazı alanlar boş veya hatalı görünüyor. Kontrol edip yeniden gönderin.'}
+        {durum === 'hata' && <>Mesajınız gönderilemedi. Yazdıklarınız duruyor; yeniden deneyin veya <a href={wa} target="_blank" rel="noopener noreferrer">aynı bilgileri WhatsApp’tan iletin</a>.</>}
+      </div>
     </form>
   )
 }

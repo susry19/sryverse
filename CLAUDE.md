@@ -112,7 +112,7 @@ Lazy-loaded page; its sections live in `src/skill/`:
 - Pinned scroll only from 768px up, and never with reduced motion
 - `skillmatch.html` is a second Vite entry so `/skillmatch` has its own meta/OG tags (rewrite in `vercel.json`)
 
-**Demo form** posts to `api/demo.js` (Vercel function, sends via Resend). Required env: `RESEND_API_KEY`, `DEMO_TO_EMAIL`, `DEMO_FROM_EMAIL`. Without them it returns 503 and the form tells the visitor the request was not sent.
+**Demo form** (and the homepage `ContactForm`, with `kaynak: 'anasayfa'`) posts to `api/demo.js` (Vercel function, sends via Resend). Required env: `RESEND_API_KEY`, `DEMO_TO_EMAIL`, `DEMO_FROM_EMAIL`. Without them it returns 503 and the form tells the visitor the request was not sent.
 
 #### 5. **EstateMatchPage.jsx** (3D Interactive Page)
 Three.js interactive page for the EstateMatch product
@@ -174,7 +174,7 @@ Auto-cycling 5-step process:
 - Demo request form (name, company, email, product select, message)
 - WhatsApp button integration
 - Success state: Checkmark + confirmation message
-- Live validation on submit
+- Sends through `api/demo.js`; on failure keeps the input and offers WhatsApp
 
 ---
 
