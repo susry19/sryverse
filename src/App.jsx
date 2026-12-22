@@ -1,7 +1,9 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react'
 import Background from './Background.jsx'
 import Terminal from './Terminal.jsx'
-import SkillMatchPage from './SkillMatchPage.jsx'
+import ErrorBoundary from './ErrorBoundary.jsx'
+import { useSkillLang } from './skill/lang.js'
+import { skGo } from './skill/bits.jsx'
 import EstateMatchPage from './EstateMatchPage.jsx'
 import EstateFeaturesPage from './EstateFeaturesPage.jsx'
 import { MEMORY_URL } from './stories/MemoryStory.jsx'
@@ -10,15 +12,17 @@ import SiteAssistant from './SiteAssistant.jsx'
 import useRoute from './useRoute.js'
 import './App.css'
 
+const SkillMatchPage = lazy(() => import('./SkillMatchPage.jsx'))
+
 /* ── hooks ── */
-function useReveal(threshold = 0.1) {
+function useReveal(threshold = 0.1, anahtar) {
   const ref = useRef(null)
   const [v, setV] = useState(false)
   useEffect(() => {
     const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setV(true) }, { threshold })
     if (ref.current) obs.observe(ref.current)
     return () => obs.disconnect()
-  }, [threshold])
+  }, [threshold, anahtar])
   return [ref, v]
 }
 
@@ -267,7 +271,7 @@ export default function App() {
   const [scrollY, setScrollY] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
   const [page, setPage] = useRoute()
-  const [heroRef, heroOn] = useReveal(0.05)
+  const [heroRef, heroOn] = useReveal(0.05, page)
 
   useEffect(() => {
     const fn = () => setScrollY(window.scrollY)
@@ -329,6 +333,21 @@ export default function App() {
     {label:'İletişim',        target:'#iletisim'},
   ]
 
+  const sk = page === 'skillmatch'
+  const [skLang, setSkLang] = useSkillLang(sk)
+  const T = (tr, en) => (sk && skLang === 'en' ? en : tr)
+  const skNav = [
+    {label:T('Platform','Platform'),              target:'platform'},
+    {label:T('AI Intelligence','AI Intelligence'), target:'intelligence'},
+    {label:T('Çözümler','Solutions'),             target:'cozumler'},
+    {label:T('Ürün Turu','Product Tour'),         target:'tur'},
+    {label:T('Hakkımızda','About'),               target:'vision'},
+  ]
+  const skDil = (
+    <span className="hdr__lang" role="group" aria-label={T('Dil', 'Language')}>
+      {['tr','en'].map(l => <button key={l} type="button" lang={l} aria-label={l === 'tr' ? 'Türkçe' : 'English'} aria-pressed={skLang===l} onClick={()=>setSkLang(l)}>{l.toUpperCase()}</button>)}
+    </span>)
+
   const goDemo = useCallback(() => {
     setMenuOpen(false)
     setPage('home')
@@ -360,7 +379,7 @@ export default function App() {
       )}
 
       {/* HEADER */}
-      <header className={`hdr${scrollY>30?' hdr--solid':''}${page==='vision' || page==='skillmatch' ? ' hdr--dark' : ''}${page==='estatematch' || page==='estatematchFeatures' ? ' hdr--em' : ''}`}>
+      <header className={`hdr${scrollY>30?' hdr--solid':''}${page==='vision' || sk ? ' hdr--dark' : ''}${sk ? ' hdr--sk' : ''}${page==='estatematch' || page==='estatematchFeatures' ? ' hdr--em' : ''}`}>
         <div className="hdr__in">
           <a href="/" className="hdr__logo" onClick={e=>{e.preventDefault(); setPage('home'); window.scrollTo({top:0,behavior:'smooth'})}}>
             <img src={page==='vision' || page==='skillmatch' ? '/sryverse-badge-white.png' : '/sryverse-badge.png'} alt="SRYVERSE" className="hdr__badge" />
@@ -370,16 +389,21 @@ export default function App() {
             </span>
           </a>
           <nav ref={navRef} id="site-nav" className={`hdr__nav${menuOpen?' hdr__nav--open':''}`} aria-label="Site gezinmesi">
-            {page === 'estatematch'
+            {sk
+              ? skNav.map(n => <a key={n.target} href={n.target==='vision'?'/vizyon':`#${n.target}`} className="nlink" onClick={e=>{e.preventDefault(); if(n.target==='vision') go('vision'); else {setMenuOpen(false); requestAnimationFrame(()=>skGo(n.target))}}}>{n.label}</a>)
+              : page === 'estatematch'
               ? estateNav.map(n => <a key={n.label} href={n.target === 'features' ? '/estatematch/features' : n.target} className="nlink" onClick={e=>{e.preventDefault(); goInPage(n.target)}}>{n.label}</a>)
               : nav.map(n => <a key={n.label} href={n.target==='vision'?'/vizyon':n.target} className={`nlink${(n.target==='vision'&&page==='vision') ? ' nlink--cur' : ''}`} onClick={e=>{e.preventDefault(); go(n.target)}}>{n.label}</a>)}
             {/* Memory Book ayrı bir sitedir; sayfa içi gezinmeye karışmaz */}
-            {page !== 'estatematch' && page !== 'estatematchFeatures' && (
+            {!sk && page !== 'estatematch' && page !== 'estatematchFeatures' && (
               <a href={MEMORY_URL} className="nlink nlink--dis" target="_blank" rel="noopener noreferrer" aria-label="Memory Book sitesi (yeni sekmede açılır)" onClick={()=>setMenuOpen(false)}>Memory Book <span aria-hidden="true">↗</span></a>
             )}
+            {sk && <div className="hdr__mob">{skDil}<a href="#demo" className="hbtn hbtn--s" onClick={e=>{e.preventDefault(); setMenuOpen(false); requestAnimationFrame(()=>skGo('demo'))}}>{T('Demo Talep Et','Request a Demo')}</a></div>}
           </nav>
           <div className="hdr__act">
-            {page === 'estatematch' || page === 'estatematchFeatures' ? (
+            {sk ? (
+              <>{skDil}<a href="#demo" className="hbtn hbtn--s" onClick={e=>{e.preventDefault(); skGo('demo')}}>{T('Demo Talep Et','Request a Demo')}</a></>
+            ) : page === 'estatematch' || page === 'estatematchFeatures' ? (
               <a href="#contact" className="hbtn hbtn--s" onClick={e=>{e.preventDefault(); goDemo()}}>Demo Planla →</a>
             ) : (
               <>
@@ -397,12 +421,9 @@ export default function App() {
       {page === 'vision' ? (
         <VisionPage />
       ) : page === 'skillmatch' ? (
-        <SkillMatchPage
-          goBack={() => setPage('home')}
-          onDemo={() => { setPage('home'); requestAnimationFrame(() => requestAnimationFrame(() => {
-            document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
-          })) }}
-        />
+        <ErrorBoundary fallback={<main className="sk-fall"><h1>{T('Her insan, doğru fırsatı hak eder.','Every person deserves the right opportunity.')}</h1><p>{T('Sayfa yüklenemedi. Yenileyebilir veya bize doğrudan yazabilirsiniz.','The page could not load. Refresh, or write to us directly.')}</p><a className="hbtn hbtn--s" href="https://wa.me/905315178170" target="_blank" rel="noopener noreferrer">WhatsApp</a></main>}>
+          <Suspense fallback={<main className="sk-fall" aria-busy="true" />}><SkillMatchPage lang={skLang} /></Suspense>
+        </ErrorBoundary>
       ) : page === 'estatematch' ? (
         <EstateMatchPage
           goBack={() => setPage('home')}
@@ -502,7 +523,8 @@ export default function App() {
       </main>
       )}
 
-      <SiteAssistant />
+      {/* Asistanın içeriği Türkçedir; İngilizce görünümde gösterilmez */}
+      {T(true, false) && <SiteAssistant />}
 
       <footer className="footer">
         <div className="wrap footer__in">
@@ -511,29 +533,29 @@ export default function App() {
               <img src="/sryverse-badge-white.png" alt="SRYVERSE" className="footer__badge"/>
               <span className="footer__word">SRYVERSE</span>
             </div>
-            <p className="footer__tag">Yapay zeka ürünleri için operasyonel zeka.</p>
+            <p className="footer__tag">{T('Yapay zeka ürünleri için operasyonel zeka.','Operational intelligence for AI products.')}</p>
           </div>
           <div className="footer__links">
-            <div className="fcol"><h5>Ürünler</h5>
+            <div className="fcol"><h5>{T('Ürünler','Products')}</h5>
               <a href="/skillmatch" onClick={e=>{e.preventDefault(); setPage('skillmatch')}}>SkillMatch AI</a>
               <a href="/estatematch" onClick={e=>{e.preventDefault(); setPage('estatematch')}}>EstateMatch AI</a>
               <a href={MEMORY_URL} target="_blank" rel="noopener noreferrer">The Memory Book</a>
-              <a href="#products" onClick={e=>{e.preventDefault(); go('#products')}}>Metraj AI <span style={{opacity:.5,fontSize:'.78em'}}>· yakında</span></a>
+              <a href="#products" onClick={e=>{e.preventDefault(); go('#products')}}>Metraj AI <span style={{opacity:.5,fontSize:'.78em'}}>· {T('yakında','soon')}</span></a>
             </div>
-            <div className="fcol"><h5>Şirket</h5>
-              <a href="/vizyon" onClick={e=>{e.preventDefault(); go('vision')}}>Vizyon & Misyon</a>
-              <a href="#methodology" onClick={e=>{e.preventDefault(); go('#methodology')}}>Metodoloji</a>
-              <a href="#contact" onClick={e=>{e.preventDefault(); go('#contact')}}>İletişim</a>
+            <div className="fcol"><h5>{T('Şirket','Company')}</h5>
+              <a href="/vizyon" onClick={e=>{e.preventDefault(); go('vision')}}>{T('Vizyon & Misyon','Vision & Mission')}</a>
+              <a href="#methodology" onClick={e=>{e.preventDefault(); go('#methodology')}}>{T('Metodoloji','Methodology')}</a>
+              <a href="#contact" onClick={e=>{e.preventDefault(); go('#contact')}}>{T('İletişim','Contact')}</a>
             </div>
-            <div className="fcol"><h5>İletişim</h5>
+            <div className="fcol"><h5>{T('İletişim','Contact')}</h5>
               <a href="https://wa.me/905315178170?text=Merhaba%2C%20SRYVERSE%20%C3%BCr%C3%BCnleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              <a href="#contact" onClick={e=>{e.preventDefault(); go('#contact')}}>Demo talep et</a>
+              <a href={sk ? '#demo' : '#contact'} onClick={e=>{e.preventDefault(); sk ? skGo('demo') : go('#contact')}}>{T('Demo talep et','Request a demo')}</a>
             </div>
           </div>
         </div>
         <div className="wrap footer__bot">
-          <span>© 2026 SRYVERSE. Tüm hakları saklıdır.</span>
-          <span className="footer__mono">Geleceğin işletim sistemi.</span>
+          <span>{T('© 2026 SRYVERSE. Tüm hakları saklıdır.','© 2026 SRYVERSE. All rights reserved.')}</span>
+          <span className="footer__mono">{T('Geleceğin işletim sistemi.','The operating system of the future.')}</span>
           <div className="footer__social">
             <a href="https://www.linkedin.com/company/sryverse" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14.8H.2V8zm7.6 0h4.4v2h.06c.62-1.16 2.12-2.4 4.36-2.4 4.66 0 5.52 3.06 5.52 7.04v8.16h-4.6v-7.24c0-1.72-.04-3.94-2.4-3.94-2.4 0-2.78 1.88-2.78 3.82v7.36H7.8V8z"/></svg>

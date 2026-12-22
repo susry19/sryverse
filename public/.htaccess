@@ -6,6 +6,9 @@
   RewriteEngine On
   RewriteBase /
 
+  # SkillMatch kendi HTML girişini kullanır (sayfaya özel paylaşım etiketleri)
+  RewriteRule ^skillmatch/?$ skillmatch.html [L]
+
   # Gerçek dosya veya klasör varsa dokunma (görseller, js, css)
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
