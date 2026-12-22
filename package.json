@@ -9,6 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
     "gsap": "^3.12.2",
     "lenis": "^1.1.5",
     "react": "^18.2.0",
