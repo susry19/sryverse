@@ -1,6 +1,6 @@
 """Ana sayfanın (public/studio) görsellerini kaynaklarından üretir.
 
-Kullanım: python3 tools/studio/varliklar.py <met klasörü> <memory-book deposu> <skillmatch deposu> <ekran klasörü>
+Kullanım: python3 tools/studio/varliklar.py <met klasörü> <memory-book deposu> <skillmatch deposu> <ekran klasörü> [adım ...]
 Gerekenler: pillow numpy opencv-python-headless scipy
 
 Müze eserleri The Metropolitan Museum of Art Open Access (CC0) arşivindendir:
@@ -54,14 +54,6 @@ def heykel():
         v = np.clip((f + 1.2) / 3 * 65535, 0, 65535).astype(np.uint16)
         Image.fromarray(np.dstack([v >> 8, v & 255, np.zeros_like(v)]).astype(np.uint8), 'RGB').save(OUT / f'{ad}.png', optimize=True)
     paket(np.where(a, ic, 0)[y0:y1, x0:x1], 'alan-ic', 300)
-    # geniş dış alan: heykel yüksekliğinin 3x1.6 katı bir sahne
-    h = y1 - y0; pad_x, pad_y = int(h * 1.7), int(h * .45)
-    ap = np.pad(a[y0:y1, x0:x1], ((pad_y, 0), (pad_x, pad_x)))
-    ap = np.vstack([ap, np.zeros((pad_y, ap.shape[1]), bool)])
-    d = nd.distance_transform_edt(~ap).astype(np.float32) / h
-    d = cv2.GaussianBlur(d, (0, 0), 10)
-    paket(d, 'alan-dis', 360)
-    print('sahne', x1 - x0, h, pad_x, pad_y)
 
 # ── 2. Yaprak → plan → arayüz: nokta kümeleri ──────────────────
 def donusum():
@@ -119,25 +111,53 @@ def eserler():
     kaydet(met(191852).convert('L').convert('RGB'), 'rodin-el', 1500, 76)
     kaydet(oran(met(335928), .01, .01, .98, .94), 'quarenghi', 1400, 70)
 
-# ── 5. Memories: Heirloom ve zarf kitleri, canlı ekranlar ──────
+# ── 5. Memories: kişisel fotoğraf ve isim taşımayan malzeme ────
 def memories():
     a, v = MB / 'web/public/atelier/heirloom', MB / 'web/public/vitrin'
-    for ad in ('zarf-on', 'zarf-kapak', 'zarf-astar', 'kart', 'sade', 'cizgi'):
+    for ad in ('sade', 'cizgi'):
         kaydet(Image.open(a / 'burgundy-heirloom' / f'{ad}.webp'), f'mb-{ad}', 900, 80)
-    kaydet(Image.open(a / 'burgundy-heirloom/kapak.webp'), 'mb-defter', 1000, 82)
-    kaydet(Image.open(MB / 'web/public/davetiyeler/sule-serdar/img/cerceve.webp'), 'mb-cerceve', 700, 82)
-    kaydet(Image.open(MB / 'web/public/davetiyeler/sule-serdar/img/muhur-altin.webp'), 'mb-muhur', 320, 82)
-    for k in ('burgundy-heirloom', 'olive-heirloom', 'midnight-affair', 'film-archive', 'ivory-heritage', 'english-garden'):
-        kaydet(Image.open(v / f'heirloom/{k}-1024.webp').convert('RGB'), f'kit-{k}', 760, 76)
-    kaydet(Image.open(v / 'defter-1700.webp').convert('RGB'), 'mb-acik-defter', 1500, 76)
-    kaydet(Image.open(v / 'acilis-2200.webp').convert('RGB'), 'mb-masa', 1600, 76)
-    kaydet(Image.open(EK / 'inv1.png').convert('RGB'), 'mb-canli', 640, 80)
-    kaydet(Image.open(EK / 'bk1.png').convert('RGB'), 'mb-sayfa', 640, 80)
+    kaydet(Image.open(v / 'heirloom/burgundy-heirloom-1024.webp').convert('RGB'), 'kit-burgundy-heirloom', 900, 78)
+    kaydet(Image.open(v / 'raf/heritage.webp'), 'mb-heritage', 700, 82)
+    kaydet(Image.open(EK / 'mem_davetiye_tasarla.png').convert('RGB'), 'mb-tasarla', 640, 82)
+
+# ── 6. Ortak motif: eser, bir çapraz boyunca hesaplanan ağa çözülür ──
+# Ağın düğümleri eserin kendi ışığından alınır: yükseklik = parlaklık.
+def ag(im, w, adim, yon, bas, gen, koyu, kuvvet=.9, q=80, ad=''):
+    im = im.convert('RGB').resize((w, round(im.height * w / im.width)), Image.LANCZOS); W, H = im.size; K = 2
+    a = np.asarray(im).astype(np.float32); L = cv2.GaussianBlur(a.mean(2) / 255, (0, 0), adim * .55); L = (L - L.min()) / np.ptp(L)
+    nx, ny = W // adim + 3, H // adim + 3
+    gx, gy = np.meshgrid((np.arange(nx) - 1) * adim, (np.arange(ny) - 1) * adim); gx = gx.astype(np.float32); gy = gy.astype(np.float32); gx[1::2] += adim / 2
+    l = L[np.clip(gy, 0, H - 1).astype(int), np.clip(gx, 0, W - 1).astype(int)]
+    px, py = gx, gy - l * adim * kuvvet
+    zemin = np.array((11, 19, 16) if koyu else (233, 230, 221), np.float32); murekkep = np.array((226, 218, 200) if koyu else (20, 33, 28), np.float32); bronz = np.array((201, 166, 115) if koyu else (122, 90, 50), np.float32)
+    cz = np.zeros((H * K, W * K), np.uint8); nk = np.zeros_like(cz); br = np.zeros_like(cz); S = 16
+    P = lambda i, j: (int(px[i, j] * K * S), int(py[i, j] * K * S))
+    rng = np.random.default_rng(3); v = l if koyu else 1 - l
+    for i in range(ny - 1):
+        for j in range(1, nx - 1):
+            o = i % 2
+            for (y, x) in ((i, j + 1), (i + 1, j - 1 + o), (i + 1, j + o)):
+                cv2.line(cz, P(i, j), P(y, x), int(40 + 150 * (v[i, j] + v[y, x]) / 2), 1, cv2.LINE_AA, 4)
+            r = (.35 + 2.3 * v[i, j]) * adim / 9 * K
+            cv2.circle(br if rng.random() < .07 else nk, P(i, j), int(max(r, .6) * S), 255, -1, cv2.LINE_AA, 4)
+    kck = lambda m: cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255
+    n = zemin * np.ones((H, W, 1), np.float32); n = n * (1 - kck(cz) * .55) + murekkep * kck(cz) * .55
+    n = n * (1 - kck(nk)) + murekkep * kck(nk); n = n * (1 - kck(br)) + bronz * kck(br)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); t = (xx / W * yon[0] + yy / H * yon[1]) + .035 * np.sin(yy / H * 9 + xx / W * 5) + .02 * np.sin(yy / H * 23)
+    m = np.clip((t - bas) / gen, 0, 1)[..., None]; m = m * m * (3 - 2 * m)
+    kaydet(Image.fromarray(np.clip(a * (1 - m) + n * m, 0, 255).astype(np.uint8)), ad, None, q)
+
+def motif():
+    ag(oran(met(337496), .03, .03, .97, .97), 1100, 13, (1, .3), .74, .3, False, ad='ag-leonardo')
+    ag(Image.open(OUT / 'portre-547951.webp'), 760, 11, (1, .25), .56, .22, True, ad='ag-portre')
+    ag(Image.open(OUT.parent / 'villa/altinkale-960.webp'), 960, 11, (1, .3), .62, .24, True, ad='ag-villa')
 
 def skillmatch():
     s = SM / 'backend/defense/static/shots'   # tezdeki canlı sistem, kurgusal aday verisi
     kaydet(oran(Image.open(s / 'score-why.jpg').convert('RGB'), 0, .02, .985, .80), 'sm-neden', None, 86)
-    kaydet(oran(Image.open(s / 'interview.jpg').convert('RGB'), 0, 0, 1, .925), 'sm-mulakat', 1500, 80)
     kaydet(oran(Image.open(s / 'criteria.jpg').convert('RGB'), 0, 0, 1, .665), 'sm-kriter', None, 86)
 
-heykel(); donusum(); portreler(); eserler(); memories(); skillmatch()
+ADIM = (heykel, donusum, portreler, eserler, memories, skillmatch, motif)
+secili = sys.argv[5:]   # yalnız bazı adımlar: ... memories motif
+for f in ADIM:
+    if not secili or f.__name__ in secili: f()

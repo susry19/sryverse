@@ -66,11 +66,12 @@ export default function UrunKabugu({ page, setPage }) {
   const estate = page === 'estatematch' || page === 'estatematchFeatures'
 
   const nav = [
-    { label: 'Studio', page: 'home', hash: '#studio', href: '/#studio' },
-    { label: 'Our Work', page: 'home', hash: '#work', href: '/#work' },
-    { label: 'Philosophy', page: 'home', hash: '#philosophy', href: '/#philosophy' },
+    { label: 'Ürünler', page: 'home', hash: '#products', href: '/#products' },
+    { label: 'Teknoloji', page: 'home', hash: '#technology', href: '/#technology' },
+    { label: 'Araştırma', page: 'research', hash: '', href: '/research' },
     { label: 'Lab', page: 'lab', hash: '', href: '/lab' },
-    { label: 'Contact', page: 'home', hash: '#contact', href: '/#contact' },
+    { label: 'Stüdyo', page: 'home', hash: '#studio', href: '/#studio' },
+    { label: 'İletişim', page: 'home', hash: '#contact', href: '/#contact' },
   ]
   const estateNav = [
     { label: 'Hikâye',          target: '#hikaye' },
@@ -116,12 +117,12 @@ export default function UrunKabugu({ page, setPage }) {
             <img src={sk ? '/sryverse-badge-white.png' : '/sryverse-badge.png'} alt="SRYVERSE" className="hdr__badge" />
             <span className="hdr__wordwrap">
               <span className="hdr__word">SRYVERSE</span>
-              <span className="hdr__tag" lang="en">Creative Technology Studio</span>
+              <span className="hdr__tag" lang="en">Technology &amp; Product Studio</span>
             </span>
           </a>
           <nav ref={navRef} id="site-nav" className={`hdr__nav${menuOpen ? ' hdr__nav--open' : ''}`} aria-label="Site gezinmesi">
             {sk
-              ? <>{skNav.map(n => <a key={n.target} href={`#${n.target}`} className="nlink" onClick={skGit(n.target)}>{n.label}</a>)}<a href={adres('home', '#studio')} className="nlink" onClick={git('home', '#studio')}>Studio</a><div className="hdr__mob">{skDil}{skDemo}</div></>
+              ? <>{skNav.map(n => <a key={n.target} href={`#${n.target}`} className="nlink" onClick={skGit(n.target)}>{n.label}</a>)}<a href={adres('home', '#studio')} className="nlink" onClick={git('home', '#studio')}>{T('Stüdyo', 'Studio')}</a><div className="hdr__mob">{skDil}{skDemo}</div></>
               : page === 'estatematch'
               ? estateNav.map(n => <a key={n.label} href={n.target} className="nlink" onClick={e => { e.preventDefault(); goInPage(n.target) }}>{n.label}</a>)
               : nav.map(n => <a key={n.label} href={n.href} className="nlink" onClick={git(n.page, n.hash)}>{n.label}</a>)}
@@ -162,6 +163,7 @@ export default function UrunKabugu({ page, setPage }) {
               <a href={adres('metraj')} onClick={git('metraj')}>Metraj AI <span style={{opacity:.5,fontSize:'.78em'}}>· {T('geliştiriliyor', 'in development')}</span></a>
             </div>
             <div className="fcol"><h5>{T('Stüdyo', 'Studio')}</h5>
+              <a href={adres('research')} onClick={git('research')}>{T('Araştırma', 'Research')}</a>
               <a href={adres('vision')} onClick={git('vision')}>{T('Felsefe ve manifesto', 'Philosophy and manifesto')}</a>
               <a href={adres('corporate')} onClick={git('corporate')}>{T('Kurumsal çözümler', 'Corporate solutions')}</a>
               <a href={adres('lab')} onClick={git('lab')}>SRYVERSE LAB</a>

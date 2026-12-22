@@ -4,6 +4,8 @@ import '@fontsource/cormorant-garamond/400.css'
 import '@fontsource/cormorant-garamond/500.css'
 import '@fontsource/cormorant-garamond/500-italic.css'
 import '@fontsource-variable/instrument-sans/wght.css'
+import '@fontsource/ibm-plex-mono/latin-400.css'
+import '@fontsource/ibm-plex-mono/latin-ext-400.css'
 import './index.css'
 import App from './App.jsx'
 

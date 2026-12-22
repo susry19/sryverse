@@ -4,13 +4,13 @@ import { useState, useEffect, useCallback } from 'react'
  * Sayfa durumunu tarayıcı adresiyle eşitler (harici router yok, History API).
  *
  * Stüdyo sayfaları iki dillidir; İngilizce adresler /en ile başlar.
- *   /  /lab  /kurumsal  /vizyon  /metraj      ve   /en  /en/lab  /en/corporate  /en/philosophy  /en/metraj
+ *   /  /research  /lab  /kurumsal  /vizyon  /metraj   ve   /en  /en/research  /en/lab  /en/corporate  /en/philosophy  /en/metraj
  * Ürün sayfalarının adresleri değişmemiştir; yalnızca SkillMatch iki dillidir (?lang=en):
  *   /skillmatch  /estatematch  /estatematch/features
  */
 export const PATHS = {
   home: ['/', '/en'], lab: ['/lab', '/en/lab'], corporate: ['/kurumsal', '/en/corporate'],
-  vision: ['/vizyon', '/en/philosophy'], metraj: ['/metraj', '/en/metraj'],
+  vision: ['/vizyon', '/en/philosophy'], metraj: ['/metraj', '/en/metraj'], research: ['/research', '/en/research'],
   skillmatch: ['/skillmatch', '/skillmatch?lang=en'], estatematch: ['/estatematch'], estatematchFeatures: ['/estatematch/features'],
 }
 export const yol = (page, dil = 'tr') => (PATHS[page] || PATHS.home)[dil === 'en' ? 1 : 0] || PATHS[page][0]
@@ -20,7 +20,7 @@ const ROUTES = {
   '': 'home', 'lab': 'lab', 'sryverse-lab': 'lab', 'kurumsal': 'corporate', 'kurumsal-cozumler': 'corporate', 'corporate': 'corporate',
   'skillmatch': 'skillmatch', 'skillmatch-ai': 'skillmatch', 'estatematch': 'estatematch', 'estatematch-ai': 'estatematch',
   'estatematch/features': 'estatematchFeatures', 'estatematch/ozellikler': 'estatematchFeatures',
-  'vizyon': 'vision', 'vision': 'vision', 'felsefe': 'vision', 'philosophy': 'vision', 'metraj': 'metraj', 'metraj-ai': 'metraj',
+  'vizyon': 'vision', 'vision': 'vision', 'felsefe': 'vision', 'philosophy': 'vision', 'research': 'research', 'arastirma': 'research', 'tez': 'research', 'metraj': 'metraj', 'metraj-ai': 'metraj',
 }
 
 function oku() {

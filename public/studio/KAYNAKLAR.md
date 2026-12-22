@@ -6,7 +6,7 @@ Bütün dosyalar `tools/studio/varliklar.py` ile üretilir.
 
 | Dosya | Eser | Met nesne no |
 |---|---|---|
-| heykel*, alan-ic, alan-dis | Bir kadının mermer mezar steli, MÖ 4. yüzyıl ortası | 254597 |
+| heykel*, alan-ic | Bir kadının mermer mezar steli, MÖ 4. yüzyıl ortası | 254597 |
 | yaprak | William Henry Fox Talbot, Yaprak | 286724 |
 | plan | Giacomo Quarenghi, Aleksandr Sarayı planı | 335928 |
 | roma | Giovanni Domenico de Rossi, Roma planı | 414811 |
@@ -17,13 +17,21 @@ Bütün dosyalar `tools/studio/varliklar.py` ile üretilir.
 
 Kayıt: `https://www.metmuseum.org/art/collection/search/<nesne no>`
 
-`alan-ic.png` ve `alan-dis.png` fotoğraf değildir: heykelin yüksekliği ve siluete
-uzaklığı, 16 bit değerler iki renk kanalına bölünerek saklanır. Kayıplı biçime çevirmeyin.
+`alan-ic.png` fotoğraf değildir: heykelin yüksekliğidir, 16 bit değerler iki renk kanalına bölünerek saklanır. Kayıplı biçime çevirmeyin.
 `noktalar.bin` felsefe sahnesindeki yaprak, plan ve ekran noktalarıdır.
 
 ## SRYVERSE'in kendi malzemesi
 
-- `mb-*`, `kit-*`: Memories. Gösterilen davetiye kurucunun kendi nişanına aittir. Paylaşım izni
-  olmayan hiçbir anı, misafir mesajı ya da fotoğraf eklenmez.
+- `mb-*`, `kit-*`: Memories'in tasarım dosyaları ve davetiye tasarım ekranı. Kişisel fotoğraf, isim ya da
+  nişan hikâyesi içermez; o hikâye yalnız Memories sitesindedir. Misafir içeriği hiçbir zaman eklenmez.
 - `sm-*`: SkillMatch ekranları, kurgusal aday verisi.
 - `lab-iz`: `/prototip/iz.html` prototipinden bir kare.
+
+## Hesaplanmış ağlar (`ag-*`)
+
+`varliklar.py ... motif` adımı bir görselin ışığından nokta ağı hesaplar ve eseri o ağa çözer.
+
+- `ag-leonardo`: yukarıdaki Leonardo çizimi. `ag-portre`: Eutyches adlı çocuk (547951).
+- `ag-villa`: EstateMatch'in temsili mülk fotoğrafı; gerçek bir ilan değildir.
+
+`src/studio/vektor.json`, `tools/studio/vektor.py` ile açık kaynaklı all-MiniLM-L6-v2 (Apache 2.0) modelinden hesaplanır.
