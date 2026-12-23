@@ -3,24 +3,23 @@ import { useL } from './lang.js'
 import ErrorBoundary from '../ErrorBoundary.jsx'
 import Portrait from './Portrait.jsx'
 
-/* ── Araştırma ── Yalnızca sahibinin doğruladığı bilgi yazılır; sonuç, kurum ve danışman adı eklenmez.
-   Ayrıntılı vaka çalışması /research#skillmatch bölümündedir. */
+/* ── Yaklaşım ── Ürünün düşüncesi ve teknolojisi. Kişiye veya akademik bir çalışmaya bağlanmaz. */
 export function Research() {
   const L = useL()
   const Y = [
-    [L('Soru', 'Question'), L('Aynı yetkinliği başka kelimelerle anlatan bir aday neden bulunamıyor?', 'Why does a candidate who describes the same skill in other words go unseen?')],
-    [L('Yöntem', 'Method'), L('Şule Sıray’ın yüksek lisans araştırması soruyu, anlam ve kelime sinyallerini birlikte kullanan bir eşleştirme yöntemiyle ele aldı.', 'Şule Sıray’s master’s research took up the question with a matching method that uses both meaning and keywords.')],
-    [L('Ürün', 'Product'), L('Çalışma SRYVERSE’te ürüne dönüştü. Eşleştirme motoru yenilendi, her puanın yanına gerekçesi eklendi.', 'At SRYVERSE the work became a product. The matching engine was renewed, and every score now carries its reasons.')],
+    [L('Anlamak', 'Understand'), L('Her iyi model, doğru gözlemle başlar. SkillMatch bir deneyimin hangi kelimeyle yazıldığından çok, ne anlattığına bakar.', 'Every good model starts with careful observation. SkillMatch looks less at the words used for an experience and more at what it means.')],
+    [L('Bağlamak', 'Connect'), L('Semantik eşleştirme, farklı ifade edilen yetkinlikleri pozisyonun gerektirdikleriyle buluşturur. Her puan gerekçesiyle birlikte görünür.', 'Semantic matching brings skills described in different ways together with what a position requires. Every score appears with its reasons.')],
+    [L('Dönüştürmek', 'Transform'), L('Mühendislik, bu bağlantıları kadro planından ilk iş gününe uzanan tek bir akışa taşır. Sistem hazırlar ve önerir, kararı insan verir.', 'Engineering carries these connections into one flow, from workforce plan to first day. The system prepares and suggests; people decide.')],
   ]
   return (
     <section id="arastirma" className="sk-ar sk-ivory" aria-labelledby="sk-ar-h">
       <div className="sk-w">
-        <h2 id="sk-ar-h">{L(<>Bir araştırma sorusundan, <em>çalışan bir ürüne.</em></>, <>From a research question <em>to a working product.</em></>)}</h2>
+        <h2 id="sk-ar-h">{L(<>Karmaşıklıktan, <em>anlamlı bağlantılara.</em></>, <>From complexity <em>to meaningful connections.</em></>)}</h2>
         <svg className="sk-ar__c" viewBox="0 0 1360 200" preserveAspectRatio="none" aria-hidden="true">
           {Array.from({ length: 24 }, (_, i) => { let d = ''; for (let x = 0; x <= 1360; x += 17) { const k = Math.min(1, Math.max(0, (x - 180) / 760)), z = 1 - k * k * (3 - 2 * k); d += `${x ? 'L' : 'M'}${x} ${(16 + i * 7.3 + z * (Math.sin(x * 0.011 + i * 1.9) * 34 + Math.sin(x * 0.023 + i * 0.7) * 22) * (0.5 + ((i * 7) % 5) / 7)).toFixed(1)}` } return <path key={i} d={d} className={i === 11 ? 'is-a' : ''} vectorEffect="non-scaling-stroke" /> })}
         </svg>
         <ol>{Y.map(y => <li key={y[0]}><h3>{y[0]}</h3><p>{y[1]}</p></li>)}</ol>
-        <p className="sk-ar__y"><a className="sk-link" href={L('/research#skillmatch', '/en/research#skillmatch')}>{L('Vaka çalışmasını okuyun', 'Read the case study')}</a></p>
+        <p className="sk-ar__y"><a className="sk-link" href={L('/research', '/en/research')}>{L('Eşleştirmenin nasıl çalıştığını görün', 'See how the matching works')}</a></p>
       </div>
     </section>)
 }
