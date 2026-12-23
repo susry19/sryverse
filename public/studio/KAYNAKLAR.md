@@ -31,7 +31,7 @@ Kayıt: `https://www.metmuseum.org/art/collection/search/<nesne no>`
 
 `varliklar.py ... motif` adımı bir görselin ışığından nokta ağı hesaplar ve eseri o ağa çözer.
 
-- `ag-leonardo`: yukarıdaki Leonardo çizimi. `ag-portre`: Eutyches adlı çocuk (547951).
+- `ag-leonardo`: yukarıdaki Leonardo çizimi. `ag-sutun`: yukarıdaki Parthenon fotoğrafı. `ag-portre`: Eutyches adlı çocuk (547951).
 - `ag-villa`: EstateMatch'in temsili mülk fotoğrafı; gerçek bir ilan değildir.
 
 `src/studio/vektor.json`, `tools/studio/vektor.py` ile açık kaynaklı all-MiniLM-L6-v2 (Apache 2.0) modelinden hesaplanır.

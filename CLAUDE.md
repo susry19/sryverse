@@ -23,7 +23,7 @@ The home page before the 2026-12 redesign is commit `c3d90a6`.
 | Page | TR | EN |
 |---|---|---|
 | Home | `/` | `/en` |
-| Research, master's thesis | `/research` | `/en/research` |
+| Research and development | `/research` | `/en/research` |
 | Lab | `/lab` | `/en/lab` |
 | Corporate solutions (methodology, use cases) | `/kurumsal` | `/en/corporate` |
 | Philosophy, manifesto | `/vizyon` | `/en/philosophy` |
@@ -38,9 +38,9 @@ within about 1.5 screens; keep it so. Old hashes (`#work`, `#process`, `#manifes
 
 - `src/App.jsx`: picks the studio pages or the lazily loaded product shell.
 - `src/studio/`: the studio site.
-  - `icerik.js`: **all** TR/EN copy except the thesis; `tez.js`: thesis copy, single source is the thesis file.
+  - `icerik.js`: **all** TR/EN copy.
   - `Urunler.jsx`: product showcase. `Teknoloji.jsx`: four explainers (`useDonusum`: scroll drives them until the visitor touches the slider).
-  - `Arastirma.jsx`: `/research`, with the thesis equations in `puanla()`. `Sahneler.jsx`: hero, short home sections, philosophy page scenes, Metraj.
+  - `Arastirma.jsx`: `/research`, the open research questions. `Sahneler.jsx`: hero, short home sections, philosophy page scenes, Metraj.
   - `Sayfalar.jsx`: page composition, SEO, Lab, error boundary. `Kabuk.jsx`: header, products menu, footer, links. `Iletisim.jsx`: contact form (`Git konu={n}` preselects a topic).
   - `kanca.js`: scroll progress (`useSahne`), reveal (`useBel`), motion preference.
   - `heykel.js`: WebGL2 marble, wireframe and point cloud, all computed from `alan-ic.png`. On the home page the face always stays marble.
@@ -56,7 +56,7 @@ within about 1.5 screens; keep it so. Old hashes (`#work`, `#process`, `#manifes
 3. **No simulated live data, no unsourced metrics.** Say "Geliştirme aşamasında", "Deney", "Konsept" where true.
 4. Never say a message was sent unless a server confirmed it.
 5. Memories: product visuals only. The founder's engagement story and personal photos stay on the Memories site; never show guest messages.
-6. Research: state only what the thesis says, with its limitations. The PDF is not public; set `PDF` in `tez.js` only after the author approves. No candidate names or jury details.
+6. Research: questions, methods and limits only. The owner does not want the thesis on the site: no title, university, supervisor, formula, results or PDF.
 7. Each section owns its background and sets `data-ton` (`koyu`/`acik`) for the header and `data-sahne` for sound.
 
 Colours: forest `#0b3d2e` / `#062b20`, onyx `#0b1310`, stone `#d6d2c6` / `#e9e6dd`, bronze `#7a5a32` on light and `#c9a673` on dark, burgundy `#3a0e18` for Memories only.

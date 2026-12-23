@@ -1,4 +1,4 @@
-/* Sitenin bütün metni. TR ve EN aynı anahtarları taşır. Tez metinleri ayrı dosyadadır: tez.js
+/* Sitenin bütün metni. TR ve EN aynı anahtarları taşır.
    Kural: kaynağı olmayan sayı, başarı ya da performans iddiası yazılmaz. */
 import { MEMORY_URL, SKILL_APP, ESTATE_APP } from './baglantilar.js'
 
@@ -8,7 +8,7 @@ const tr = {
   ses: { ac: 'Sesi aç', kapa: 'Sesi kapat' },
   seo: {
     home: ['SRYVERSE | Yapay zekâ, mühendislik ve dijital ürün stüdyosu', 'SRYVERSE; yapay zekâ sistemleri, akıllı iş çözümleri ve insan odaklı dijital ürünler geliştiren bağımsız teknoloji stüdyosu. SkillMatch AI, EstateMatch, Memories ve Metraj AI.'],
-    research: ['Araştırma: Hibrit semantik eşleştirme tezi | SRYVERSE', 'SkillMatch AI yüksek lisans tezi: hibrit semantik eşleştirme algoritması, sistem tasarımı, değerlendirme senaryoları, sınırlılıklar ve araştırmadan ürüne geçiş.'],
+    research: ['Araştırma ve Geliştirme | SRYVERSE', 'SRYVERSE’in üzerinde çalıştığı araştırma soruları: anlam tabanlı eşleştirme, çizimden hesaba geçiş ve kararı insanda bırakan yapay zekâ.'],
     lab: ['SRYVERSE LAB | Yapay zekâ, hesaplamalı tasarım ve prototipler', 'SRYVERSE LAB: yayındaki çalışmalar, prototipler ve araştırma aşamasındaki işler. Her çalışma gerçek durumuyla etiketlenir.'],
     corporate: ['Kurumsal Çözümler | SRYVERSE', 'SRYVERSE kurumsal çözümler: süreçleri gözlemleyen, modelleyen ve ölçeklenebilir ürünlere dönüştüren beş adımlı metodoloji.'],
     vision: ['Felsefe ve Manifesto | SRYVERSE', 'SRYVERSE’in felsefesi: teknoloji insan için vardır, estetik işlevin karşıtı değildir, yapay zekâ bir amaç değil araçtır.'],
@@ -52,9 +52,17 @@ const tr = {
     surgu: 'Dönüşümü elle ilerletin',
   },
   aras: {
-    baslik: 'Araştırma ve geliştirme', h: 'Tezden ürüne giden bir araştırma.',
-    p: 'SkillMatch AI bir yüksek lisans araştırması olarak başladı. Soru şuydu: aynı yetkinliği başka kelimelerle anlatan adaylar neden gözden kaçıyor? Tez, anlamsal benzerlik ile kelime örtüşmesini, ağırlığı çalışma anında değişen tek bir puanda birleştiriyor.',
-    git: 'Araştırmayı incele', formul: 'Tezdeki temel puan denklemi (3.4)',
+    baslik: 'Araştırma ve geliştirme', h: 'Ürünlerimiz bir araştırma sorusuyla başlar.',
+    p: 'Aynı yetkinliği başka kelimelerle anlatan biri neden gözden kaçar? Bir çizimdeki çizgi, ne zaman hesaplanabilir bir kolona dönüşür? Önce soruyu kurar, sonra yöntemi dener, işe yarayanı ürüne taşırız.',
+    git: 'Araştırmayı incele', alt: 'Parthenon’un sütunları, sağa doğru hesaplanmış bir nokta ağına dönüşüyor', kunye: 'Félix Bonfils, Parthenon, 1870’ler. The Met, CC0. Nokta ağı, fotoğrafın ışığından hesaplandı.',
+  },
+  arasSayfa: {
+    h: 'Soruyu kur, yöntemi dene, ürüne taşı.', giris: 'SRYVERSE’te araştırma ayrı bir bölüm değil, her ürünün ilk aşaması. Şu anda iki soru üzerinde çalışıyoruz.',
+    anlam: { d: 'Yapay zekâ', h: 'Farklı kelimeler aynı anlamı nasıl bulur?', p: ['İşe alımda aday ile pozisyon çoğu zaman kelimelerle karşılaştırılır. Aynı yetkinliği başka türlü anlatan kişi bu yüzden listeye giremez.', 'Biz cümleleri anlamlarına göre karşılaştırıyoruz. Aşağıda iki yöntem arasında geçiş yapıp farkı kendiniz görebilirsiniz.'], git: 'SkillMatch AI’ı keşfet' },
+    veri: { d: 'Mühendislik', h: 'Bir çizgi ne zaman kolon olur?', p: 'Teknik çizim insan için açıktır, bilgisayar için yalnızca çizgidir. Metraj AI bu çizgilerden elemanı tanımayı, kesit ve yükseklikten miktarını hesaplamayı araştırıyor.', git: 'Metraj AI’ı incele' },
+    ilkeB: 'Nasıl çalışıyoruz?', ilke: [['Gerekçe, puandan önce gelir', 'Bir sonuç neden öyle çıktığını gösteremiyorsa işe yaramaz.'], ['Karar insanda kalır', 'Sistem hazırlar, karşılaştırır, önerir. Son sözü kişi söyler.'], ['Sınırlar açıkça yazılır', 'Prototipi ürün, senaryoyu sonuç gibi göstermeyiz.']],
+    acikB: 'Henüz yanıtlamadıklarımız', acik: ['Eşleştirme, gerçek işe alım sonuçlarıyla ne kadar örtüşüyor?', 'Türkçe metinlerde anlam, İngilizcedeki kadar iyi yakalanabilir mi?', 'Farklı büroların çizim alışkanlıkları tek bir motorla okunabilir mi?'],
+    yaz: 'Bu sorulardan biri üzerinde çalışıyorsanız tanışalım.', git: 'Araştırma için yazın',
   },
   dusunce: {
     q1: 'Her şey bir soruyla başlar.', q2: 'Ya daha farklı olabilseydi?',
@@ -101,8 +109,8 @@ const tr = {
   studyo: {
     baslik: 'Stüdyo', h: 'Bağımsız bir teknoloji ve dijital ürün stüdyosu.',
     p: 'SRYVERSE; yapay zekâ, mühendislik, veri bilimi, yaratıcı teknoloji ve insan odaklı tasarımı aynı masada birleştirir. Araştırma yapar, teknoloji geliştirir ve kendi ürünlerini üretir. Aynı yöntemle kurumların süreçleri için de çalışır.',
-    k: 'Kurucu: Şule Sıray. Endüstri mühendisliğinden gelir; SkillMatch AI’ın dayandığı yüksek lisans araştırmasını ve ürünlerin teknik geliştirmesini yürütür.',
-    l: [['Kurumsal çözümler', 'corporate'], ['Akademik araştırma', 'research'], ['Felsefe ve manifesto', 'vision']],
+    k: 'Kurucu: Şule Sıray. Endüstri mühendisliğinden gelir; stüdyonun araştırmalarını ve ürünlerin teknik geliştirmesini yürütür.',
+    l: [['Kurumsal çözümler', 'corporate'], ['Araştırma ve geliştirme', 'research'], ['Felsefe ve manifesto', 'vision']],
   },
   lab: {
     baslik: 'SRYVERSE LAB', giris: 'Yapay zekâ araştırmaları, hesaplamalı tasarım, etkileşim deneyleri ve mühendislik prototipleri.', git: 'Lab’e gir', ac: 'Aç', surgu: 'Mermerden nokta bulutuna',
@@ -118,14 +126,14 @@ const tr = {
         { t: 'İZ', s: 'Etkileşim deneyi', p: 'Bir ev arayışını, içinden geçilen bir şehre dönüştüren WebGL anlatısı. EstateMatch için yapıldı. İçindeki ilanlar ve sayılar senaryodur.', img: ['/studio/lab-iz.webp', 1280, 720, 'İZ prototipinden bir kare: sisli bir bina alanı'], href: '/prototip/iz.html' },
       ] },
       { b: 'Araştırma aşamasında', p: 'Soru var, yöntem var, cevap henüz kesin değil.', i: [
-        { t: 'Hibrit semantik eşleştirme', s: 'Yapay zekâ araştırması', p: 'Anlamsal benzerlik ile kelime örtüşmesini uyarlanır ağırlıkla birleştiren yöntem. Yüksek lisans tezinin konusu. Gerçek işe alım sonuçlarıyla doğrulanması sıradaki adım.', img: ['/studio/sm-kriter.webp', 556, 607, 'SkillMatch eşleştirme ölçütleri ve ağırlıkları'], href: '/research' },
+        { t: 'Anlam tabanlı eşleştirme', s: 'Yapay zekâ araştırması', p: 'Aynı yetkinliği başka kelimelerle anlatan insanlar nasıl gözden kaçmaz? SkillMatch AI’ın arkasındaki soru. Gerçek işe alım sonuçlarıyla sınanması sıradaki adım.', img: ['/studio/sm-kriter.webp', 556, 607, 'SkillMatch eşleştirme ölçütleri ve ağırlıkları'], href: '/research' },
         { t: 'Kâğıt düzenleyici', s: 'Konsept', p: 'Davetiyenin arka planını, süsünü, fotoğrafını ve yazısını ayrı katmanlarda düzenleyip baskıya hazırlayan bir araç. Henüz yapılmadı.' },
       ] },
     ],
   },
   iletisim: {
     baslik: 'Henüz var olmayan bir şeyi birlikte hayal edelim.', konu: 'Ne hakkında konuşalım?',
-    konular: ['İş birliği', 'Kurumsal ürün demosu', 'Proje geliştirme', 'Yaratıcı teknoloji', 'Metraj AI erken erişim', 'Akademik araştırma'],
+    konular: ['İş birliği', 'Kurumsal ürün demosu', 'Proje geliştirme', 'Yaratıcı teknoloji', 'Metraj AI erken erişim', 'Araştırma'],
     ad: 'Adınız', eposta: 'E-posta', sirket: 'Şirket (varsa)', onay: 'Bilgilerimin bu mesaja dönüş yapılması amacıyla işlenmesini kabul ediyorum.', mesaj: 'Aklınızdaki şey', gonder: 'Gönder', gidiyor: 'Gönderiliyor',
     hata: { ad: 'Size nasıl hitap edelim? Adınızı yazın.', eposta: 'Geçerli bir e-posta yazın, örneğin ad@alan.com.', mesaj: 'Birkaç kelime de olsa yazın.', onay: 'Size dönebilmemiz için onayınız gerekli.' },
     ok: 'Mesajınız bize ulaştı. Teşekkürler.',
@@ -147,7 +155,7 @@ const en = {
   ses: { ac: 'Sound on', kapa: 'Sound off' },
   seo: {
     home: ['SRYVERSE | AI, engineering and digital product studio', 'SRYVERSE is an independent technology studio building AI systems, intelligent business solutions and human-centred digital products: SkillMatch AI, EstateMatch, Memories and Metraj AI.'],
-    research: ['Research: a thesis on hybrid semantic matching | SRYVERSE', 'The SkillMatch AI master’s thesis: a hybrid semantic matching algorithm, its system design, evaluation scenarios, limitations and the path from research to product.'],
+    research: ['Research and Development | SRYVERSE', 'The research questions SRYVERSE works on: meaning-based matching, the path from drawing to calculation, and AI that leaves the decision to people.'],
     lab: ['SRYVERSE LAB | AI, computational design and prototypes', 'SRYVERSE LAB: released work, prototypes and ongoing research, each labelled with its real status.'],
     corporate: ['Corporate Solutions | SRYVERSE', 'SRYVERSE corporate solutions: a five-step methodology that observes, models and turns processes into scalable products.'],
     vision: ['Philosophy and Manifesto | SRYVERSE', 'The SRYVERSE philosophy: technology exists for people, beauty is not the opposite of function, and AI is a tool rather than a goal.'],
@@ -191,9 +199,17 @@ const en = {
     surgu: 'Move the transformation by hand',
   },
   aras: {
-    baslik: 'Research and development', h: 'Research that led from a thesis to a product.',
-    p: 'SkillMatch AI began as master’s research. The question was why candidates who describe the same skill in other words are overlooked. The thesis combines semantic similarity and keyword overlap in a single score whose weighting changes at runtime.',
-    git: 'Read about the research', formul: 'The base score equation in the thesis (3.4)',
+    baslik: 'Research and development', h: 'Our products begin with a research question.',
+    p: 'Why is someone who describes the same skill in other words overlooked? When does a line in a drawing become a column that can be calculated? We frame the question, try the method, and carry what works into a product.',
+    git: 'See the research', alt: 'The columns of the Parthenon turning into a computed mesh of points towards the right', kunye: 'Félix Bonfils, The Parthenon, 1870s. The Met, CC0. The mesh of points is computed from the light in the photograph.',
+  },
+  arasSayfa: {
+    h: 'Frame the question, try the method, build the product.', giris: 'At SRYVERSE, research is not a separate department but the first stage of every product. We are working on two questions now.',
+    anlam: { d: 'Artificial intelligence', h: 'How do different words find the same meaning?', p: ['In recruitment, candidates and positions are often compared word by word. Someone who describes the same skill differently never makes the list.', 'We compare sentences by what they mean. Switch between the two methods below and see the difference yourself.'], git: 'Explore SkillMatch AI' },
+    veri: { d: 'Engineering', h: 'When does a line become a column?', p: 'A technical drawing is clear to a person; to a computer it is only lines. Metraj AI explores how to recognise the element in those lines and calculate its quantity from section and height.', git: 'View Metraj AI' },
+    ilkeB: 'How do we work?', ilke: [['Reasons come before scores', 'A result that cannot show why it came out that way is of no use.'], ['People make the decision', 'The system prepares, compares and suggests. A person has the last word.'], ['Limits are written down', 'We do not present a prototype as a product, or a scenario as a result.']],
+    acikB: 'What we have not answered yet', acik: ['How closely does matching agree with real hiring outcomes?', 'Can meaning be captured in Turkish as well as it is in English?', 'Can one engine read the drawing habits of different offices?'],
+    yaz: 'If you are working on one of these questions, let’s meet.', git: 'Write to us about research',
   },
   dusunce: {
     q1: 'Everything begins with a question.', q2: 'What if it could be different?',
@@ -231,8 +247,8 @@ const en = {
   studyo: {
     baslik: 'Studio', h: 'An independent technology and digital product studio.',
     p: 'SRYVERSE brings artificial intelligence, engineering, data science, creative technology and human-centred design to the same table. It does research, develops technology and makes its own products. It applies the same method to the processes of organisations.',
-    k: 'Founder: Şule Sıray, whose background is in industrial engineering, leads the master’s research behind SkillMatch AI and the technical development of the products.',
-    l: [['Corporate solutions', 'corporate'], ['Academic research', 'research'], ['Philosophy and manifesto', 'vision']],
+    k: 'Founder: Şule Sıray, whose background is in industrial engineering, leads the studio’s research and the technical development of the products.',
+    l: [['Corporate solutions', 'corporate'], ['Research and development', 'research'], ['Philosophy and manifesto', 'vision']],
   },
   lab: {
     baslik: 'SRYVERSE LAB', giris: 'AI research, computational design, interaction experiments and engineering prototypes.', git: 'Enter the Lab', ac: 'Open', surgu: 'From marble to point cloud',
@@ -248,14 +264,14 @@ const en = {
         { t: 'İZ', s: 'Interaction experiment', p: 'A WebGL story that turns the search for a home into a city you travel through. Made for EstateMatch. Its listings and numbers are a scenario.', img: ['/studio/lab-iz.webp', 1280, 720, 'A frame from the İZ prototype: a misty field of buildings'], href: '/prototip/iz.html' },
       ] },
       { b: 'In research', p: 'There is a question and a method; the answer is not settled.', i: [
-        { t: 'Hybrid semantic matching', s: 'AI research', p: 'A method that joins semantic similarity and keyword overlap with adaptive weights. The subject of the master’s thesis. Validation against real hiring outcomes is the next step.', img: ['/studio/sm-kriter.webp', 556, 607, 'SkillMatch matching criteria and their weights'], href: '/research' },
+        { t: 'Meaning-based matching', s: 'AI research', p: 'How do people who describe the same skill in other words avoid being overlooked? The question behind SkillMatch AI. Testing it against real hiring outcomes is the next step.', img: ['/studio/sm-kriter.webp', 556, 607, 'SkillMatch matching criteria and their weights'], href: '/research' },
         { t: 'Paper editor', s: 'Concept', p: 'A tool for editing the background, ornament, photo and type of an invitation as separate layers, ready for print. Not built yet.' },
       ] },
     ],
   },
   iletisim: {
     baslik: 'Let’s imagine something that does not exist yet.', konu: 'What shall we talk about?',
-    konular: ['Collaboration', 'Corporate product demo', 'Project development', 'Creative technology', 'Metraj AI early access', 'Academic research'],
+    konular: ['Collaboration', 'Corporate product demo', 'Project development', 'Creative technology', 'Metraj AI early access', 'Research'],
     ad: 'Your name', eposta: 'Email', sirket: 'Company (if any)', onay: 'I agree to my details being processed so you can reply to this message.', mesaj: 'What you have in mind', gonder: 'Send', gidiyor: 'Sending',
     hata: { ad: 'What should we call you? Please add your name.', eposta: 'Please enter a valid email, such as name@domain.com.', mesaj: 'Please write a few words.', onay: 'We need your consent to get back to you.' },
     ok: 'Your message has reached us. Thank you.',

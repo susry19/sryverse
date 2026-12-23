@@ -150,10 +150,11 @@ def ag(im, w, adim, yon, bas, gen, koyu, kuvvet=.9, q=80, ad=''):
 def motif():
     ag(oran(met(337496), .03, .03, .97, .97), 1100, 13, (1, .3), .74, .3, False, ad='ag-leonardo')
     ag(Image.open(OUT / 'portre-547951.webp'), 760, 11, (1, .25), .56, .22, True, ad='ag-portre')
+    ag(oran(met(262990), .01, .01, .99, .97), 1100, 13, (.9, -.35), .22, .26, False, ad='ag-sutun')
     ag(Image.open(OUT.parent / 'villa/altinkale-960.webp'), 960, 11, (1, .3), .62, .24, True, ad='ag-villa')
 
 def skillmatch():
-    s = SM / 'backend/defense/static/shots'   # tezdeki canlı sistem, kurgusal aday verisi
+    s = SM / 'backend/defense/static/shots'   # canlı sistem, kurgusal aday verisi
     kaydet(oran(Image.open(s / 'score-why.jpg').convert('RGB'), 0, .02, .985, .80), 'sm-neden', None, 86)
     kaydet(oran(Image.open(s / 'criteria.jpg').convert('RGB'), 0, 0, 1, .665), 'sm-kriter', None, 86)
 

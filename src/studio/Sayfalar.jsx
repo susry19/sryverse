@@ -1,14 +1,13 @@
-import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { Component, useEffect, useRef, useState } from 'react'
 import { useHareket } from './kanca.js'
 import { Alt, Bag, Bel, Git, Resim, Saglayici, Ust, kaydir, useSite } from './Kabuk.jsx'
 import { Acilis, ArastirmaKapi, Dusunce, Eserler, Felsefe, Heykel, LabKapi, Manifesto, Metraj, StudyoBilgi, Surec } from './Sahneler.jsx'
 import Urunler from './Urunler.jsx'
+import Arastirma from './Arastirma.jsx'
 import Teknoloji, { Anlam } from './Teknoloji.jsx'
 import Iletisim from './Iletisim.jsx'
 import { yol } from '../useRoute.js'
 import './studio.css'
-
-const Arastirma = lazy(() => import('./Arastirma.jsx'))
 
 /* Bir sahne çökerse yalnız o düşer, sayfa ayakta kalır. */
 class Koru extends Component {
@@ -93,7 +92,7 @@ function Icerik() {
   }, [page])
   return (
     <main id="icerik">
-      {page === 'lab' ? <Lab /> : page === 'corporate' ? <Kurumsal /> : page === 'metraj' ? <MetrajSayfa /> : page === 'research' ? <Suspense fallback={<div style={{ minHeight: '100vh' }} />}><Arastirma /></Suspense> : page === 'vision' ? <><K><Manifesto tek /></K><K><Felsefe /></K><K><Surec /></K><K><Eserler /></K></> : <Ana />}
+      {page === 'lab' ? <Lab /> : page === 'corporate' ? <Kurumsal /> : page === 'metraj' ? <MetrajSayfa /> : page === 'research' ? <K><Arastirma /></K> : page === 'vision' ? <><K><Manifesto tek /></K><K><Felsefe /></K><K><Surec /></K><K><Eserler /></K></> : <Ana />}
       {page !== 'home' && <Iletisim />}
     </main>
   )

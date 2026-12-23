@@ -5,7 +5,6 @@ import { heykelKur } from './heykel.js'
 import { donusumKur } from './donusum.js'
 import { Hacim, MetrajTablo } from './Teknoloji.jsx'
 import KATMAN_KODU from './katman.js?raw'
-import TEZ from './tez.js'
 
 const koy = (el, s) => { if (el) for (const k in s) el.style[k] = s[k] }
 
@@ -165,12 +164,11 @@ export function Eserler() {
 
 /* ── Ana sayfa: araştırma, düşünce, lab, stüdyo ── */
 export function ArastirmaKapi() {
-  const { t, dil } = useSite(), A = t.aras, Z = TEZ[dil]
+  const { t } = useSite(), A = t.aras
   return (
     <section id="research" className="ak" data-ton="acik" data-sahne="studio">
-      <Bel className="tez"><p>{Z.kunye[3][1]}</p><p>{Z.kunye[2][1]}<br />{Z.tur}</p><p className="tez__ad">{Z.ad}</p><p>{Z.kunye[0][1]}</p><p>{Z.kunye[1][0]}: {Z.kunye[1][1]}<br />{Z.kunye[4][1].split(',')[0]}</p></Bel>
+      <figure><Resim src="/studio/ag-sutun.webp" w={1100} h={885} alt={A.alt} /><figcaption className="kunye">{A.kunye}</figcaption></figure>
       <div className="ak__metin"><h2 className="ufak-baslik">{A.baslik}</h2><h3 className="buyuk">{A.h}</h3><p className="giris">{A.p}</p>
-        <figure className="ak__formul"><p className="tekn"><span>P = S·w + K·(1 − w)</span><span>w = {dil === 'tr' ? '0,85' : '0.85'}{'  '}S {'>'} 70</span><span>w = {dil === 'tr' ? '0,55' : '0.55'}{'  '}S ≤ 70</span></p><figcaption className="kunye">{A.formul}</figcaption></figure>
         <p className="eylem"><Git sayfa="research" className="dugme">{A.git}</Git></p></div>
     </section>
   )

@@ -20,7 +20,7 @@ const ROUTES = {
   '': 'home', 'lab': 'lab', 'sryverse-lab': 'lab', 'kurumsal': 'corporate', 'kurumsal-cozumler': 'corporate', 'corporate': 'corporate',
   'skillmatch': 'skillmatch', 'skillmatch-ai': 'skillmatch', 'estatematch': 'estatematch', 'estatematch-ai': 'estatematch',
   'estatematch/features': 'estatematchFeatures', 'estatematch/ozellikler': 'estatematchFeatures',
-  'vizyon': 'vision', 'vision': 'vision', 'felsefe': 'vision', 'philosophy': 'vision', 'research': 'research', 'arastirma': 'research', 'tez': 'research', 'metraj': 'metraj', 'metraj-ai': 'metraj',
+  'vizyon': 'vision', 'vision': 'vision', 'felsefe': 'vision', 'philosophy': 'vision', 'research': 'research', 'arastirma': 'research', 'metraj': 'metraj', 'metraj-ai': 'metraj',
 }
 
 function oku() {
