@@ -31,7 +31,7 @@ const kagit='background:#2e221c url(/s/album-kagit.jpg) 0 0/2000px';
 const album=(ad,oran,w,cx,cy,don,not=[],px=62)=>{const k=el('inset:0;overflow:hidden;'+kagit),h=w*oran,z=el('inset:0;transform-origin:'+cx+'px '+cy+'px',k),f=el(`left:${cx-w/2}px;top:${cy-h/2}px;width:${w}px;height:${h}px;transform:rotate(${don}deg);background:url(/s/eski-${ad}.jpg) 50% 50%/cover;outline:${13*olc}px solid #e9dabb;box-shadow:0 ${10*olc}px ${34*olc}px ${10*olc}px rgba(8,3,2,.75)`,z);
  const c=74*olc,d=17*olc;[[`left:${-d}px;top:${-d}px`,'0 0,100% 0,0 100%'],[`right:${-d}px;top:${-d}px`,'0 0,100% 0,100% 100%'],[`left:${-d}px;bottom:${-d}px`,'0 0,100% 100%,0 100%'],[`right:${-d}px;bottom:${-d}px`,'100% 0,100% 100%,0 100%']].forEach(([y,p])=>el(`${y};width:${c}px;height:${c}px;background:linear-gradient(135deg,#1b120e,#3c2c22);clip-path:polygon(${p})`,f));
  k.L=not.map((l,n)=>el(`left:${cx-w/2+6}px;top:${cy+h/2+(44+n*px*1.18)*olc}px;font:400 ${px*olc}px/1.2 El;color:#eadfc9;white-space:nowrap;transform:rotate(${don*.6}deg)`,z,l));k.z=z;k.f=f;return k};
-const kalem=(L,t,a,ar=.95,sn=.9)=>L.forEach((l,n)=>{const q=ara(t,a+n*ar,a+n*ar+sn);l.style.clipPath=`inset(-30% ${100-q*107}% -30% -6%)`});
+const kalem=(L,t,a,ar=.95,sn=.9)=>L.forEach((l,n)=>{const q=ara(t,a+n*ar,a+n*ar+sn);l.style.visibility=q?'inherit':'hidden';l.style.clipPath=`inset(-30% ${100-q*107}% -30% -6%)`});
 const kadife=()=>el(`inset:-60px;background:url(/r/burgundy/0000.jpg) 50% 0/340% auto;filter:blur(16px) brightness(.62)`);
 let ciz,sure;
 
