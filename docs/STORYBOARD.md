@@ -12,7 +12,7 @@ SkillMatch'te çizgi **bir insanı izler**: portre, özgeçmiş, yetenek haritas
 | 2 | Araştırma | Bilimsel yöntem; yapay zekâ, veri bilimi | Sekiz cümlenin gerçek vektör dalgaları | |
 | 3 | Mühendislik | Çalışan sistem; yazılım, otomasyon, kurumsal sistemler | Anlamca yakın cümleleri bağlayan ağ | Kelimeyle / Anlamla |
 | 4 | Tasarım | İnsan deneyimi; yaratıcı teknoloji | Gerçek bir ürün ekranının iskeleti | Çizgi / Ekran sürgüsü |
-| 5 | Ürün | Dört ürün, birer satır, doğrudan bağlantı | Dizinin dört satır çizgisi | Satıra gelince çizgi dalgalanır |
+| 5 | Ürün | Dört ürün, birer satır, doğrudan bağlantı | Dizinin dört satır çizgisi | Satıra gelince çizgi dalgalanır, sağdaki sergi nesnesi değişir |
 | 6 | Stüdyo, iletişim | Kiminle çalışılır, nasıl ulaşılır | | |
 
 Çizgiler hiçbir bölümde sıfırlanmaz. Sahne sabitlenmez: her bölümün akıştaki `[data-yer]` kutusu ölçülür, çizgiler kutudan kutuya taşınır.

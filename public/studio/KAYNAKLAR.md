@@ -36,3 +36,10 @@ Kayıt: `https://www.metmuseum.org/art/collection/search/<nesne no>`
 - `ag-villa`: EstateMatch'in temsili mülk fotoğrafı; gerçek bir ilan değildir.
 
 `src/studio/vektor.json`, `tools/studio/vektor.py` ile açık kaynaklı all-MiniLM-L6-v2 (Apache 2.0) modelinden hesaplanır.
+
+## Işın izlenmiş nesneler (`tools/studio/nesne.py`, Blender)
+
+- `nesne-skillmatch`: "Infinite, 3D Head Scan", Lee Perry-Smith, CC BY 3.0 (www.triplegangers.com). Taramadan yatay kesit çizgileri çıkarıldı, bağ ağı eklendi.
+- `nesne-estatematch`, `nesne-memories`, `nesne-metraj`, `duvar-*`: tamamen kodla modellendi, dış kaynak yoktur.
+- `masa`: kodla modellendi; kâğıttaki çizgiler `kontur.bin`den gelir (The Met, CC0).
+- `gren.png`: hesaplanmış gürültü.

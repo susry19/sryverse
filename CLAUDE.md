@@ -43,6 +43,9 @@ Old hashes (`#work`, `#process`, `#manifesto`, `#methodology`, `#usecases`) are 
 - `src/studio/`: the studio site.
   - `icerik.js`: **all** TR/EN copy.
   - `Ana.jsx`: the home page. `cizgi.js`: its single motif, 96 lines on one canvas that move between the `[data-yer]` boxes (statue contours, contours alone, sentence vectors, network, product screen, index rows). Nothing is pinned. Contours come from `tools/studio/kontur.py` (`public/studio/kontur.bin`).
+  - **Transition timing lives in layout.** `cizgi.js` derives it from the `[data-yer]` and `[data-satir]` boxes, so decoration on the home page must never move them (use backgrounds or absolute positions). After any home page change run `node tools/studio/kutular.cjs <old url> <new url>`; every box must stay within 1 px. The owner is happy with the transitions: do not change them unasked.
+  - `Cizim.jsx`: shared static drawings (graduated ring, architecture diagram). Section surfaces share one rendered wall (`duvar-koyu/acik.webp`), one grain (`gren.png`) and light from the upper left.
+  - Product index: four rendered objects (`nesne-*.webp`), switched only by hover and focus; small thumbnails on touch and narrow screens. One-line descriptions, no screenshots or feature lists. Objects, studio table and wall come from `tools/studio/nesne.py` (Blender `bpy`), then `tools/studio/zemin.py`.
   - `Teknoloji.jsx`: explainers used on `/research`, `/lab` and `/kurumsal` (`useDonusum`: scroll drives them until the visitor touches the slider).
   - `Arastirma.jsx`: `/research`, the open research questions and the SkillMatch case study. `Sahneler.jsx`: statue, philosophy page scenes, Metraj.
   - `Sayfalar.jsx`: page composition, SEO, Lab, error boundary. `Kabuk.jsx`: header, products menu, footer, links. `Iletisim.jsx`: contact form (`Git konu={n}` preselects a topic).
@@ -64,7 +67,7 @@ Old hashes (`#work`, `#process`, `#manifesto`, `#methodology`, `#usecases`) are 
 7. Each section owns its background and sets `data-ton` (`koyu`/`acik`) for the header and `data-sahne` for sound.
 
 Colours: forest `#0b3d2e` / `#062b20`, onyx `#0b1310`, stone `#d6d2c6` / `#e9e6dd`, bronze `#7a5a32` on light and `#c9a673` on dark, burgundy `#3a0e18` for Memories only.
-Type: Cormorant Garamond 500 for display, Instrument Sans for text, IBM Plex Mono for technical labels and numbers, self-hosted through `@fontsource`.
+Type: Cormorant Garamond 500 for display, Instrument Sans for text, IBM Plex Mono for data and numbers (labels on the home page are sans), self-hosted through `@fontsource`.
 Avoid: robot heads, neon, purple-blue gradients, fake terminals, generic SaaS cards.
 
 ## Contact form

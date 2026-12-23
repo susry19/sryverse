@@ -24,7 +24,8 @@ const tr = {
     merak: { ad: 'Merak', oz: 'Önce problemi anlarız.', p: 'İki bin dört yüz yıl önce biri, düşünen bir insanı mermere aktardı. Aynı yüzeye bugün bakınca çizgiler görüyoruz: yükseklik, eğim, ritim. Bir ürüne de böyle başlarız; insana ve gerçekten neye ihtiyaç duyduğuna uzun uzun bakarak.', alan: 'İnsan odaklı tasarım', git: ['Felsefemiz', 'vision'],
       alt: 'Heykelin eş yükselti çizgileri', not: 'Çizgiler, heykelin yükseklik alanından hesaplandı. Bir kadının mermer mezar steli, MÖ 4. yüzyıl. The Met, CC0.' },
     aras: { ad: 'Araştırma', oz: 'Sonra bilimsel yöntemle inceleriz.', p: 'Gözlem, ölçülebildiğinde bilgiye dönüşür. Bir dil modeli her cümleyi yüzlerce sayıyla anlatır. Buradaki her dalga, bir iş ilanından ya da özgeçmişten alınmış örnek bir cümlenin sayılarıdır.', alan: 'Yapay zekâ, veri bilimi', git: ['Araştırmalarımız', 'research'],
-      not: 'Gerçek hesaplama: açık kaynaklı all-MiniLM-L6-v2 modeli, İngilizce örnek ifadeler, 384 boyutun ilk 48’i.' },
+      not: 'Gerçek hesaplama: açık kaynaklı all-MiniLM-L6-v2 modeli, İngilizce örnek ifadeler, 384 boyutun ilk 48’i.',
+      belge: { yontem: 'Yöntem: Tasarım Bilimi Araştırması', git: 'Araştırma kaydını aç' } },
     muh: { ad: 'Mühendislik', oz: 'Bulduğumuzu çalışan bir sisteme dönüştürürüz.', p: 'Sayılar birbirine bağlanınca sistem ortaya çıkar. Başka kelimelerle yazılmış yetkinlikleri buluşturan, onayları doğru kişiye ulaştıran, teknik çizimden hesap çıkaran yazılımlar geliştiriyoruz.', alan: 'Yazılım mühendisliği, süreç otomasyonu, kurumsal sistemler', git: ['Kurumsal çözümler', 'corporate'],
       kip: 'Karşılaştırma yöntemi', kel: 'Kelimeyle', anl: 'Anlamla', kelSon: 'Ortak kelime yok, bağ kurulamıyor.', anlSon: 'Her ihtiyaç, özgeçmişteki karşılığını buluyor.', not: 'Sayılar kosinüs benzerliğidir. Yöntemi anlatan bir deneydir, SkillMatch’in canlı çıktısı değildir.' },
     tas: { ad: 'Tasarım', oz: 'Sistemi insanın diline çeviririz.', p: 'Ağ, okunabilir bir ekrana dönüşür. Puanın yanına gerekçesi gelir, eksik olan açıkça yazılır. Estetik burada başlar: neyin önce görüleceğine karar vermekle.', alan: 'Deneyim tasarımı, yaratıcı teknoloji', git: ['SRYVERSE LAB', 'lab'],
@@ -33,10 +34,10 @@ const tr = {
   urunler: {
     ad: 'Ürün', oz: 'Ve fikir gerçek dünyaya ulaşır.', git: 'Ürüne git',
     l: {
-      skillmatch: { ad: 'SkillMatch AI', kisa: 'Yapay zekâ ve işe alım', p: 'Yapay zekâ destekli işe alım ve yetenek yönetimi.', alt: 'SkillMatch’te bir eşleşmenin gerekçesi: güçlü yönler ve mülakatta doğrulanacaklar', b: [['Ürünü keşfet', '/skillmatch'], ['Uygulamaya git', SKILL_APP]] },
-      estatematch: { ad: 'EstateMatch', kisa: 'Gayrimenkul zekâsı', p: 'Akıllı gayrimenkul eşleştirme ve portföy yönetimi.', alt: 'EstateMatch’te bir müşteri için önerilen mülkler ve nedenleri', b: [['Ürünü keşfet', '/estatematch'], ['Uygulamaya git', ESTATE_APP]] },
-      memories: { ad: 'Memories', kisa: 'Yaratıcı dijital deneyimler', p: 'Sanal davetiye, fotoğraflı davetiye, dijital anı defteri ve kişiselleştirilmiş tasarım.', alt: 'Memories davetiye tasarım ekranı: koleksiyon seçimi', b: [['Ürünü keşfet', MEMORY_URL + '/'], ['Davetiye tasarla', MEMORY_URL + '/davetiye/tasarla'], ['Anı defteri tasarla', MEMORY_URL + '/tasarla']] },
-      metraj: { ad: 'Metraj AI', kisa: 'Hesaplamalı mühendislik', p: 'Teknik çizim analizi ve mühendislik hesaplama sistemleri.', durum: 'Geliştirme aşamasında', alt: 'Metraj AI’ın örnek çizimden çıkardığı iki kolon ve bir perde', b: [['Projeyi incele', '/metraj'], ['Erken erişim iste', '#contact']] },
+      skillmatch: { ad: 'SkillMatch AI', kisa: 'Yapay zekâ ve işe alım', nesne: 'Kesit çizgileri ve anlam bağlarından bir insan formu', p: 'Yapay zekâ destekli işe alım ve yetenek yönetimi.', alt: 'SkillMatch’te bir eşleşmenin gerekçesi: güçlü yönler ve mülakatta doğrulanacaklar', b: [['Ürünü keşfet', '/skillmatch'], ['Uygulamaya git', SKILL_APP]] },
+      estatematch: { ad: 'EstateMatch', kisa: 'Gayrimenkul zekâsı', nesne: 'Kat planından türeyen parametrik bir yapı', p: 'Akıllı gayrimenkul eşleştirme ve portföy yönetimi.', alt: 'EstateMatch’te bir müşteri için önerilen mülkler ve nedenleri', b: [['Ürünü keşfet', '/estatematch'], ['Uygulamaya git', ESTATE_APP]] },
+      memories: { ad: 'Memories', kisa: 'Yaratıcı dijital deneyimler', nesne: 'Zaman halkaları, antik çerçeve ve mum mühür', p: 'Sanal davetiye, fotoğraflı davetiye, dijital anı defteri ve kişiselleştirilmiş tasarım.', alt: 'Memories davetiye tasarım ekranı: koleksiyon seçimi', b: [['Ürünü keşfet', MEMORY_URL + '/'], ['Davetiye tasarla', MEMORY_URL + '/davetiye/tasarla'], ['Anı defteri tasarla', MEMORY_URL + '/tasarla']] },
+      metraj: { ad: 'Metraj AI', kisa: 'Hesaplamalı mühendislik', nesne: 'Betondan donatıya, donatıdan çizime bir birleşim', p: 'Teknik çizim analizi ve mühendislik hesaplama sistemleri.', durum: 'Geliştirme aşamasında', alt: 'Metraj AI’ın örnek çizimden çıkardığı iki kolon ve bir perde', b: [['Projeyi incele', '/metraj'], ['Erken erişim iste', '#contact']] },
     },
     not: 'Ürün ekranları gerçektir; içlerindeki aday, müşteri ve ilan kayıtları kurgusaldır. Mülk fotoğrafı temsilidir. Eserler: Eutyches adlı çocuk, MS 100–150; Quarenghi, Aleksandr Sarayı planı. The Met, CC0.',
   },
@@ -114,7 +115,7 @@ const tr = {
   },
   eser: { baslik: 'Eserler ve kaynakları', p: 'Bu sitede klasik sanat süs olarak durmaz. Her eser bir ürünün ya da bir yöntemin çıkış noktasıdır.', rayAd: 'Eserler galerisi' },
   studyo: {
-    baslik: 'Stüdyo', h: 'Kendi ürünlerimizi geliştiriyor, aynı yöntemle kurumlarla çalışıyoruz.',
+    baslik: 'Stüdyo', alt: 'Çalışma masası: kâğıda çizilmiş heykel konturları, pirinç pergel, mermer küre ve donatılı beton numune', h: 'Kendi ürünlerimizi geliştiriyor, aynı yöntemle kurumlarla çalışıyoruz.',
     p: 'SRYVERSE bağımsız bir stüdyodur. Araştırmayı, mühendisliği ve tasarımı aynı masada yürütür; bir süreci önce gözlemler, sonra modeller, en son yazılıma dönüştürür.',
     l: [['Kurumsal çözümler', 'corporate'], ['Araştırma ve geliştirme', 'research'], ['Felsefe ve manifesto', 'vision']],
   },
@@ -152,7 +153,7 @@ const tr = {
     k: [['İşe alım ekipleri', 'Doğru yeteneği daha tutarlı ölçütlerle işe alın.'], ['Gayrimenkul acenteleri', 'Mülkleri, müşterileri ve fırsatları eşleştirin.'], ['İnsan kaynakları', 'İnsan verilerini stratejik içgörülere dönüştürün.'], ['Operasyon ekipleri', 'İş akışlarını otomatize edin, sürtüşmeyi azaltın.'], ['İş analistleri', 'Veriyi, yapay zekâ yardımıyla kararlara dönüştürün.'], ['Dönüşüm liderleri', 'Geleceğin organizasyonunu inşa edin.']],
   },
   metrajSayfa: { okur: 'Bugün ne yapıyor?', l: ['DXF çizimindeki kolon, perde ve tarama geometrisini okur.', 'Beton hacmini ve kalıp alanını kesit ve yükseklikten hesaplar.', 'Donatı etiketlerini çözer; çapa göre ağırlık döker.', 'Sonucu Excel metraj cetveli olarak verir.'], durum: 'Nerede duruyor?', dp: 'Hesap motoru örnek çizimlerle çalışıyor. Gerçek projelerdeki farklı katman düzenleri ve yazım biçimleri üzerinde geliştirmeye devam ediyoruz. Sonuçlar bugün için mühendis kontrolünün yerine geçmez.' },
-  alt: { urun: 'Ürünler', studyo: 'Stüdyo', iletisim: 'İletişim', kurumsal: 'Kurumsal çözümler', felsefe: 'Felsefe ve manifesto', arastirma: 'Araştırma', hak: 'Tüm hakları saklıdır.', sanat: 'Müze eserleri: The Metropolitan Museum of Art, Open Access (CC0).' },
+  alt: { urun: 'Ürünler', studyo: 'Stüdyo', iletisim: 'İletişim', kurumsal: 'Kurumsal çözümler', felsefe: 'Felsefe ve manifesto', arastirma: 'Araştırma', hak: 'Tüm hakları saklıdır.', sanat: 'Müze eserleri: The Metropolitan Museum of Art, Open Access (CC0). Portre taraması: Lee Perry-Smith, CC BY 3.0.' },
 }
 
 const en = {
@@ -177,7 +178,8 @@ const en = {
     merak: { ad: 'Curiosity', oz: 'First, we understand the problem.', p: 'Twenty-four centuries ago, someone carved a person deep in thought. Looking at the same surface today, we see lines: height, slope, rhythm. We begin a product the same way, by looking closely at people and what they really need.', alan: 'Human-centred design', git: ['Our philosophy', 'vision'],
       alt: 'Contour lines of the statue', not: 'The lines are computed from the height field of the statue. Marble stele of a woman, 4th century BC. The Met, CC0.' },
     aras: { ad: 'Research', oz: 'Then we study it with method.', p: 'An observation becomes knowledge once it can be measured. A language model describes every sentence with hundreds of numbers. Each wave here is the numbers of one sample sentence from a job post or a CV.', alan: 'Artificial intelligence, data science', git: ['Our research', 'research'],
-      not: 'A real computation: the open-source all-MiniLM-L6-v2 model, sample phrases, the first 48 of 384 dimensions.' },
+      not: 'A real computation: the open-source all-MiniLM-L6-v2 model, sample phrases, the first 48 of 384 dimensions.',
+      belge: { yontem: 'Method: Design Science Research', git: 'Open the research record' } },
     muh: { ad: 'Engineering', oz: 'We turn what we find into a working system.', p: 'When numbers connect, a system appears. We build software that matches skills written in different words, brings approvals to the right person and turns technical drawings into calculations.', alan: 'Software engineering, process automation, enterprise systems', git: ['Corporate solutions', 'corporate'],
       kip: 'Comparison method', kel: 'By word', anl: 'By meaning', kelSon: 'No words in common, so no link is made.', anlSon: 'Each need finds its counterpart in the CV.', not: 'The numbers are cosine similarities. This experiment explains the method; it is not live SkillMatch output.' },
     tas: { ad: 'Design', oz: 'We translate the system for people.', p: 'The network becomes a screen that can be read. The reason sits next to the score, and what is missing is written plainly. This is where aesthetics begin: in deciding what is seen first.', alan: 'Experience design, creative technology', git: ['SRYVERSE LAB', 'lab'],
@@ -186,10 +188,10 @@ const en = {
   urunler: {
     ad: 'Product', oz: 'And the idea reaches the real world.', git: 'Open',
     l: {
-      skillmatch: { ad: 'SkillMatch AI', kisa: 'AI for recruitment', p: 'AI-assisted recruitment and talent management.', alt: 'Why a candidate matches in SkillMatch: strengths and points to verify in the interview', b: [['Explore product', '/skillmatch'], ['Open the app', SKILL_APP]] },
-      estatematch: { ad: 'EstateMatch', kisa: 'Real estate intelligence', p: 'Intelligent property matching and portfolio management.', alt: 'Properties suggested to a client in EstateMatch, with the reasons', b: [['Explore (Turkish)', '/estatematch'], ['Open the app', ESTATE_APP]] },
-      memories: { ad: 'Memories', kisa: 'Creative digital experiences', p: 'Virtual and photo invitations, digital memory books, personalised design.', alt: 'Memories invitation designer: choosing a collection', b: [['Explore product', MEMORY_URL + '/'], ['Design an invitation', MEMORY_URL + '/davetiye/tasarla'], ['Design a memory book', MEMORY_URL + '/tasarla']] },
-      metraj: { ad: 'Metraj AI', kisa: 'Computational engineering', p: 'Technical drawing analysis and engineering calculation systems.', durum: 'In development', alt: 'Two columns and a wall that Metraj AI extracted from a sample drawing', b: [['View the project', '/metraj'], ['Ask for early access', '#contact']] },
+      skillmatch: { ad: 'SkillMatch AI', kisa: 'AI for recruitment', nesne: 'A human form made of section lines and semantic links', p: 'AI-assisted recruitment and talent management.', alt: 'Why a candidate matches in SkillMatch: strengths and points to verify in the interview', b: [['Explore product', '/skillmatch'], ['Open the app', SKILL_APP]] },
+      estatematch: { ad: 'EstateMatch', kisa: 'Real estate intelligence', nesne: 'A parametric building grown from its floor plan', p: 'Intelligent property matching and portfolio management.', alt: 'Properties suggested to a client in EstateMatch, with the reasons', b: [['Explore (Turkish)', '/estatematch'], ['Open the app', ESTATE_APP]] },
+      memories: { ad: 'Memories', kisa: 'Creative digital experiences', nesne: 'Rings of time, an antique frame and a wax seal', p: 'Virtual and photo invitations, digital memory books, personalised design.', alt: 'Memories invitation designer: choosing a collection', b: [['Explore product', MEMORY_URL + '/'], ['Design an invitation', MEMORY_URL + '/davetiye/tasarla'], ['Design a memory book', MEMORY_URL + '/tasarla']] },
+      metraj: { ad: 'Metraj AI', kisa: 'Computational engineering', nesne: 'A joint that turns from concrete to rebar to drawing', p: 'Technical drawing analysis and engineering calculation systems.', durum: 'In development', alt: 'Two columns and a wall that Metraj AI extracted from a sample drawing', b: [['View the project', '/metraj'], ['Ask for early access', '#contact']] },
     },
     not: 'The product screens are real; the candidates, clients and listings in them are fictional. The property photograph is representative. Artworks: The Boy Eutyches, AD 100–150; Quarenghi, plan of the Alexander Palace. The Met, CC0.',
   },
@@ -258,7 +260,7 @@ const en = {
   },
   eser: { baslik: 'The works and their sources', p: 'Classical art is not decoration on this site. Each work is the starting point of a product or a method.', rayAd: 'Gallery of works' },
   studyo: {
-    baslik: 'Studio', h: 'We build our own products, and work with organisations the same way.',
+    baslik: 'Studio', alt: 'Studio table: contour lines of the statue on paper, brass dividers, a marble sphere and a reinforced concrete sample', h: 'We build our own products, and work with organisations the same way.',
     p: 'SRYVERSE is an independent studio. Research, engineering and design share one table: we observe a process first, then model it, and turn it into software last.',
     l: [['Corporate solutions', 'corporate'], ['Research and development', 'research'], ['Philosophy and manifesto', 'vision']],
   },
@@ -296,6 +298,6 @@ const en = {
     k: [['Recruitment teams', 'Hire the right talent with more consistent criteria.'], ['Real estate agencies', 'Match properties, clients and opportunities.'], ['HR departments', 'Turn people data into strategic insight.'], ['Operations teams', 'Automate workflows and reduce friction.'], ['Business analysts', 'Turn data into decisions with the help of AI.'], ['Transformation leaders', 'Build the organisation of the future.']],
   },
   metrajSayfa: { okur: 'What does it do today?', l: ['Reads column, wall and hatch geometry in a DXF drawing.', 'Computes concrete volume and formwork area from section and height.', 'Parses reinforcement labels and lists weight by diameter.', 'Delivers the result as an Excel quantity sheet.'], durum: 'Where does it stand?', dp: 'The engine works on sample drawings. We are still developing it for the different layer structures and labelling habits of real projects. For now, its results do not replace an engineer’s review.' },
-  alt: { urun: 'Products', studyo: 'Studio', iletisim: 'Contact', kurumsal: 'Corporate solutions', felsefe: 'Philosophy and manifesto', arastirma: 'Research', hak: 'All rights reserved.', sanat: 'Museum works: The Metropolitan Museum of Art, Open Access (CC0).' },
+  alt: { urun: 'Products', studyo: 'Studio', iletisim: 'Contact', kurumsal: 'Corporate solutions', felsefe: 'Philosophy and manifesto', arastirma: 'Research', hak: 'All rights reserved.', sanat: 'Museum works: The Metropolitan Museum of Art, Open Access (CC0). Portrait scan: Lee Perry-Smith, CC BY 3.0.' },
 }
 export default { tr, en }
