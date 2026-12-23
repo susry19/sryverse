@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Resim, useSite } from './Kabuk.jsx'
+import { Resim, secili, useSite } from './Kabuk.jsx'
 import { wa } from './baglantilar.js'
 
 /* SkillMatch demo formuyla aynı uç noktaya gider (api/demo.js). Yalnızca açık bir JSON onayı
@@ -9,11 +9,13 @@ const BOS = { konu: 0, ad: '', sirket: '', eposta: '', mesaj: '', onay: false, w
 
 export default function Iletisim() {
   const { t } = useSite(), T = t.iletisim
-  const [f, setF] = useState(BOS), [hata, setHata] = useState({}), [durum, setDurum] = useState('')
+  const [f, setF] = useState(() => ({ ...BOS, konu: secili.konu })), [hata, setHata] = useState({}), [durum, setDurum] = useState('')
   const sonuc = useRef(null), form = useRef(null)
   const yaz = (k) => (e) => { setF(x => ({ ...x, [k]: e.target.value })); if (hata[k]) setHata(h => ({ ...h, [k]: '' })) }
   const metin = `${T.selam}\n\n${T.konular[f.konu]}\n${f.mesaj.trim()}\n\n${[f.ad, f.sirket, f.eposta].map(x => x.trim()).filter(Boolean).join('\n')}`
   useEffect(() => { if (durum && durum !== 'gidiyor') sonuc.current?.focus() }, [durum])
+
+  useEffect(() => { const g = () => setF(x => ({ ...x, konu: secili.konu })); addEventListener('konu', g); return () => { removeEventListener('konu', g); secili.konu = 0 } }, [])
 
   const gonder = async (e) => {
     e.preventDefault()

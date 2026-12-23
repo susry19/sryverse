@@ -17,12 +17,17 @@ export function kaydir(hash) {
   el.focus({ preventScroll: true })
 }
 
+/* İletişim formunda önceden seçilecek konu. Form açıksa hemen, değilse açılınca okunur. */
+export const secili = { konu: 0 }
+const konuSec = (n) => { secili.konu = n; dispatchEvent(new Event('konu')) }
+
 /** Site içi bağlantı: gerçek href taşır, tıklamada sayfayı yenilemeden gider. */
-export function Git({ sayfa = 'home', hash = '', children, onGit, ...o }) {
+export function Git({ sayfa = 'home', hash = '', konu, children, onGit, ...o }) {
   const { dil, setPage, page } = useSite()
   const tik = (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return
     e.preventDefault(); onGit?.()
+    if (konu !== undefined) konuSec(konu)
     if (sayfa === page) { if (hash) { history.replaceState(null, '', yol(page, dil) + hash); kaydir(hash) } else window.scrollTo({ top: 0, behavior: hareketAz() ? 'auto' : 'smooth' }) }
     else setPage(sayfa, { hash })
   }
@@ -34,13 +39,39 @@ export const Dis = ({ href, children, ...o }) => {
 }
 /** Site içi yol ('/skillmatch') ya da dış adres; ikisine de doğru davranır. */
 export function Bag({ href, children, ...o }) {
-  const sayfa = { '/skillmatch': 'skillmatch', '/estatematch': 'estatematch', '/metraj': 'metraj', '/lab': 'lab' }[href]
+  const sayfa = { '/skillmatch': 'skillmatch', '/estatematch': 'estatematch', '/metraj': 'metraj', '/lab': 'lab', '/research': 'research' }[href]
   return sayfa ? <Git sayfa={sayfa} {...o}>{children}</Git> : <Dis href={href} {...o}>{children}</Dis>
 }
 export const Bel = ({ as: E = 'div', className = '', ...o }) => <E ref={useBel()} className={`bel ${className}`} {...o} />
 export const Resim = ({ src, w, h, alt = '', ...o }) => <img src={src} width={w} height={h} alt={alt} loading="lazy" decoding="async" {...o} />
 
-const NAV = [['studio', 'home', '#studio'], ['work', 'home', '#work'], ['philosophy', 'home', '#philosophy'], ['lab', 'lab', ''], ['contact', 'home', '#contact']]
+const NAV = [['teknoloji', 'home', '#technology'], ['arastirma', 'research', ''], ['lab', 'lab', ''], ['studio', 'home', '#studio'], ['contact', 'home', '#contact']]
+const MENU_RESIM = { skillmatch: 'ag-portre', estatematch: 'ag-villa', memories: 'kit-burgundy-heirloom', metraj: 'plan' }
+
+/* Ürünler menüsü: düğmeyle açılır, Escape / dışarı tıklama / odağın çıkmasıyla kapanır.
+   Dar ekranda tam sayfa menünün içinde hep açık durur. */
+function UrunMenu({ onGit }) {
+  const { t } = useSite(), U = t.urunler, [a, setA] = useState(false), kutu = useRef(null), dugme = useRef(null)
+  useEffect(() => {
+    if (!a) return
+    const dis = (e) => { if (!kutu.current?.contains(e.target)) setA(false) }
+    const tus = (e) => { if (e.key === 'Escape') { setA(false); dugme.current?.focus() } }
+    document.addEventListener('pointerdown', dis); document.addEventListener('keydown', tus)
+    return () => { document.removeEventListener('pointerdown', dis); document.removeEventListener('keydown', tus) }
+  }, [a])
+  const kapat = () => { setA(false); onGit() }
+  return (
+    <div ref={kutu} className="um" data-acik={a || undefined} onBlur={e => { if (e.relatedTarget && !kutu.current.contains(e.relatedTarget)) setA(false) }}>
+      <button ref={dugme} type="button" className="um__d" aria-expanded={a} aria-controls="urun-menu" onClick={() => setA(!a)}>{t.nav.urunler}<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.3" /></svg></button>
+      <ul id="urun-menu" className="um__p">{Object.entries(U.l).map(([k, u]) => {
+        const [[, h], ikinci] = u.b
+        return <li key={k}><Bag href={h} className="um__u" onGit={kapat} onClickCapture={h.startsWith('http') ? kapat : undefined}><img src={`/studio/${MENU_RESIM[k]}.webp`} alt="" width="160" height="200" loading="lazy" /><strong>{u.ad}</strong><span>{u.durum || u.p}</span></Bag>
+          {ikinci[1].startsWith('http') && <Dis href={ikinci[1]} className="bag" aria-label={`${u.ad}: ${ikinci[0]}`}>{ikinci[0]}</Dis>}</li>
+      })}</ul>
+    </div>
+  )
+}
+
 
 export function Ust() {
   const { t, dil, page, setPage } = useSite()
@@ -52,7 +83,7 @@ export function Ust() {
     let son = window.scrollY
     const f = () => {
       const y = window.scrollY; if (Math.abs(y - son) < 6) return
-      ust.current?.toggleAttribute('data-cekik', y > son && y > 120); ust.current?.toggleAttribute('data-ustte', y > 120); son = y
+      ust.current?.toggleAttribute('data-cekik', y > son && y > 120 && !ust.current.querySelector('.um[data-acik]')); ust.current?.toggleAttribute('data-ustte', y > 120); son = y
     }
     addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f)
   }, [])
@@ -70,7 +101,7 @@ export function Ust() {
   useEffect(() => {
     if (!acik) return
     const eski = document.body.style.overflow; document.body.style.overflow = 'hidden'
-    nav.current?.querySelector('a')?.focus()
+    ;[...nav.current.querySelectorAll('a')].find(x => x.offsetParent)?.focus()
     const tus = (e) => {
       if (e.key === 'Escape') { setAcik(false); dugme.current?.focus() }
       if (e.key !== 'Tab') return
@@ -90,6 +121,7 @@ export function Ust() {
         <span>SRYVERSE</span>
       </Git>
       <nav id="ust-nav" ref={nav} className="ust__nav" aria-label={t.menu}>
+        <UrunMenu onGit={() => setAcik(false)} />
         {NAV.map(([k, s, h]) => <Git key={k} sayfa={s} hash={h} onGit={() => setAcik(false)} aria-current={page === s && !h ? 'page' : undefined}>{t.nav[k]}</Git>)}
       </nav>
       <div className="ust__arac">
@@ -106,10 +138,10 @@ export function Alt() {
   return (
     <footer className="alt" data-ton="koyu">
       <div className="alt__ust">
-        <div className="alt__marka"><img src="/sryverse-badge-white.png" width="328" height="316" alt="SRYVERSE" loading="lazy" /><p>{t.hero.soz}</p></div>
-        <div><h2>{t.alt.urun}</h2><Git sayfa="skillmatch">SkillMatch</Git><Git sayfa="estatematch">EstateMatch</Git><Dis href={MEMORY_URL}>Memories</Dis><Git sayfa="metraj">Metraj AI</Git></div>
-        <div><h2>{t.alt.studyo}</h2><Git sayfa="vision">{t.alt.felsefe}</Git><Git sayfa="lab">SRYVERSE LAB</Git><Git sayfa="corporate">{t.alt.kurumsal}</Git></div>
-        <div><h2>{dil === 'tr' ? 'İletişim' : 'Contact'}</h2><Dis href={wa(dil === 'tr' ? 'Merhaba, SRYVERSE hakkında bilgi almak istiyorum.' : 'Hello, I would like to know more about SRYVERSE.')}>WhatsApp</Dis>{SOSYAL.map(([a, u]) => <Dis key={a} href={u}>{a}</Dis>)}</div>
+        <div className="alt__marka"><img src="/sryverse-badge-white.png" width="328" height="316" alt="SRYVERSE" loading="lazy" /><p>{t.hero.h.join(' ')}</p></div>
+        <div><h2>{t.alt.urun}</h2><Git sayfa="skillmatch">SkillMatch AI</Git><Git sayfa="estatematch">EstateMatch</Git><Dis href={MEMORY_URL}>Memories</Dis><Git sayfa="metraj">Metraj AI</Git></div>
+        <div><h2>{t.alt.studyo}</h2><Git sayfa="research">{t.alt.arastirma}</Git><Git sayfa="vision">{t.alt.felsefe}</Git><Git sayfa="lab">SRYVERSE LAB</Git><Git sayfa="corporate">{t.alt.kurumsal}</Git></div>
+        <div><h2>{t.alt.iletisim}</h2><Dis href={wa(dil === 'tr' ? 'Merhaba, SRYVERSE hakkında bilgi almak istiyorum.' : 'Hello, I would like to know more about SRYVERSE.')}>WhatsApp</Dis>{SOSYAL.map(([a, u]) => <Dis key={a} href={u}>{a}</Dis>)}</div>
       </div>
       <p className="alt__son"><span>© 2026 SRYVERSE. {t.alt.hak}</span><span>{t.alt.sanat}</span></p>
     </footer>

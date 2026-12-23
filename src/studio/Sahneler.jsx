@@ -1,12 +1,10 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ara, kis, useSahne, hareketAz } from './kanca.js'
-import { Bag, Bel, Dis, Git, Resim, useSite } from './Kabuk.jsx'
+import { Bag, Bel, Git, Resim, useSite } from './Kabuk.jsx'
 import { heykelKur } from './heykel.js'
 import { donusumKur } from './donusum.js'
-import { zarfiAc } from './zarf.js'
-import ZARF_KODU from './zarf.js?raw'
-import { KURUCU } from './kurucu.js'
-import { MEMORY_URL } from './baglantilar.js'
+import { Hacim, MetrajTablo } from './Teknoloji.jsx'
+import KATMAN_KODU from './katman.js?raw'
 
 const koy = (el, s) => { if (el) for (const k in s) el.style[k] = s[k] }
 
@@ -26,25 +24,21 @@ export function Heykel({ kontrol, alt, oncelik }) {
   )
 }
 
-/* ── 1. Soru ── */
-export function Soru() {
-  const { t } = useSite(), h = t.hero, s = useRef(null), kel = useRef([])
-  const ref = useSahne((p, el) => {
-    s.current?.ilerle(ara(p, .08, .92) * .92)
-    el.style.setProperty('--soluk', 1 - ara(p, .12, .34) * .5)
-    el.style.setProperty('--giris', 1 - ara(p, .02, .18))
-    const k = kel.current.filter(Boolean); k.forEach((w, i) => { const a = ara(p, .22 + i / k.length * .34, .36 + i / k.length * .34); koy(w, { opacity: a, transform: `translateY(${(1 - a) * .5}em)` }) })
-  }, { acik: !hareketAz() })
-  useEffect(() => { if (hareketAz()) { const z = setInterval(() => s.current?.ilerle(0), 200); return () => clearInterval(z) } }, [])
+/* ── Açılış ── İlk ekranda ne yaptığımız ve iki yol; kaydırdıkça heykel hesaba dönüşür. */
+/* .1–.39: yüz ve el hep mermer kalır, dönüşüm omuzdan yüze kadar ilerler. */
+export function Acilis() {
+  const { t } = useSite(), h = t.hero, s = useRef(null)
+  const ref = useSahne((p) => s.current?.ilerle(.1 + ara(p, 0, .95) * .29), { acik: !hareketAz() })
   return (
     <section ref={ref} className="soru" data-ton="koyu" data-sahne="soru">
       <div className="sabit">
         <Heykel kontrol={s} alt={h.alt} oncelik />
         <div className="soru__yazi">
-          <h1 className="dev">{h.q1}</h1>
-          <p className="dev soru__iki">{h.q2.split(' ').map((w, i) => <Fragment key={i}><span ref={e => { kel.current[i] = e }}>{w}</span>{' '}</Fragment>)}</p>
+          <h1>{h.h[0]}<br />{h.h[1]}</h1>
+          <p className="soru__p">{h.p}</p>
+          <p className="eylem"><Git hash="#products" className="dugme">{h.urun}</Git><Git hash="#technology" className="dugme dugme--cerceve">{h.tek}</Git></p>
         </div>
-        <div className="soru__alt"><p><strong>{h.soz}</strong><br />{h.kim}</p><p className="kunye">{h.kunye}</p></div>
+        <p className="kunye soru__kunye">{h.kunye}</p>
       </div>
     </section>
   )
@@ -65,7 +59,7 @@ export function Felsefe() {
   }, [])
   const g = [['/studio/yaprak.webp', 1300, 1023], ['/studio/plan.webp', 1300, 761], ['/screens/portfolio-grid.webp', 1600, 1000]]
   return (
-    <section id="philosophy" className="fel" data-ton="acik" data-sahne="felsefe">
+    <section id="felsefe" className="fel" data-ton="acik" data-sahne="felsefe">
       <div ref={ref} className="fel__pin">
         <div className="sabit fel__ic">
           <h2 className="ufak-baslik">{F.baslik}</h2>
@@ -81,167 +75,27 @@ export function Felsefe() {
   )
 }
 
-/* ── 3. İş ── */
-const GORSEL = ['/studio/portre-547951.webp', '/villa/altinkale-640.webp', '/studio/kit-burgundy-heirloom.webp', '/studio/plan.webp']
-export function IsGiris() {
-  const { t } = useSite(), [i, setI] = useState(0)
-  return (
-    <section id="work" className="is" data-ton="koyu" data-sahne="skillmatch">
-      <div className="is__bas"><h2 className="buyuk">{t.is.baslik}</h2><p>{t.is.giris}</p></div>
-      <ol className="is__liste">{t.is.liste.map(([a, b, h], n) => <li key={a}><Git hash={h} onMouseEnter={() => setI(n)} onFocus={() => setI(n)}><span className="is__ad">{a}</span><span>{b}</span></Git></li>)}</ol>
-      <div className="is__pencere" aria-hidden="true">{GORSEL.map((g, n) => <img key={g} src={g} alt="" loading="lazy" className={n === i ? 'on' : ''} />)}</div>
-    </section>
-  )
-}
-const Eylem = ({ U, detayAd, appAd }) => {
-  const { t } = useSite(), dis = U.detay.startsWith('http')
-  return <p className="eylem"><Bag href={U.detay} className="dugme">{detayAd || t.is.detay}{!dis && U.detay !== '/skillmatch' && t.is.trSayfa}</Bag><Dis href={U.app} className="bag">{appAd || t.is.uygulama}</Dis></p>
-}
-
-const YUZ = ['547860', '547951', '437869', '547856', '267426', '437397', '435802', '547768']
-export function Skill() {
-  const { t } = useSite(), S = t.skill, serit = useRef(null), cizgi = useRef(null)
-  const ref = useSahne((p) => {
-    const e = serit.current; if (!e) return
-    koy(e, { transform: `translate3d(${-ara(p, 0, 1) * Math.max(0, e.scrollWidth - innerWidth)}px,0,0)` })
-    koy(cizgi.current, { transform: `scaleX(${kis(p * 1.1)})` })
-  }, { acik: !hareketAz() })
-  return (
-    <section id="skillmatch" className="sm" data-ton="koyu" data-sahne="skillmatch">
-      <div ref={ref} className="sm__pin"><div className="sabit">
-        <div ref={serit} className="sm__serit">
-          {YUZ.map((y, i) => <figure key={y}><Resim src={`/studio/portre-${y}.webp`} w={480} h={774} alt={S.kisi[i]} /></figure>)}
-          <i ref={cizgi} className="sm__cizgi" aria-hidden="true" />
-        </div>
-        <div className="sm__soz"><h3 className="buyuk">{S.soz}</h3><p className="urun-adi">{S.ad}</p></div>
-      </div></div>
-      <div className="sm__detay">
-        <Bel className="sm__metin"><p className="giris">{S.p}</p><Eylem U={S} /></Bel>
-        <Bel as="figure" className="sm__neden ekran"><Resim src="/studio/sm-neden.webp" w={555} h={468} alt={S.e1} /></Bel>
-        <Bel as="figure" className="sm__mulakat ekran"><Resim src="/studio/sm-mulakat.webp" w={1500} h={928} alt={S.e2} /></Bel>
-        <dl className="sm__ozet">{S.m.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-        <p className="kunye sm__not">{S.not} {S.portre}</p>
-      </div>
-    </section>
-  )
-}
-
-export function Estate() {
-  const { t } = useSite(), E = t.estate, kemer = useRef(null), ic = useRef(null), ray = useRef(null)
-  const ref = useSahne((p, el) => {
-    const k = ara(p, .04, .72), dar = innerWidth < 820, y = (1 - k) * (dar ? 17 : 36), u = (1 - k) * (dar ? 26 : 16), r = (1 - k) * 50
-    koy(kemer.current, { clipPath: `inset(${u}% ${y}% 0% ${y}% round ${r}vw ${r}vw 0 0)` })
-    koy(ic.current, { transform: `scale(${1.22 - k * .2})` })
-    el.style.setProperty('--acil', ara(p, .5, .78))
-  }, { acik: !hareketAz() })
-  const git = (y) => { const r = ray.current; r.scrollBy({ left: y * r.clientWidth * .7, behavior: hareketAz() ? 'auto' : 'smooth' }) }
-  return (
-    <section id="estatematch" className="em2" data-ton="acik" data-sahne="estatematch">
-      <div ref={ref} className="em2__pin"><div className="sabit">
-        <p className="em2__on buyuk" aria-hidden="true">{E.soz}</p>
-        <div ref={kemer} className="em2__kemer"><img ref={ic} src="/villa/altinkale-1440.webp" srcSet="/villa/altinkale-960.webp 960w, /villa/altinkale-1586.webp 1586w" sizes="100vw" width="1586" height="992" alt={E.alt} loading="lazy" /></div>
-        <div className="em2__soz"><h3 className="buyuk">{E.soz}</h3><p className="urun-adi">{E.ad}</p></div>
-      </div></div>
-      <div className="em2__metin"><Bel><p className="giris">{E.p}</p><Eylem U={E} /></Bel>
-        <div className="oklar"><button type="button" onClick={() => git(-1)} aria-label={E.geri}>←</button><button type="button" onClick={() => git(1)} aria-label={E.ileri}>→</button></div></div>
-      <div ref={ray} className="ray" tabIndex={0} role="region" aria-label={E.rayAd}>
-        {E.ray.map(([src, w, h, a, b, alt]) => <figure key={src} className={src.includes('/screens/') && !src.includes('property') ? 'ray--ekran' : ''}><Resim src={src} w={w} h={h} alt={alt} /><figcaption><strong>{a}</strong>{b}</figcaption></figure>)}
-      </div>
-      <p className="kunye em2__not">{E.not}</p>
-    </section>
-  )
-}
-
-export function Anilar() {
-  const { t } = useSite(), M = t.anilar, r = useRef({})
-  const al = (k) => (e) => { r.current[k] = e }
-  const ref = useSahne((p, el) => {
-    const z = zarfiAc(p), d = r.current
-    koy(d.muhur, { opacity: z.muhur.opacity, transform: `translate(-50%,-50%) scale(${z.muhur.scale})` })
-    koy(d.kapak, { transform: `rotateX(${z.kapak.rotateX}deg)`, visibility: z.kapak.rotateX > 89 ? 'hidden' : 'visible' })
-    koy(d.astar, { transform: `rotateX(${z.astar.rotateX}deg)`, visibility: z.astar.rotateX > 89 ? 'hidden' : 'visible' })
-    koy(d.kart, { transform: `translate(-50%, ${z.kart.y}%) scale(${z.kart.scale})`, zIndex: z.onde ? 6 : 2 })
-    el.style.setProperty('--kart', ara(p, .7, .86))
-  }, { acik: !hareketAz() })
-  return (
-    <section id="memories" className="an" data-ton="koyu" data-sahne="memories">
-      <div ref={ref} className="an__pin"><div className="sabit">
-        <div className="an__soz"><h3 className="buyuk">{M.soz}</h3><p className="urun-adi">{M.ad}</p></div>
-        <div className="zarf">
-          <img ref={al('astar')} className="zarf__astar" src="/studio/mb-zarf-astar.webp" alt="" width="900" height="402" loading="lazy" />
-          <div className="zarf__arka" />
-          <div ref={al('kart')} className="zarf__kart"><Kart /></div>
-          <img className="zarf__on" src="/studio/mb-zarf-on.webp" alt="" width="900" height="600" loading="lazy" />
-          <img ref={al('kapak')} className="zarf__kapak" src="/studio/mb-zarf-kapak.webp" alt="" width="900" height="402" loading="lazy" />
-          <img ref={al('muhur')} className="zarf__muhur" src="/studio/mb-muhur.webp" alt="" width="320" height="320" loading="lazy" />
-        </div>
-      </div></div>
-      <div className="an__metin"><Bel><p className="giris">{M.p}</p><Eylem U={M} detayAd={M.detayAd} appAd={M.appAd} /></Bel></div>
-      <div className="an__uc">
-        <Bel as="article" className="an__canli"><figure className="telefon"><Resim src="/studio/mb-canli.webp" w={640} h={1385} alt={M.alt.canli} /></figure><Uc d={M.d[0]} /></Bel>
-        <Bel as="article" className="an__foto"><figure><Kart alt={M.alt.foto} /></figure><Uc d={M.d[1]} /></Bel>
-        <Bel as="article" className="an__defter"><figure><Resim src="/studio/mb-acik-defter.webp" w={1500} h={1000} alt={M.alt.defter} /></figure><Uc d={M.d[2]} /></Bel>
-      </div>
-      <h4 className="orta an__kitb">{M.kitBaslik}</h4>
-      <div className="ray ray--kit" tabIndex={0} role="region" aria-label={M.kitBaslik}>{M.kit.map(([k, a, b]) => <figure key={k}><Resim src={`/studio/kit-${k}.webp`} w={760} h={1140} alt="" /><figcaption><strong>{a}</strong>{b}</figcaption></figure>)}</div>
-      <p className="kunye an__not">{M.not}</p>
-    </section>
-  )
-}
-const Uc = ({ d }) => <div><h4 className="orta">{d[0]}</h4><p>{d[1]}</p><Dis href={d[3]} className="bag">{d[2]}</Dis></div>
-function Kart({ alt = '', bos }) {
-  const { t } = useSite(), M = t.anilar
-  return <div className="kart"><img src="/studio/mb-kart.webp" alt="" width="900" height="1219" loading="lazy" />{!bos && <><img className="kart__foto" src="/studio/mb-cerceve.webp" alt={alt} width="700" height="567" loading="lazy" /><p className="kart__isim">{M.isim}</p><p className="kart__tarih">{M.tarih}</p></>}</div>
-}
-
-/* Metraj: örnek DXF'teki gerçek geometri (m) → aksonometrik hacim */
-const ELEMAN = [[10, 10, .5, .5], [12, 10, .8, .4], [10, 12, 2.5, .3]], YUK = 3
-const sayi = (v, dil) => v.toLocaleString(dil === 'tr' ? 'tr-TR' : 'en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-export function Metraj({ tek }) {
-  const { t, dil } = useSite(), M = t.metraj, svg = useRef([]), et = useRef([])
-  const ciz = (p, el) => {
-    const d = ara(p, .16, .42), h = ara(p, .36, .68), A = Math.PI / 6
-    // plan (düz) ile aksonometri arasında ara değer; merkez (11.4, 11.1)
-    const izd = (x, y, z) => {
-      x -= 11.4; y -= 11.1
-      const ax = (x - y) * Math.cos(A), ay = -(x + y) * Math.sin(A) - z * .62
-      return [(x + (ax - x) * d) * 150, (-y + (ay + y) * d) * 150 + d * 110]
-    }
-    ELEMAN.forEach(([x, y, w, b], i) => {
-      const H = YUK * h, k = [[x, y], [x + w, y], [x + w, y + b], [x, y + b]], n = (l) => l.map(q => izd(...q).map(v => v.toFixed(1)).join(',')).join(' ')
-      const g = svg.current[i]; if (!g) return
-      const [tb, y1, y2, ust] = g.children
-      tb.setAttribute('points', n(k.map(q => [...q, 0]))); ust.setAttribute('points', n(k.map(q => [...q, H])))
-      // izleyiciye bakan iki yüz: ön (y = min) ve sol (x = min)
-      y1.setAttribute('points', n([[...k[0], 0], [...k[1], 0], [...k[1], H], [...k[0], H]])); y2.setAttribute('points', n([[...k[0], 0], [...k[3], 0], [...k[3], H], [...k[0], H]]))
-      const o = Math.min(1, h * 6); y1.style.opacity = o; y2.style.opacity = o
-    })
-    el?.style.setProperty('--plan', 1 - ara(p, .1, .4) * .82); el?.style.setProperty('--hesap', ara(p, .66, .8))
-    const n = p < .3 ? 0 : p < .66 ? 1 : 2; et.current.forEach((e, i) => e?.classList.toggle('on', i === n))
-  }
-  const ref = useSahne(ciz, { acik: !hareketAz() })
-  useEffect(() => { ciz(hareketAz() ? 1 : 0, ref.current) }, [])
-  const top = ELEMAN.reduce((a, [, , w, b]) => a + w * b * YUK, 0)
+/* ── Metraj sayfasının sahnesi ── */
+export function Metraj() {
+  const { t } = useSite(), M = t.metraj, [p, setP] = useState(hareketAz() ? 1 : 0)
+  const ref = useSahne((x, el) => { setP(Math.round(x * 200) / 200); el.style.setProperty('--plan', .7 - ara(x, .1, .5) * .52) }, { acik: !hareketAz() })
+  const n = p < .3 ? 0 : p < .75 ? 1 : 2
   return (
     <section id="metraj" className="mj" data-ton="acik" data-sahne="metraj">
       <div ref={ref} className="mj__pin"><div className="sabit mj__ic">
-        <img className="mj__zemin" src="/studio/quarenghi.webp" alt="" width="1400" height="996" loading="lazy" />
-        <div className="mj__soz"><p className="durum">{M.durum}</p>{tek ? <h1 className="buyuk">{M.soz}</h1> : <h3 className="buyuk">{M.soz}</h3>}<p className="urun-adi">{M.ad}</p>
-          <ol className="mj__adim">{M.adim.map((a, i) => <li key={a} ref={e => { et.current[i] = e }}>{a}</li>)}</ol></div>
-        <svg className="mj__svg" viewBox="-330 -330 660 660" role="img" aria-label={M.alt}>
-          {[2, 1, 0].map(i => <g key={i} ref={e => { svg.current[i] = e }}><polygon className="mj-t" /><polygon className="mj-1" /><polygon className="mj-2" /><polygon className="mj-u" /></g>)}
-        </svg>
-        <table className="mj__tablo"><thead><tr>{M.sutun.map(s => <th key={s} scope="col">{s}</th>)}</tr></thead>
-          <tbody>{ELEMAN.map(([, , w, b], i) => <tr key={i}><th scope="row">{M.el[i]}</th><td>{sayi(w, dil)} × {sayi(b, dil)} m</td><td>{sayi(YUK, dil)} m</td><td>{sayi(w * b * YUK, dil)} m³</td></tr>)}</tbody>
-          <tfoot><tr><th scope="row" colSpan={3}>{M.top}</th><td>{sayi(top, dil)} m³</td></tr></tfoot><caption className="kunye">{M.not}</caption></table>
+        <img className="mj__zemin" src="/studio/quarenghi.webp" alt="" width="1400" height="996" />
+        <div className="mj__soz"><p className="durum">{M.durum}</p><h1 className="buyuk">{M.soz}</h1><p className="urun-adi">{M.ad}</p>
+          <ol className="mj__adim">{M.adim.map((a, i) => <li key={a} className={i === n ? 'on' : ''}>{a}</li>)}</ol></div>
+        <Hacim a={ara(p, .1, .8)} alt={M.alt} />
+        <MetrajTablo />
       </div></div>
-      <div className="mj__metin"><Bel><p className="giris">{M.p}</p><p className="eylem">{!tek && <Git sayfa="metraj" className="dugme">{t.is.detay}</Git>}<Git sayfa={tek ? 'metraj' : 'home'} hash="#contact" className={tek ? 'dugme' : 'bag'}>{M.haber}</Git></p></Bel></div>
+      <div className="mj__metin"><Bel><p className="giris">{M.p}</p><p className="eylem"><Git sayfa="metraj" hash="#contact" konu={4} className="dugme">{M.haber}</Git></p></Bel></div>
     </section>
   )
 }
 
 /* ── 4. Süreç: tek bir kart, altı hâl ── */
-const KOD = ZARF_KODU.split('\n').slice(3, 17).join('\n')
+const KOD = KATMAN_KODU.split('\n').slice(2, 14).join('\n')
 export function Surec() {
   const { t } = useSite(), S = t.surec, kat = useRef([]), mad = useRef([])
   const ref = useSahne((p) => {
@@ -263,7 +117,7 @@ export function Surec() {
           <div ref={e => { kat.current[2] = e }} className="sr-renk">{['#652b35', '#431b24', '#b49a69', '#f3e7d2'].map((r, i) => <p key={r}><i style={{ background: r }} />{S.renk[i]}<span>{r}</span></p>)}</div>
           <div ref={e => { kat.current[3] = e }} className="sr-cizgi" />
           <pre ref={e => { kat.current[4] = e }} className="sr-kod"><code>{KOD}</code></pre>
-          <div ref={e => { kat.current[5] = e }} className="sr-son"><Kart /></div>
+          <div ref={e => { kat.current[5] = e }} className="sr-son"><i className="kt__cizgi" /><div className="kt__yazi"><p>{S.kart[0]}</p><p>{S.kart[1]}</p></div></div>
         </div>
         <ol className="sr__liste">{S.a.map(([a, b], i) => <li key={a} ref={e => { mad.current[i] = e }}><h3>{a}</h3><p>{b}</p></li>)}</ol>
       </div></div>
@@ -290,33 +144,60 @@ export function Manifesto({ tek }) {
   )
 }
 
-/* ── 6. Arkasında ── */
-export function Arka() {
-  const { t, dil } = useSite(), A = t.arka, K = KURUCU
+/* ── Eserler: sitede geçen bütün müze parçaları, künyeleriyle ── */
+const ESER = [['yaprak', 1300, 1023, 'f0'], ['quarenghi', 1400, 996, 'f1'], ['portre-547860', 480, 774], ['portre-547951', 480, 774], ['roma', 1400, 1033, 'roma'], ['portre-437869', 480, 774], ['portre-547856', 480, 774], ['sutunlar', 1200, 966, 'sutun'], ['portre-267426', 480, 774], ['portre-437397', 480, 774], ['portre-435802', 480, 774], ['portre-547768', 480, 774], ['rodin-el', 1500, 1112, 'el']]
+const KUNYE = {
+  tr: { roma: 'Giovanni Domenico de Rossi, Roma planı, 1645', sutun: 'Félix Bonfils, Parthenon, 1870’ler', el: 'Auguste Rodin, El etüdü, yaklaşık 1895', yuz: ['Kırmızılı genç kadın, MS 90–120', 'Eutyches adlı çocuk, MS 100–150', 'Juan de Pareja, Velázquez, 1650', 'İnce yüzlü, sakallı adam, MS 160–180', 'Julia Jackson, Julia Margaret Cameron, 1867', 'Otoportre, Rembrandt, 1660', 'Genç bir adam, Bronzino, 1530’lar', 'Genç bir adam, MS 190–210'] },
+  en: { roma: 'Giovanni Domenico de Rossi, Plan of Rome, 1645', sutun: 'Félix Bonfils, The Parthenon, 1870s', el: 'Auguste Rodin, Study of a hand, ca. 1895', yuz: ['Young woman in red, AD 90–120', 'The Boy Eutyches, AD 100–150', 'Juan de Pareja, Velázquez, 1650', 'Thin-faced, bearded man, AD 160–180', 'Julia Jackson, Julia Margaret Cameron, 1867', 'Self-portrait, Rembrandt, 1660', 'Portrait of a young man, Bronzino, 1530s', 'Portrait of a young man, AD 190–210'] },
+}
+export function Eserler() {
+  const { t, dil } = useSite(), E = t.eser, K = KUNYE[dil]; let y = 0
+  const ad = (k) => !k ? K.yuz[y++] : k[0] === 'f' ? t.felsefe.adim[+k[1]].k : K[k]
   return (
-    <section id="studio" className="ar" data-ton="acik" data-sahne="studio">
-      <header className="ar__bas"><h2 className="ufak-baslik">{A.baslik}</h2><p className="dev">{A.ad}</p><p className="orta">{A.rol}</p></header>
-      <Bel className="ar__giris"><p className="giris">{A.p}</p>{K.soz && <blockquote className="orta">{K.soz[dil]}</blockquote>}</Bel>
-      {K.portre && <figure className="ar__portre"><Resim src={K.portre.src} w={K.portre.w} h={K.portre.h} alt={K.portre.alt[dil]} />{K.portre.kunye && <figcaption className="kunye">{K.portre.kunye[dil]}</figcaption>}</figure>}
-      <article className="ar__tez"><Bel className="tez"><p>{A.tez[3]}</p><p>{A.tez[2]}</p><p className="tez__ad" lang={dil}>{A.tez[1]}</p><p>{A.tez[0]}</p><p>{A.ad}</p></Bel>
-        <Bel><h3 className="buyuk">{A.h1}</h3><p>{A.p1}</p></Bel></article>
-      <article className="ar__nisan"><Bel><h3 className="buyuk">{A.h2}</h3><p>{A.p2}</p><Dis href={`${MEMORY_URL}/hikayeler/sule-serdar`} className="bag">{A.hikaye}</Dis></Bel>
-        <Bel as="figure"><Resim src="/studio/mb-masa.webp" w={1600} h={900} alt={A.alt} /></Bel></article>
-      {K.anlar.length > 0 && <ol className="ar__anlar">{K.anlar.map(a => <li key={a.yil + a.tr}><strong>{a.yil}</strong>{a[dil]}</li>)}</ol>}
-      <Bel as="p" className="orta ar__son">{A.son}</Bel>
+    <section className="es" data-ton="acik">
+      <header><h2 className="buyuk">{E.baslik}</h2><p className="giris">{E.p}</p></header>
+      <div className="ray" tabIndex={0} role="region" aria-label={E.rayAd}>{ESER.map(([f, w, h, k]) => { const a = ad(k); return <figure key={f}><Resim src={`/studio/${f}.webp`} w={w} h={h} alt="" /><figcaption>{a}</figcaption></figure> })}</div>
+      <p className="kunye">{t.alt.sanat}</p>
     </section>
   )
 }
 
-/* ── 7. Lab kapısı ── */
+/* ── Ana sayfa: araştırma, düşünce, lab, stüdyo ── */
+export function ArastirmaKapi() {
+  const { t } = useSite(), A = t.aras
+  return (
+    <section id="research" className="ak" data-ton="acik" data-sahne="studio">
+      <figure><Resim src="/studio/ag-sutun.webp" w={1100} h={885} alt={A.alt} /><figcaption className="kunye">{A.kunye}</figcaption></figure>
+      <div className="ak__metin"><h2 className="ufak-baslik">{A.baslik}</h2><h3 className="buyuk">{A.h}</h3><p className="giris">{A.p}</p>
+        <p className="eylem"><Git sayfa="research" className="dugme">{A.git}</Git></p></div>
+    </section>
+  )
+}
+export function Dusunce() {
+  const { t } = useSite(), D = t.dusunce
+  return (
+    <section id="philosophy" className="du" data-ton="acik" data-sahne="felsefe">
+      <figure><Resim src="/studio/ag-leonardo.webp" w={1100} h={1415} alt={D.alt} /></figure>
+      <div><h2 className="buyuk">{D.q1} <span>{D.q2}</span></h2><p className="giris">{D.p}</p><p className="eylem"><Git sayfa="vision" className="bag">{D.git}</Git></p><p className="kunye">{D.kunye}</p></div>
+    </section>
+  )
+}
 export function LabKapi() {
   const { t } = useSite(), L = t.lab
   return (
     <section id="lab" className="lk" data-ton="koyu" data-sahne="lab">
-      <Git sayfa="lab" className="lk__res" tabIndex={-1} aria-hidden="true"><Resim src="/studio/lab-iz.webp" w={1280} h={720} alt="" /></Git>
-      <div><h2 className="buyuk">{L.baslik}</h2><p className="giris">{L.giris}</p>
-        <ul>{L.i.slice(0, 4).map(x => <li key={x.t}><span>{x.t}</span><span className="durum">{x.s}</span></li>)}</ul>
-        <Git sayfa="lab" className="dugme">{L.git}</Git></div>
+      <header><h2 className="buyuk">{L.baslik}</h2><p className="giris">{L.giris}</p><Git sayfa="lab" className="dugme">{L.git}</Git></header>
+      <div className="lk__g">{L.g.map(g => <div key={g.b}><h3 className="durum">{g.b}</h3><ul>{g.i.map(x => <li key={x.t}><strong>{x.t}</strong><span>{x.s}</span></li>)}</ul></div>)}</div>
+    </section>
+  )
+}
+export function StudyoBilgi() {
+  const { t } = useSite(), S = t.studyo
+  return (
+    <section id="studio" className="sb" data-ton="acik" data-sahne="studio">
+      <h2 className="ufak-baslik">{S.baslik}</h2>
+      <h3 className="buyuk">{S.h}</h3>
+      <div><p className="giris">{S.p}</p><p>{S.k}</p><p className="eylem">{S.l.map(([a, s]) => <Git key={s} sayfa={s} className="bag">{a}</Git>)}</p></div>
     </section>
   )
 }

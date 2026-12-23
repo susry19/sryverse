@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://www.sryverse.com/</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en"/></url>
   <url><loc>https://www.sryverse.com/en</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en"/></url>
+  <url><loc>https://www.sryverse.com/research</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/research"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en/research"/></url>
+  <url><loc>https://www.sryverse.com/en/research</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/research"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en/research"/></url>
   <url><loc>https://www.sryverse.com/lab</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/lab"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en/lab"/></url>
   <url><loc>https://www.sryverse.com/en/lab</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/lab"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en/lab"/></url>
   <url><loc>https://www.sryverse.com/kurumsal</loc><xhtml:link rel="alternate" hreflang="tr" href="https://www.sryverse.com/kurumsal"/><xhtml:link rel="alternate" hreflang="en" href="https://www.sryverse.com/en/corporate"/></url>
