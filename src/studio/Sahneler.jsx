@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ara, kis, useSahne, hareketAz } from './kanca.js'
-import { Bag, Bel, Git, Resim, useSite } from './Kabuk.jsx'
+import { Bel, Git, Resim, useSite } from './Kabuk.jsx'
 import { heykelKur } from './heykel.js'
 import { donusumKur } from './donusum.js'
 import { Hacim, MetrajTablo } from './Teknoloji.jsx'
@@ -9,7 +9,7 @@ import KATMAN_KODU from './katman.js?raw'
 const koy = (el, s) => { if (el) for (const k in s) el.style[k] = s[k] }
 
 /* ── Heykel: ana sayfada kaydırmaya, Lab'de sürgüye bağlı ── */
-export function Heykel({ kontrol, alt, oncelik }) {
+export function Heykel({ kontrol, alt, oncelik, yer }) {
   const tuval = useRef(null), img = useRef(null)
   useEffect(() => {
     const s = heykelKur(tuval.current, img.current, { durgun: hareketAz() })
@@ -18,29 +18,9 @@ export function Heykel({ kontrol, alt, oncelik }) {
   }, [])
   return (
     <div className="heykel">
-      <img ref={img} className="heykel__img" src="/studio/heykel.webp" srcSet="/studio/heykel-m.webp 760w, /studio/heykel.webp 1300w" sizes="(max-width: 820px) 86vw, 72vh" width="1300" height="2140" alt={alt} fetchpriority={oncelik ? 'high' : undefined} />
+      <img ref={img} data-yer={yer ? 'heykel' : undefined} className="heykel__img" src="/studio/heykel.webp" srcSet="/studio/heykel-m.webp 760w, /studio/heykel.webp 1300w" sizes="(max-width: 820px) 86vw, 72vh" width="1300" height="2140" alt={alt} fetchpriority={oncelik ? 'high' : undefined} />
       <canvas ref={tuval} aria-hidden="true" />
     </div>
-  )
-}
-
-/* ── Açılış ── İlk ekranda ne yaptığımız ve iki yol; kaydırdıkça heykel hesaba dönüşür. */
-/* .1–.39: yüz ve el hep mermer kalır, dönüşüm omuzdan yüze kadar ilerler. */
-export function Acilis() {
-  const { t } = useSite(), h = t.hero, s = useRef(null)
-  const ref = useSahne((p) => s.current?.ilerle(.1 + ara(p, 0, .95) * .29), { acik: !hareketAz() })
-  return (
-    <section ref={ref} className="soru" data-ton="koyu" data-sahne="soru">
-      <div className="sabit">
-        <Heykel kontrol={s} alt={h.alt} oncelik />
-        <div className="soru__yazi">
-          <h1>{h.h[0]}<br />{h.h[1]}</h1>
-          <p className="soru__p">{h.p}</p>
-          <p className="eylem"><Git hash="#products" className="dugme">{h.urun}</Git><Git hash="#technology" className="dugme dugme--cerceve">{h.tek}</Git></p>
-        </div>
-        <p className="kunye soru__kunye">{h.kunye}</p>
-      </div>
-    </section>
   )
 }
 
@@ -158,46 +138,6 @@ export function Eserler() {
       <header><h2 className="buyuk">{E.baslik}</h2><p className="giris">{E.p}</p></header>
       <div className="ray" tabIndex={0} role="region" aria-label={E.rayAd}>{ESER.map(([f, w, h, k]) => { const a = ad(k); return <figure key={f}><Resim src={`/studio/${f}.webp`} w={w} h={h} alt="" /><figcaption>{a}</figcaption></figure> })}</div>
       <p className="kunye">{t.alt.sanat}</p>
-    </section>
-  )
-}
-
-/* ── Ana sayfa: araştırma, düşünce, lab, stüdyo ── */
-export function ArastirmaKapi() {
-  const { t } = useSite(), A = t.aras
-  return (
-    <section id="research" className="ak" data-ton="acik" data-sahne="studio">
-      <figure><Resim src="/studio/ag-sutun.webp" w={1100} h={885} alt={A.alt} /><figcaption className="kunye">{A.kunye}</figcaption></figure>
-      <div className="ak__metin"><h2 className="ufak-baslik">{A.baslik}</h2><h3 className="buyuk">{A.h}</h3><p className="giris">{A.p}</p>
-        <p className="eylem"><Git sayfa="research" className="dugme">{A.git}</Git></p></div>
-    </section>
-  )
-}
-export function Dusunce() {
-  const { t } = useSite(), D = t.dusunce
-  return (
-    <section id="philosophy" className="du" data-ton="acik" data-sahne="felsefe">
-      <figure><Resim src="/studio/ag-leonardo.webp" w={1100} h={1415} alt={D.alt} /></figure>
-      <div><h2 className="buyuk">{D.q1} <span>{D.q2}</span></h2><p className="giris">{D.p}</p><p className="eylem"><Git sayfa="vision" className="bag">{D.git}</Git></p><p className="kunye">{D.kunye}</p></div>
-    </section>
-  )
-}
-export function LabKapi() {
-  const { t } = useSite(), L = t.lab
-  return (
-    <section id="lab" className="lk" data-ton="koyu" data-sahne="lab">
-      <header><h2 className="buyuk">{L.baslik}</h2><p className="giris">{L.giris}</p><Git sayfa="lab" className="dugme">{L.git}</Git></header>
-      <div className="lk__g">{L.g.map(g => <div key={g.b}><h3 className="durum">{g.b}</h3><ul>{g.i.map(x => <li key={x.t}><strong>{x.t}</strong><span>{x.s}</span></li>)}</ul></div>)}</div>
-    </section>
-  )
-}
-export function StudyoBilgi() {
-  const { t } = useSite(), S = t.studyo
-  return (
-    <section id="studio" className="sb" data-ton="acik" data-sahne="studio">
-      <h2 className="ufak-baslik">{S.baslik}</h2>
-      <h3 className="buyuk">{S.h}</h3>
-      <div><p className="giris">{S.p}</p><p>{S.k}</p><p className="eylem">{S.l.map(([a, s]) => <Git key={s} sayfa={s} className="bag">{a}</Git>)}</p></div>
     </section>
   )
 }

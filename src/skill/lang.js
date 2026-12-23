@@ -8,7 +8,7 @@ export function useL() {
   return useCallback((tr, en) => (lang === 'en' ? en : tr), [lang])
 }
 const ANAHTAR = 'sk-lang'
-function oku() {
+export function oku() {
   const q = new URLSearchParams(window.location.search).get('lang')
   if (q === 'en' || q === 'tr') return q
   try { return localStorage.getItem(ANAHTAR) === 'en' ? 'en' : 'tr' } catch { return 'tr' }

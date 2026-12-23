@@ -50,7 +50,7 @@ const ORG = [
 ]
 export function Enterprise() {
   const L = useL()
-  const [rol, setRol] = useState(0), [y, setY] = useState([0, 0, 0]), [dis, setDis] = useState(false)
+  const [rol, setRol] = useState(0), [y, setY] = useState([0, 0, 0])
   const kap = useRef(null), [hat, setHat] = useState([])
   const rol_ = [
     [L('Merkez İK', 'Group HR'), L('Tüm otelleri, departmanları ve ortak aday havuzunu görür.', 'Sees every hotel, department and the shared pool.')],
@@ -78,8 +78,6 @@ export function Enterprise() {
     }
     olc(); const ro = new ResizeObserver(olc); ro.observe(kap.current); return () => ro.disconnect()
   }, [y, ps, L])
-  const yol = dis ? [[L('Talep', 'Request'), L('kadro planından', 'from the plan')], [L('Departman Müdürü', 'Department Manager'), L('ilk onay', 'first approval')], [L('Finans (FC)', 'Finance (FC)'), L('bütçe kontrolü', 'budget check')], [L('Genel Müdür', 'General Manager'), L('nihai onay', 'final approval')], [L('İK', 'HR'), L('pozisyonu açar', 'opens the position')]]
-    : [[L('Talep', 'Request'), L('kadro planından', 'from the plan')], [L('Departman Müdürü', 'Department Manager'), L('ilk onay', 'first approval')], [L('İK', 'HR'), L('pozisyonu açar', 'opens the position')]]
   return (
     <div>
         <div className="sk-org">
@@ -93,11 +91,19 @@ export function Enterprise() {
           </div>
           <p className="sk-org__n">{L('Ortak havuzda aday, önce başvurduğu otelindir. Diğer oteller eşleşmeyi görür, detaylar 7 gün kilitli kalır. Bu sürede adım atılmazsa aday onlara da açılır.', 'In the shared pool, a candidate belongs first to the hotel they applied to. Others see the match while details stay locked for 7 days. If no step is taken, the candidate opens up to them too.')}</p>
         </div>
-        <div className="sk-app">
-          <div><h3>{L('Onay yolu bütçeye göre değişir.', 'The approval path follows the budget.')}</h3><div className="sk-tabs" role="group" aria-label={L('Bütçe durumu', 'Budget status')}><button type="button" aria-pressed={!dis} onClick={() => setDis(false)}>{L('Bütçe içi', 'In budget')}</button><button type="button" aria-pressed={dis} onClick={() => setDis(true)}>{L('Bütçe dışı', 'Out of budget')}</button></div></div>
-          <ol key={String(dis)}>{yol.map((a, i) => <li key={a[0]} style={{ '--i': i }}><b>{a[0]}</b><span>{a[1]}</span></li>)}</ol>
-        </div>
     </div>)
+}
+
+/* Onay yolu: süreç hattındaki 'Bütçe ve onay' adımında kullanılır */
+export function OnayYolu() {
+  const L = useL(), [dis, setDis] = useState(false)
+  const yol = dis ? [[L('Talep', 'Request'), L('kadro planından', 'from the plan')], [L('Departman Müdürü', 'Department Manager'), L('ilk onay', 'first approval')], [L('Finans (FC)', 'Finance (FC)'), L('bütçe kontrolü', 'budget check')], [L('Genel Müdür', 'General Manager'), L('nihai onay', 'final approval')], [L('İK', 'HR'), L('pozisyonu açar', 'opens the position')]]
+    : [[L('Talep', 'Request'), L('kadro planından', 'from the plan')], [L('Departman Müdürü', 'Department Manager'), L('ilk onay', 'first approval')], [L('İK', 'HR'), L('pozisyonu açar', 'opens the position')]]
+  return (
+        <div className="sk-app">
+          <div><div className="sk-tabs" role="group" aria-label={L('Bütçe durumu', 'Budget status')}><button type="button" aria-pressed={!dis} onClick={() => setDis(false)}>{L('Bütçe içi', 'In budget')}</button><button type="button" aria-pressed={dis} onClick={() => setDis(true)}>{L('Bütçe dışı', 'Out of budget')}</button></div></div>
+          <ol key={String(dis)}>{yol.map((a, i) => <li key={a[0]} style={{ '--i': i }}><b>{a[0]}</b><span>{a[1]}</span></li>)}</ol>
+        </div>)
 }
 
 /* ── Sahne G: otomasyon ── */

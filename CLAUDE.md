@@ -16,7 +16,7 @@ npm run build
 npm run preview
 ```
 
-The home page before the 2026-12 redesign is commit `c3d90a6`.
+The home page before the 2026-12 redesign is commit `c3d90a6`. The storyboard of the home and SkillMatch pages is `docs/STORYBOARD.md`; keep both pages to it.
 
 ## Routes (`src/useRoute.js`)
 
@@ -31,16 +31,20 @@ The home page before the 2026-12 redesign is commit `c3d90a6`.
 | SkillMatch | `/skillmatch` | `/skillmatch?lang=en` |
 | EstateMatch, Turkish only | `/estatematch`, `/estatematch/features` | |
 
-Home order: hero, products, technology, research gate, short philosophy, Lab gate, studio, contact. Products start
-within about 1.5 screens; keep it so. Old hashes (`#work`, `#process`, `#manifesto`, `#methodology`, `#usecases`) are redirected in `Sayfalar.jsx`. Do not break existing URLs.
+Home order is one chain of thought: hero, Curiosity (`#philosophy`), Research (`#research`), Engineering (`#technology`),
+Design (`#lab`), Product (`#products`, a four-row index only), studio, contact. Do not add product sections to it.
+Old hashes (`#work`, `#process`, `#manifesto`, `#methodology`, `#usecases`) are redirected in `Sayfalar.jsx`; old SkillMatch hashes in `skill/bits.jsx` (`ESKI`). Do not break existing URLs.
 
 ## Code map
 
 - `src/App.jsx`: picks the studio pages or the lazily loaded product shell.
+- `src/yukle.js`: wrap every `lazy(import())` in it. After a deploy old chunks are gone; it reloads the page once. `OnEkran.jsx`: loading and failure screen; its SkillMatch text matches the static opening in `skillmatch.html`.
+- `vercel.json`: missing files must return 404, never the SPA HTML. `/assets/*` is immutable, HTML is always revalidated.
 - `src/studio/`: the studio site.
   - `icerik.js`: **all** TR/EN copy.
-  - `Urunler.jsx`: product showcase. `Teknoloji.jsx`: four explainers (`useDonusum`: scroll drives them until the visitor touches the slider).
-  - `Arastirma.jsx`: `/research`, the open research questions. `Sahneler.jsx`: hero, short home sections, philosophy page scenes, Metraj.
+  - `Ana.jsx`: the home page. `cizgi.js`: its single motif, 96 lines on one canvas that move between the `[data-yer]` boxes (statue contours, contours alone, sentence vectors, network, product screen, index rows). Nothing is pinned. Contours come from `tools/studio/kontur.py` (`public/studio/kontur.bin`).
+  - `Teknoloji.jsx`: explainers used on `/research`, `/lab` and `/kurumsal` (`useDonusum`: scroll drives them until the visitor touches the slider).
+  - `Arastirma.jsx`: `/research`, the open research questions and the SkillMatch case study. `Sahneler.jsx`: statue, philosophy page scenes, Metraj.
   - `Sayfalar.jsx`: page composition, SEO, Lab, error boundary. `Kabuk.jsx`: header, products menu, footer, links. `Iletisim.jsx`: contact form (`Git konu={n}` preselects a topic).
   - `kanca.js`: scroll progress (`useSahne`), reveal (`useBel`), motion preference.
   - `heykel.js`: WebGL2 marble, wireframe and point cloud, all computed from `alan-ic.png`. On the home page the face always stays marble.
@@ -56,7 +60,7 @@ within about 1.5 screens; keep it so. Old hashes (`#work`, `#process`, `#manifes
 3. **No simulated live data, no unsourced metrics.** Say "Geliştirme aşamasında", "Deney", "Konsept" where true.
 4. Never say a message was sent unless a server confirmed it.
 5. Memories: product visuals only. The founder's engagement story and personal photos stay on the Memories site; never show guest messages.
-6. Research: questions, methods and limits only. The owner does not want the thesis on the site: no title, university, supervisor, formula, results or PDF.
+6. Research: the SkillMatch case study shows title, author, abstract, method and architecture only. No results, percentages, university, supervisor, committee, candidate names or PDF unless the owner approves them.
 7. Each section owns its background and sets `data-ton` (`koyu`/`acik`) for the header and `data-sahne` for sound.
 
 Colours: forest `#0b3d2e` / `#062b20`, onyx `#0b1310`, stone `#d6d2c6` / `#e9e6dd`, bronze `#7a5a32` on light and `#c9a673` on dark, burgundy `#3a0e18` for Memories only.
@@ -72,13 +76,13 @@ the input stays and the same text is offered on WhatsApp.
 ## SkillMatch page (`src/SkillMatchPage.jsx`)
 
 Lazy-loaded page; its sections live in `src/skill/`:
-- Order is a narrative, keep it: human, beyond the CV, philosophy, what SkillMatch is, a new way to recruit, product tour, responsible intelligence, research to reality, film, demo, plans/FAQ. No product screen appears before the tour
-- `opening.jsx` (first three chapters, one act), `idea.jsx` (definition, comparison, matching demo, hiring journey), `tour.jsx` (product tour, nine modules in `MOD`), `closing.jsx` (responsible AI, research, film, demo form, plans/FAQ)
-- `intelligence.jsx` and `operations.jsx` hold the interactive demos that the tour embeds
+- One scenario runs through the page: Hotel A is short of a steward, and the fictional candidate Emre D. Keep it. Order: hero, Emre's story, nine-step process, AI layer, enterprise, research, film, demo
+- `story.jsx` (hero and `#hikaye`, one act with the talent map), `process.jsx` (`#surec`, nine steps on one line, `ADIM`), `layer.jsx` (`#zeka` AI layer, `ZEKA`, and `#cozumler` enterprise), `closing.jsx` (research, film, demo form with FAQ)
+- Each step shows only the interface fragment it needs. Full screens open on request (`EkranAc`), long demos sit in `Acilir`
+- `intelligence.jsx` and `operations.jsx` hold the interactive demos. Voice pre-interview is in development and must stay marked so
 - `Lines.jsx`: one 2D canvas behind the first act. The same 104 lines are portrait, CV rings, opportunity network, then strands. Geometry is read from `data-iz` / `data-kisi` / `data-beceri` / `data-firsat` elements
 - The portrait is a metaphor. Never present it as face or appearance analysis
-- `closing.jsx > Research`: only verified facts. Do not add an institution, year or publication that the owner has not confirmed
-- `turAc(id)` in `bits.jsx` opens the tour on a module
+- `closing.jsx > Research`: only facts the owner has confirmed; details are on `/research#skillmatch`
 - `Portrait.jsx`: line portrait on a 2D canvas, no WebGL. Falls back to a static image
 - `data.js`: fictional candidates and the matching demo. No live data is ever read
 - `bits.jsx`: `SHOTS` with honesty tags (`real`, `rep`, `demo`, `dev`). Every visual must carry the right one
@@ -97,4 +101,4 @@ Lazy-loaded page; its sections live in `src/skill/`:
 - Metraj AI: https://metraj.sryverse.com (in development)
 - WhatsApp: +90 531 517 8170
 
-*Last Updated: 2026-12-22*
+*Last Updated: 2026-12-23*

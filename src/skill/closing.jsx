@@ -2,41 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { useL } from './lang.js'
 import ErrorBoundary from '../ErrorBoundary.jsx'
 import Portrait from './Portrait.jsx'
-import { skGo } from './bits.jsx'
 
-/* ── Sorumlu zekâ ── */
-export function Responsible() {
-  const L = useL()
-  const G = [
-    [L('Gerekçesi olmayan puan yok', 'No score without a reason'), L('Her eşleşmenin özgeçmişteki dayanağı yanında yazar. Bulunamayan bilgi olumsuz sayılmaz, “doğrulanacak” olarak işaretlenir.', 'Every match shows its evidence from the CV. Missing information is not held against the person; it is marked “to be verified”.')],
-    [L('Yalnızca iş için gereken', 'Only what the job requires'), L('Eşleştirme deneyime, yetkinliğe ve pozisyonun gereksinimlerine bakar. Ad, cinsiyet ve fotoğraf değerlendirmeye girmez.', 'Matching looks at experience, skills and the requirements of the position. Name, gender and photo are never part of it.')],
-    [L('Son söz ekibinizde', 'Your team has the last word'), L('Hiçbir aday kendiliğinden elenmez veya işe alınmaz. İlerletme, bekletme ve teklif kararını bir insan verir.', 'No candidate is rejected or hired automatically. A person decides to advance, hold or make an offer.')],
-    [L('Kişisel veriye saygı', 'Respect for personal data'), L('Ad, telefon ve e-posta yapay zekâya gönderilmeden önce maskelenir. Her organizasyonun verisi ayrı tutulur.', 'Name, phone and email are masked before anything reaches the AI. Each organisation’s data is kept separate.')],
-    [L('Herkes kendi alanında', 'Everyone within their scope'), L('Kimin hangi kaydı göreceğini rolü belirler. Asistan da aynı sınırın içinde kalır; onay adımları kayda geçer.', 'Roles decide who sees which record. The assistant stays within the same limits, and approval steps are recorded.')],
-  ]
-  return (
-    <section id="guven" className="sk-so sk-deep" aria-labelledby="sk-so-h">
-      <svg className="sk-so__c" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        {Array.from({ length: 46 }, (_, i) => { const y = 8 + i * 5.4, z = 130 + (i - 22.5) * 0.9; return <path key={i} d={`M0 ${y}C420 ${y} 620 ${z.toFixed(1)} 1012 ${z.toFixed(1)}`} /> })}
-        <circle cx="1040" cy="130" r="11" /><path className="is-a" d="M1052 130C1180 130 1240 78 1440 70" /><path className="is-k" d="M1052 130C1180 130 1240 186 1440 194" />
-      </svg>
-      <div className="sk-w sk-so__g">
-        <div><h2 id="sk-so-h">{L(<>Teknoloji destekler.<br /><em>İnsan karar verir.</em></>, <>Technology supports.<br /><em>People decide.</em></>)}</h2>
-          <p className="sk-lead">{L('Bu sayfadaki portre bir metafordur. SkillMatch yüzü veya dış görünüşü analiz etmez; insanı yaptığı iş ve bildikleriyle ele alır.', 'The portrait on this page is a metaphor. SkillMatch does not analyse faces or appearance; it considers people through their work and what they know.')}</p></div>
-        <dl>{G.map(g => <div key={g[0]}><dt>{g[0]}</dt><dd>{g[1]}</dd></div>)}</dl>
-      </div>
-    </section>)
-}
-
-/* ── Araştırmadan gerçeğe ──
-   Buraya yalnızca doğrulanmış bilgi yazılır. Araştırmanın yapıldığı kurum, tez/yayın adı veya
-   tarih netleştiğinde ilk maddeye eklenebilir; o zamana kadar uydurma ayrıntı konmaz. */
+/* ── Araştırma ── Yalnızca sahibinin doğruladığı bilgi yazılır; sonuç, kurum ve danışman adı eklenmez.
+   Ayrıntılı vaka çalışması /research#skillmatch bölümündedir. */
 export function Research() {
   const L = useL()
   const Y = [
-    [L('Araştırma', 'Research'), L('SkillMatch bir özellik listesinden değil, bir araştırma sorusundan doğdu: İnsanların yetkinlikleri ile organizasyonların ihtiyaçları, açıklanabilir bir biçimde nasıl buluşturulur?', 'SkillMatch began not with a feature list but with a research question: how can people’s skills and an organisation’s needs be brought together in a way that can be explained?')],
-    [L('Mühendislik', 'Engineering'), L('Soru, SRYVERSE’ün çalışma disipliniyle ele alındı. Önce işe alımın gerçek akışı gözlemlendi ve modellendi, ardından tekrar eden adımlar otomasyona, karar anları insana bırakıldı.', 'The question was taken up with SRYVERSE’s way of working. The real flow of hiring was observed and modelled first; then repeated steps went to automation, and moments of decision stayed with people.')],
-    [L('Ürün', 'Product'), L('Bugün kadro planından işe girişe uzanan, çalışan bir platform. Sesli ön görüşme gibi yeni yetenekler ise geliştirilmeye devam ediyor ve yayına alınmadan tamamlanmış gibi sunulmuyor.', 'Today it is a working platform that runs from workforce plan to onboarding. New abilities such as voice pre-interviews are still in development, and are not presented as finished before they are.')],
+    [L('Soru', 'Question'), L('Aynı yetkinliği başka kelimelerle anlatan bir aday neden bulunamıyor?', 'Why does a candidate who describes the same skill in other words go unseen?')],
+    [L('Yöntem', 'Method'), L('Şule Sıray’ın yüksek lisans araştırması soruyu, anlam ve kelime sinyallerini birlikte kullanan bir eşleştirme yöntemiyle ele aldı.', 'Şule Sıray’s master’s research took up the question with a matching method that uses both meaning and keywords.')],
+    [L('Ürün', 'Product'), L('Çalışma SRYVERSE’te ürüne dönüştü. Eşleştirme motoru yenilendi, her puanın yanına gerekçesi eklendi.', 'At SRYVERSE the work became a product. The matching engine was renewed, and every score now carries its reasons.')],
   ]
   return (
     <section id="arastirma" className="sk-ar sk-ivory" aria-labelledby="sk-ar-h">
@@ -46,6 +20,7 @@ export function Research() {
           {Array.from({ length: 24 }, (_, i) => { let d = ''; for (let x = 0; x <= 1360; x += 17) { const k = Math.min(1, Math.max(0, (x - 180) / 760)), z = 1 - k * k * (3 - 2 * k); d += `${x ? 'L' : 'M'}${x} ${(16 + i * 7.3 + z * (Math.sin(x * 0.011 + i * 1.9) * 34 + Math.sin(x * 0.023 + i * 0.7) * 22) * (0.5 + ((i * 7) % 5) / 7)).toFixed(1)}` } return <path key={i} d={d} className={i === 11 ? 'is-a' : ''} vectorEffect="non-scaling-stroke" /> })}
         </svg>
         <ol>{Y.map(y => <li key={y[0]}><h3>{y[0]}</h3><p>{y[1]}</p></li>)}</ol>
+        <p className="sk-ar__y"><a className="sk-link" href={L('/research#skillmatch', '/en/research#skillmatch')}>{L('Vaka çalışmasını okuyun', 'Read the case study')}</a></p>
       </div>
     </section>)
 }
@@ -86,14 +61,9 @@ export function Film() {
     </section>)
 }
 
-/* ── Paketler ve sorular ── */
-export function Details() {
+/* ── Sorular ── demo formunun hemen altında */
+function Sorular() {
   const L = useL()
-  const P = [
-    ['Starter', L('Tek lokasyon', 'Single site'), L('5 kullanıcı, 10 aktif pozisyon, ayda 250 CV analizi', '5 users, 10 active positions, 250 CV analyses a month')],
-    ['Professional', L('Çok lokasyonlu ekipler', 'Multi-site teams'), L('20 kullanıcı, 5 lokasyon, sınırsız pozisyon, ayda 2.000 CV analizi', '20 users, 5 sites, unlimited positions, 2,000 CV analyses a month')],
-    ['Enterprise', L('Kurumsal yapı', 'Enterprise'), L('Esnek kullanıcı ve lokasyon, merkez görünümü, ATS ve HRIS entegrasyonu', 'Flexible users and sites, group view, ATS and HRIS integration')],
-  ]
   const S = [
     [L('Mevcut aday havuzumuzu ve kadro planımızı nasıl aktarırız?', 'How do we bring in our existing pool and workforce plan?'), L('CV dosyalarınızı toplu yükleyebilir, kadro planınızı hazır Excel şablonuyla içe aktarabilirsiniz. Pilot sürecinde alan eşleştirmesini birlikte yaparız.', 'Upload CVs in bulk and import the plan with a ready Excel template. During the pilot we map the fields together.')],
     [L('İlan ve aday iletişimi ne kadar otomatik?', 'How automated are job posts and candidate messages?'), L('Sistem ilan metnini ve yetkinlik listesini kadro detaylarından hazırlar, WhatsApp ve e-posta taslağı oluşturur. Göndermeden önce siz düzenler ve onaylarsınız.', 'The system drafts the job post and skill list from position details, plus WhatsApp and email messages. You edit and approve before anything is sent.')],
@@ -101,14 +71,7 @@ export function Details() {
     [L('Pilot süreç nasıl işliyor?', 'How does a pilot work?'), L('Kadro planlama ve işe alım akışınızı birlikte inceler, sınırlı sayıda pozisyonla başlarız. Aktarım, eğitim ve uyarlamayı biz yürütürüz.', 'We review your planning and hiring flow together, then start with a limited number of positions. We handle import, training and setup.')],
   ]
   return (
-    <section className="sk-sec sk-ivory" aria-label={L('Paketler ve sorular', 'Plans and questions')}>
-      <div className="sk-w">
-        <div className="sk-pl"><h3>{L('Ekibiniz neredeyse, oradan başlayın.', 'Start from where your team is.')}</h3>
-          <ul>{P.map(p => <li key={p[0]}><b>{p[0]}</b><span>{p[1]}</span><p>{p[2]}</p></li>)}</ul>
-          <a className="sk-link" href="#demo" onClick={e => { e.preventDefault(); skGo('demo') }}>{L('Kapsamı birlikte belirleyelim', 'Let’s define the scope together')}</a></div>
-        <div className="sk-fq"><h3>{L('Merak edilenler', 'Common questions')}</h3><div>{S.map(s => <details key={s[0]}><summary>{s[0]}</summary><p>{s[1]}</p></details>)}</div></div>
-      </div>
-    </section>)
+    <div className="sk-w sk-fq"><h3>{L('Merak edilenler', 'Common questions')}</h3><div>{S.map(s => <details key={s[0]}><summary>{s[0]}</summary><p>{s[1]}</p></details>)}</div></div>)
 }
 
 /* ── Demo formu ── */
@@ -174,6 +137,7 @@ export function Demo() {
             <div ref={sonuc} tabIndex={-1} aria-live="assertive" className="sk-form__s">{d === 'err' && <><p>{L('Talebiniz gönderilemedi. Yazdıklarınız duruyor; yeniden deneyin veya aynı bilgileri WhatsApp’tan iletin.', 'Your request was not sent. Your answers are still here; try again or send the same details on WhatsApp.')}</p><a className="sk-link" href={wa} target="_blank" rel="noopener noreferrer">{L('WhatsApp ile gönder', 'Send on WhatsApp')}</a></>}</div>
           </form>)}
       </div>
+      <Sorular />
       <p className="sk-w sk-small sk-demo__c">{L('Portre çizgileri', 'Portrait lines')}: “Infinite, 3D Head Scan”, Lee Perry-Smith, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>, {L('uyarlanmıştır. Gerçek bir adayı temsil etmez.', 'adapted. Does not depict a real candidate.')}</p>
     </section>)
 }

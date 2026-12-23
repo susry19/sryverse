@@ -79,20 +79,31 @@ export function useSeen(th = 0.25, once = true) {
 }
 export const azHareket = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/* Ürün turunu istenen modülde açar */
-export function turAc(modul) { window.dispatchEvent(new CustomEvent('sk-tur', { detail: modul })); skGo('tur') }
-export function skGo(id) {
-  if (id === 'cozumler') return turAc('kurumsal')
-  const el = document.getElementById(id); if (!el) return
-  const h = document.querySelector('.hdr')?.offsetHeight || 72
-  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (el.dataset.full ? 0 : h - 1), behavior: azHareket() ? 'auto' : 'smooth' })
+/* Önceki sürümlerin bölüm bağlantıları yaşamaya devam eder */
+const ESKI = { yaklasim: 'hikaye', felsefe: 'hikaye', platform: 'surec', tur: 'surec', intelligence: 'eslestirme', guven: 'zeka', kurumsal: 'cozumler' }
+export const skHedef = (id) => document.getElementById(ESKI[id] || id)
+export function skGo(id, ani) {
+  const el = skHedef(id); if (!el) return
+  const h = document.querySelector('.hdr')?.offsetHeight || 72, d = ani || azHareket()
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (el.dataset.full ? 0 : h - 1), behavior: d ? 'auto' : 'smooth' })
   const odak = el.querySelector('h1,h2') || el
   if (!odak.hasAttribute('tabindex')) odak.setAttribute('tabindex', '-1')
-  window.setTimeout(() => odak.focus({ preventScroll: true }), azHareket() ? 30 : 700)
+  window.setTimeout(() => odak.focus({ preventScroll: true }), d ? 30 : 700)
 }
 /* Sekme listesi için ok tuşları */
 export const okTusu = (n, i, set) => (e) => {
   const y = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!y) return
   e.preventDefault(); const j = (i + y + n) % n; set(j)
   e.currentTarget.closest('[role=tablist]').querySelectorAll('[role=tab]')[j]?.focus()
+}
+
+/* İsteyene ayrıntı: içerik ilk açılışta yüklenir, kapalıyken yer ve iş gücü tutmaz */
+export function Acilir({ ad, kind, on, children, className = '' }) {
+  const [a, setA] = useState(false)
+  return <details className={`sk-acl ${className}`} onToggle={e => { if (e.currentTarget.open) setA(true) }}><summary><span>{ad}</span>{kind && <Tag kind={kind} on={on} />}</summary>{a && <div className="sk-acl__i">{children}</div>}</details>
+}
+/* Gerçek ekranı büyük pencerede açan küçük bağlantı */
+export function EkranAc({ id, alt }) {
+  const L = useL(), ac = useLightbox()
+  return <button type="button" className="sk-link sk-ekr" onClick={() => ac({ id, alt })} aria-label={`${alt}: ${L('ekranı aç', 'open the screen')}`}>{SHOTS[id][2] === 'real' ? L('Gerçek ekranı aç', 'Open the real screen') : L('Temsili ekranı aç', 'Open the illustration')}</button>
 }

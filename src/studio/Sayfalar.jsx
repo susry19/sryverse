@@ -1,10 +1,10 @@
 import { Component, useEffect, useRef, useState } from 'react'
 import { useHareket } from './kanca.js'
 import { Alt, Bag, Bel, Git, Resim, Saglayici, Ust, kaydir, useSite } from './Kabuk.jsx'
-import { Acilis, ArastirmaKapi, Dusunce, Eserler, Felsefe, Heykel, LabKapi, Manifesto, Metraj, StudyoBilgi, Surec } from './Sahneler.jsx'
-import Urunler from './Urunler.jsx'
+import { Eserler, Felsefe, Heykel, Manifesto, Metraj, Surec } from './Sahneler.jsx'
+import Ana from './Ana.jsx'
 import Arastirma from './Arastirma.jsx'
-import Teknoloji, { Anlam } from './Teknoloji.jsx'
+import { Akis, Anlam, Katmanlar } from './Teknoloji.jsx'
 import Iletisim from './Iletisim.jsx'
 import { yol } from '../useRoute.js'
 import './studio.css'
@@ -36,17 +36,13 @@ function Seo() {
   return null
 }
 
-function Ana() {
-  return <><K><Acilis /></K><K><Urunler /></K><K><Teknoloji /></K><K><ArastirmaKapi /></K><K><Dusunce /></K><K><LabKapi /></K><K><StudyoBilgi /></K><Iletisim /></>
-}
-
 function LabIs({ x }) {
   const { t } = useSite(), L = t.lab, s = useRef(null), [v, setV] = useState(35)
   useEffect(() => { if (!x.canli) return; const z = setInterval(() => { if (s.current) { s.current.ilerle(v / 100); clearInterval(z) } }, 60); return () => clearInterval(z) }, [v])
   return (
     <article className={`lab__is${x.canli ? ' lab__is--canli' : x.anlam ? ' lab__is--anlam' : x.img ? '' : ' lab__is--konsept'}`}>
       {x.canli && <div className="lab__sahne"><K><Heykel kontrol={s} alt={t.hero.alt} /></K><label><span>{L.surgu}</span><input type="range" min="0" max="100" value={v} onChange={e => setV(+e.target.value)} /></label></div>}
-      {x.anlam && <K><Anlam yalin /></K>}
+      {x.anlam && <K><Anlam /></K>}
       {x.img && <figure><Resim src={x.img[0]} w={x.img[1]} h={x.img[2]} alt={x.img[3]} /></figure>}
       <div><p className="tk__disiplin">{x.s}</p><h3 className="orta">{x.t}</h3><p>{x.p}</p>{(x.canli || x.anlam) && <p className="kunye">{x.canli ? t.hero.kunye : t.tek.anlam.not}</p>}
         {x.href && (x.href.endsWith('.html') ? <a className="bag" href={x.href} aria-label={`${x.t}: ${L.ac}`}>{L.ac}</a> : x.href[0] === '#' ? null : <Bag href={x.href} className="bag" aria-label={`${x.t}: ${L.ac}`}>{L.ac}</Bag>)}</div>
@@ -58,6 +54,7 @@ function Lab() {
   return (
     <div className="lab" data-ton="koyu" data-sahne="lab">
       <header className="lab__bas"><h1 className="dev">{L.baslik}</h1><p className="giris">{L.giris}</p><p>{L.aciklama}</p></header>
+      <div className="tam"><K><Katmanlar /></K></div>
       {L.g.map(g => <section key={g.b} className="lab__g"><header><h2 className="buyuk">{g.b}</h2><p>{g.p}</p></header>{g.i.map(x => <LabIs key={x.t} x={x} />)}</section>)}
     </div>
   )
@@ -69,6 +66,7 @@ function Kurumsal() {
     <div className="kr" data-ton="acik" data-sahne="studio">
       <header><h1 className="dev">{C.baslik}</h1><p className="giris">{C.p}</p><p className="eylem"><Git sayfa="corporate" hash="#contact" className="dugme">{C.cta}</Git></p></header>
       <section id="methodology"><h2 className="orta">{C.mBaslik}</h2><ol>{C.m.map(([a, b]) => <Bel as="li" key={a}><h3 className="buyuk">{a}</h3><p>{b}</p></Bel>)}</ol></section>
+      <div className="tam"><K><Akis /></K></div>
       <section id="usecases"><h2 className="orta">{C.kBaslik}</h2><dl>{C.k.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section>
     </div>
   )
@@ -92,7 +90,7 @@ function Icerik() {
   }, [page])
   return (
     <main id="icerik">
-      {page === 'lab' ? <Lab /> : page === 'corporate' ? <Kurumsal /> : page === 'metraj' ? <MetrajSayfa /> : page === 'research' ? <K><Arastirma /></K> : page === 'vision' ? <><K><Manifesto tek /></K><K><Felsefe /></K><K><Surec /></K><K><Eserler /></K></> : <Ana />}
+      {page === 'lab' ? <Lab /> : page === 'corporate' ? <Kurumsal /> : page === 'metraj' ? <MetrajSayfa /> : page === 'research' ? <K><Arastirma /></K> : page === 'vision' ? <><K><Manifesto tek /></K><K><Felsefe /></K><K><Surec /></K><K><Eserler /></K></> : <><K><Ana /></K><Iletisim /></>}
       {page !== 'home' && <Iletisim />}
     </main>
   )

@@ -30,12 +30,6 @@ export function Match() {
   }, [r, p, dil])
   const kullanilan = new Set([...r.var_.map(q => r.kanit[q]), ...(r.yil ? [0] : [])])
   return (
-    <div id="intelligence" className="sk-es sk-pearl">
-      <div className="sk-w">
-        <div className="sk-head">
-          <h3 className="sk-h">{L(<>Skor adayın değil,<br /><em>ilişkinin.</em></>, <>The score belongs<br /><em>to the relationship.</em></>)}</h3>
-          <p className="sk-lead">{L('Aynı insan bir pozisyonda zayıf, başka birinde güçlü olabilir. Bir aday ve bir pozisyon seçin; dayanakların nasıl yer değiştirdiğini izleyin.', 'The same person can be weak for one role and strong for another. Pick a candidate and a position, then watch the evidence shift.')}</p>
-        </div>
         <div className="sk-lab" ref={gorRef}>
           <div className="sk-lab__sec">
             <div role="tablist" aria-label={L('Aday seçin', 'Choose a candidate')} className="sk-people">
@@ -79,9 +73,7 @@ export function Match() {
                 </ul></>}
             </div>
           </div>
-        </div>
-      </div>
-    </div>)
+        </div>)
 }
 
 /* ── Sahne C: AI Asistan ── */

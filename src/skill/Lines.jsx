@@ -2,16 +2,16 @@ import { useEffect, useRef } from 'react'
 import { azHareket } from './bits.jsx'
 import { SAT, SUT, YUZ, oku } from './Portrait.jsx'
 
-/* İlk üç bölümün ortak tuvali. Aynı 104 çizgi sırayla dört kompozisyon kurar:
+/* Açılışın ve hikâyenin ortak tuvali. Aynı 104 çizgi sırayla dört kompozisyon kurar:
    0 portre · 1 özgeçmiş ve yaşam halkaları · 2 fırsat ağı · 3 toplanan iplikler
    Yerleşim, metin akışındaki işaret öğelerinden ([data-iz]) ölçülür; kaydırma kilitlenmez.
    WebGL yoktur. Tuval açılamazsa durağan portre ve bütün metinler yerinde kalır.
    Portre bir metafordur; hiçbir yüz verisi işlenmez. */
 const M = SUT + 2, BEKLE = 5200, GECIS = 2200, OZ = 16
 const yum = x => x * x * (3 - 2 * x), sik = x => Math.min(1, Math.max(0, x)), kar = (a, b, k) => a + (b - a) * k
-/* özgeçmiş satırları: [uzunluk, kalınlık, önündeki boşluk] */
-const SATIR = [[0.52, 2.1, 0], [0.34, 0.9, 0], [0.24, 1.3, 1], [0.86, 0.7, 0], [0.92, 0.7, 0], [0.7, 0.7, 0], [0.28, 1.3, 1], [0.9, 0.7, 0], [0.8, 0.7, 0], [0.88, 0.7, 0], [0.46, 0.7, 0], [0.22, 1.3, 1], [0.74, 0.7, 0], [0.84, 0.7, 0], [0.6, 0.7, 0], [0.38, 0.7, 0]]
-const SATIR_Y = SATIR.reduce((a, s, i) => { a.push((i ? a[i - 1] + 1 : 0) + s[2] * 0.9); return a }, [])
+/* özgeçmiş kâğıdının ince satır çizgileri; metnin kendisi HTML'dir */
+const SATIR = Array.from({ length: OZ }, () => [1, 0.5])
+const SATIR_Y = SATIR.map((_, i) => i)
 const cv = new Int16Array(SAT).fill(-1), halka = new Int16Array(SAT)
 for (let k = 0; k < OZ; k++) cv[Math.round((k + 0.5) * SAT / OZ)] = k
 for (let r = 0, n = 0; r < SAT; r++) if (cv[r] < 0) halka[r] = n++
@@ -125,7 +125,7 @@ export default function Lines({ baglar, secim }) {
         const duz = i === 0 ? 1 - k : 0, oz = cv[r] >= 0 ? (i === 0 ? k : i === 1 ? 1 - k : 0) : 0, al = i === 1 ? k * vurgu[tel[r][1]] : i === 2 ? (1 - k) * vurgu[tel[r][1]] : 0
         const yaz = duz > 0.02 || oz > 0.6 ? serit : kontur
         x.globalAlpha = (1 - Math.max(oz, al)) * kis; x.fillStyle = x.strokeStyle = renk; if (x.globalAlpha > 0.01) yaz(R)
-        if (oz > 0.01) { x.globalAlpha = oz * 0.82 * kis; x.fillStyle = x.strokeStyle = '#E9EDE5'; yaz(R) }
+        if (oz > 0.01) { x.globalAlpha = oz * 0.06 * kis; x.fillStyle = x.strokeStyle = '#E9EDE5'; yaz(R) }
         if (al > 0.01) {
           x.globalAlpha = al * 0.9 * kis; x.fillStyle = x.strokeStyle = '#D0AE82'; yaz(R)
           if (!sakin && r % 4 === 0) { const q = Math.floor(((t * 0.00016 + r * 0.137) % 1) * (M - 1)) * 3; x.globalAlpha = al; x.beginPath(); x.arc(R[q], R[q + 1], 1.9, 0, 7); x.fill() }

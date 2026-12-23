@@ -15,23 +15,32 @@ const tr = {
     metraj: ['Metraj AI | Geliştirme aşamasında | SRYVERSE', 'Metraj AI: mimari ve statik çizimlerden beton, kalıp ve donatı metrajı çıkaran, geliştirme aşamasındaki SRYVERSE ürünü.'],
   },
   hero: {
-    h: ['Anlamı olan teknoloji.', 'Ruhu olan tasarımlar.'], p: 'Yapay zekâ sistemleri, akıllı iş çözümleri ve insan odaklı dijital ürünler geliştiriyoruz.',
-    urun: 'Ürünleri keşfet', tek: 'Teknolojimizi keşfet',
-    alt: 'Düşünen bir kadının mermer mezar steli',
+    tur: 'Bağımsız teknoloji ve ürün geliştirme stüdyosu', h: 'Dünyayı anlamanın, yeniden tasarlamanın ve geliştirmenin yeni yolları.',
+    p: 'Yapay zekâ, mühendislik ve sanatın kesişiminde insan odaklı dijital ürünler geliştiriyoruz.', motto: 'Anlamı olan teknoloji. Ruhu olan tasarımlar.',
+    yak: 'Nasıl düşünüyoruz?', urun: 'Ürünler', alt: 'Düşünen bir kadının mermer mezar steli; yüzeyinin eş yükselti çizgileri üzerine çizilmiş',
     kunye: 'Bir kadının mermer mezar steli, MÖ 4. yüzyıl ortası. The Met, CC0. Ağ, yüzeyin yüksekliğinden hesaplanır.',
   },
+  zincir: {
+    merak: { ad: 'Merak', oz: 'Önce problemi anlarız.', p: 'İki bin dört yüz yıl önce biri, düşünen bir insanı mermere aktardı. Aynı yüzeye bugün bakınca çizgiler görüyoruz: yükseklik, eğim, ritim. Bir ürüne de böyle başlarız; insana ve gerçekten neye ihtiyaç duyduğuna uzun uzun bakarak.', alan: 'İnsan odaklı tasarım', git: ['Felsefemiz', 'vision'],
+      alt: 'Heykelin eş yükselti çizgileri', not: 'Çizgiler, heykelin yükseklik alanından hesaplandı. Bir kadının mermer mezar steli, MÖ 4. yüzyıl. The Met, CC0.' },
+    aras: { ad: 'Araştırma', oz: 'Sonra bilimsel yöntemle inceleriz.', p: 'Gözlem, ölçülebildiğinde bilgiye dönüşür. Bir dil modeli her cümleyi yüzlerce sayıyla anlatır. Buradaki her dalga, bir iş ilanından ya da özgeçmişten alınmış örnek bir cümlenin sayılarıdır.', alan: 'Yapay zekâ, veri bilimi', git: ['Araştırmalarımız', 'research'],
+      not: 'Gerçek hesaplama: açık kaynaklı all-MiniLM-L6-v2 modeli, İngilizce örnek ifadeler, 384 boyutun ilk 48’i.' },
+    muh: { ad: 'Mühendislik', oz: 'Bulduğumuzu çalışan bir sisteme dönüştürürüz.', p: 'Sayılar birbirine bağlanınca sistem ortaya çıkar. Başka kelimelerle yazılmış yetkinlikleri buluşturan, onayları doğru kişiye ulaştıran, teknik çizimden hesap çıkaran yazılımlar geliştiriyoruz.', alan: 'Yazılım mühendisliği, süreç otomasyonu, kurumsal sistemler', git: ['Kurumsal çözümler', 'corporate'],
+      kip: 'Karşılaştırma yöntemi', kel: 'Kelimeyle', anl: 'Anlamla', kelSon: 'Ortak kelime yok, bağ kurulamıyor.', anlSon: 'Her ihtiyaç, özgeçmişteki karşılığını buluyor.', not: 'Sayılar kosinüs benzerliğidir. Yöntemi anlatan bir deneydir, SkillMatch’in canlı çıktısı değildir.' },
+    tas: { ad: 'Tasarım', oz: 'Sistemi insanın diline çeviririz.', p: 'Ağ, okunabilir bir ekrana dönüşür. Puanın yanına gerekçesi gelir, eksik olan açıkça yazılır. Estetik burada başlar: neyin önce görüleceğine karar vermekle.', alan: 'Deneyim tasarımı, yaratıcı teknoloji', git: ['SRYVERSE LAB', 'lab'],
+      a: 'Çizgi', b: 'Ekran', alt: 'SkillMatch’te bir eşleşmenin gerekçesi: güçlü yönler ve mülakatta doğrulanacaklar', not: 'SkillMatch’ten gerçek bir ekran. Aday kurgusaldır.' },
+  },
   urunler: {
-    baslik: 'Kendi ürünlerimizi araştırıyor, tasarlıyor ve geliştiriyoruz.',
+    ad: 'Ürün', oz: 'Ve fikir gerçek dünyaya ulaşır.', git: 'Ürüne git',
     l: {
-      skillmatch: { ad: 'SkillMatch AI', p: 'Yapay zekâ destekli işe alım ve yetenek yönetimi.', alt: 'SkillMatch’te bir eşleşmenin gerekçesi: güçlü yönler ve mülakatta doğrulanacaklar', b: [['Ürünü keşfet', '/skillmatch'], ['Uygulamaya git', SKILL_APP]] },
-      estatematch: { ad: 'EstateMatch', p: 'Akıllı gayrimenkul eşleştirme ve portföy yönetimi.', alt: 'EstateMatch’te bir müşteri için önerilen mülkler ve nedenleri', b: [['Ürünü keşfet', '/estatematch'], ['Uygulamaya git', ESTATE_APP]] },
-      memories: { ad: 'Memories', p: 'Sanal davetiye, fotoğraflı davetiye, dijital anı defteri ve kişiselleştirilmiş tasarım.', alt: 'Memories davetiye tasarım ekranı: koleksiyon seçimi', b: [['Ürünü keşfet', MEMORY_URL + '/'], ['Davetiye tasarla', MEMORY_URL + '/davetiye/tasarla'], ['Anı defteri tasarla', MEMORY_URL + '/tasarla']] },
-      metraj: { ad: 'Metraj AI', p: 'Teknik çizim analizi ve mühendislik hesaplama sistemleri.', durum: 'Geliştirme aşamasında', alt: 'Metraj AI’ın örnek çizimden çıkardığı iki kolon ve bir perde', b: [['Projeyi incele', '/metraj'], ['Erken erişim iste', '#contact']] },
+      skillmatch: { ad: 'SkillMatch AI', kisa: 'Yapay zekâ ve işe alım', p: 'Yapay zekâ destekli işe alım ve yetenek yönetimi.', alt: 'SkillMatch’te bir eşleşmenin gerekçesi: güçlü yönler ve mülakatta doğrulanacaklar', b: [['Ürünü keşfet', '/skillmatch'], ['Uygulamaya git', SKILL_APP]] },
+      estatematch: { ad: 'EstateMatch', kisa: 'Gayrimenkul zekâsı', p: 'Akıllı gayrimenkul eşleştirme ve portföy yönetimi.', alt: 'EstateMatch’te bir müşteri için önerilen mülkler ve nedenleri', b: [['Ürünü keşfet', '/estatematch'], ['Uygulamaya git', ESTATE_APP]] },
+      memories: { ad: 'Memories', kisa: 'Yaratıcı dijital deneyimler', p: 'Sanal davetiye, fotoğraflı davetiye, dijital anı defteri ve kişiselleştirilmiş tasarım.', alt: 'Memories davetiye tasarım ekranı: koleksiyon seçimi', b: [['Ürünü keşfet', MEMORY_URL + '/'], ['Davetiye tasarla', MEMORY_URL + '/davetiye/tasarla'], ['Anı defteri tasarla', MEMORY_URL + '/tasarla']] },
+      metraj: { ad: 'Metraj AI', kisa: 'Hesaplamalı mühendislik', p: 'Teknik çizim analizi ve mühendislik hesaplama sistemleri.', durum: 'Geliştirme aşamasında', alt: 'Metraj AI’ın örnek çizimden çıkardığı iki kolon ve bir perde', b: [['Projeyi incele', '/metraj'], ['Erken erişim iste', '#contact']] },
     },
     not: 'Ürün ekranları gerçektir; içlerindeki aday, müşteri ve ilan kayıtları kurgusaldır. Mülk fotoğrafı temsilidir. Eserler: Eutyches adlı çocuk, MS 100–150; Quarenghi, Aleksandr Sarayı planı. The Met, CC0.',
   },
   tek: {
-    baslik: 'Teknoloji ve mühendislik', giris: 'Dört disiplin, tek bir soru: dağınık ve belirsiz olan nasıl hesaplanabilir, sonra da kullanılabilir hâle gelir?',
     anlam: {
       d: 'Yapay zekâ', h: 'Aynı anlam, başka kelimeler.',
       p: 'Bir dil modeli her cümleyi yüzlerce sayıdan oluşan bir vektöre çevirir. Anlamı yakın cümlelerin vektörleri de yakın durur. İş gereklilikleriyle özgeçmişteki ifadeler böyle buluşur.',
@@ -39,11 +48,10 @@ const tr = {
       kelSon: 'Ortak kelime yok. Kelime araması bu adayı bulamaz.', anlSon: 'Her gereklilik, özgeçmişteki karşılığıyla en yüksek benzerliği alır.',
       not: 'Benzerlikler ve vektör şeritleri gerçek hesaplamadır: açık kaynaklı all-MiniLM-L6-v2 modeli, İngilizce örnek ifadeler, 384 boyutun ilk 48’i. SkillMatch’in canlı çıktısı değildir.',
     },
-    veri: { d: 'Veri ve mühendislik', h: 'Çizgi, hacme dönüşür.', p: 'Teknik çizimdeki kapalı çizgiler tanınır, yükseklikle birleşir ve hesaplanabilir bir modele çevrilir. Metraj AI bunu kolon, perde ve donatı için yapıyor.', a: 'Çizim', b: 'Model' },
     akis: {
       d: 'Dijital dönüşüm', h: 'Dağınık işler, tek bir akış.', p: 'Dönüşüm yazılım kurmakla değil, işin gerçekte nasıl yürüdüğünü görmekle başlar. Önce gözlemler, sonra modelleriz. Otomasyon en son gelir.', a: 'Dağınık', b: 'Bütünleşik',
       n: [['Telefon', 'Kadro ihtiyacı'], ['E-posta zinciri', 'Onay'], ['Kâğıt form', 'Başvuru'], ['Excel dosyası', 'Değerlendirme'], ['Ajanda', 'Mülakat'], ['Dosya dolabı', 'İşe giriş']],
-      not: 'Şematik anlatım. Örnek olarak işe alım süreci kullanıldı.', git: 'Kurumsal metodolojimiz',
+      not: 'Şematik anlatım. Örnek olarak işe alım süreci kullanıldı.',
     },
     kat: {
       d: 'Yaratıcı teknoloji', h: 'Katmanlar, bir deneyime dönüşür.', p: 'Bir davetiye tek bir resim değildir. Kâğıt, süsleme, yazı ve davranış ayrı katmanlarda tasarlanır; üst üste geldiklerinde dokunabildiğiniz bir şeye dönüşürler.', a: 'Katmanlar', b: 'Deneyim',
@@ -51,23 +59,22 @@ const tr = {
     },
     surgu: 'Dönüşümü elle ilerletin',
   },
-  aras: {
-    baslik: 'Araştırma ve geliştirme', h: 'Ürünlerimiz bir araştırma sorusuyla başlar.',
-    p: 'Aynı yetkinliği başka kelimelerle anlatan biri neden gözden kaçar? Bir çizimdeki çizgi, ne zaman hesaplanabilir bir kolona dönüşür? Önce soruyu kurar, sonra yöntemi dener, işe yarayanı ürüne taşırız.',
-    git: 'Araştırmayı incele', alt: 'Parthenon’un sütunları, sağa doğru hesaplanmış bir nokta ağına dönüşüyor', kunye: 'Félix Bonfils, Parthenon, 1870’ler. The Met, CC0. Nokta ağı, fotoğrafın ışığından hesaplandı.',
-  },
+  aras: { baslik: 'Araştırma ve geliştirme' },
   arasSayfa: {
     h: 'Soruyu kur, yöntemi dene, ürüne taşı.', giris: 'SRYVERSE’te araştırma ayrı bir bölüm değil, her ürünün ilk aşaması. Şu anda iki soru üzerinde çalışıyoruz.',
     anlam: { d: 'Yapay zekâ', h: 'Farklı kelimeler aynı anlamı nasıl bulur?', p: ['İşe alımda aday ile pozisyon çoğu zaman kelimelerle karşılaştırılır. Aynı yetkinliği başka türlü anlatan kişi bu yüzden listeye giremez.', 'Biz cümleleri anlamlarına göre karşılaştırıyoruz. Aşağıda iki yöntem arasında geçiş yapıp farkı kendiniz görebilirsiniz.'], git: 'SkillMatch AI’ı keşfet' },
+    vaka: {
+      d: 'Akademik vaka çalışması', ad: 'SkillMatch AI: Hibrit Semantik Eşleştirme Algoritması ve Uçtan Uca Yapay Zekâ Destekli İşe Alım Yönetim Sistemi',
+      yazar: 'Şule Sıray', rol: 'Araştırmacı ve ürün geliştirici. Yüksek lisans araştırması.',
+      ozet: ['Geleneksel aday takip sistemleri birebir kelime eşleştirmesine dayanır. Aynı yetkinliği başka terimlerle anlatan nitelikli adaylar bu yüzden gözden kaçar, sürecin ileri aşamaları da az desteklenir.', 'Araştırma bu sorunu çözmek için beş bileşeni tek sistemde birleştirdi: özgeçmiş analizi, hibrit eşleştirme, mülakat sorusu üretimi, teklif mektubu ve veritabanı bağlamıyla çalışan bir İK asistanı.'],
+      yol: [['Yöntem', 'Tasarım Bilimi Araştırması. Sistem dört yinelemede tasarlandı, denendi ve düzeltildi.'], ['Eşleştirme', 'Anlam ve kelime sinyalleri birlikte kullanılır. Anlamsal sinyal güçlüyse ona, zayıfsa kelimelere daha çok güvenilir. Zorunlu becerilerin ne kadarı karşılanıyorsa puan o oranda kalır.'], ['Ürün', 'SRYVERSE’te yeniden geliştirildi. Bugünkü motor araştırmadakinden farklıdır; puanın yanında gerekçesini ve özgeçmişteki kanıtı da gösterir.']],
+      katB: 'Araştırmadaki sistem mimarisi', kat: [['Sunum', 'Yetenek havuzu, süreç panosu, mülakat, teklif ve işe giriş ekranları'], ['Uygulama', 'Servisler, rol tabanlı erişim, denetim kaydı'], ['Yapay zekâ', 'Özgeçmiş analizi, vektör modeli, soru ve mektup üretimi, asistan'], ['Veri', 'Aday, pozisyon, başvuru, mülakat ve teklif kayıtları']],
+      not: 'Yöntem, sonucu bilinen gerçek işe alımlarla henüz doğrulanmadı. Bu yüzden burada başarı oranı yayımlamıyoruz.', git: 'Ürünü inceleyin',
+    },
     veri: { d: 'Mühendislik', h: 'Bir çizgi ne zaman kolon olur?', p: 'Teknik çizim insan için açıktır, bilgisayar için yalnızca çizgidir. Metraj AI bu çizgilerden elemanı tanımayı, kesit ve yükseklikten miktarını hesaplamayı araştırıyor.', git: 'Metraj AI’ı incele' },
     ilkeB: 'Nasıl çalışıyoruz?', ilke: [['Gerekçe, puandan önce gelir', 'Bir sonuç neden öyle çıktığını gösteremiyorsa işe yaramaz.'], ['Karar insanda kalır', 'Sistem hazırlar, karşılaştırır, önerir. Son sözü kişi söyler.'], ['Sınırlar açıkça yazılır', 'Prototipi ürün, senaryoyu sonuç gibi göstermeyiz.']],
     acikB: 'Henüz yanıtlamadıklarımız', acik: ['Eşleştirme, gerçek işe alım sonuçlarıyla ne kadar örtüşüyor?', 'Türkçe metinlerde anlam, İngilizcedeki kadar iyi yakalanabilir mi?', 'Farklı büroların çizim alışkanlıkları tek bir motorla okunabilir mi?'],
     yaz: 'Bu sorulardan biri üzerinde çalışıyorsanız tanışalım.', git: 'Araştırma için yazın',
-  },
-  dusunce: {
-    q1: 'Her şey bir soruyla başlar.', q2: 'Ya daha farklı olabilseydi?',
-    p: 'Ürünlerimizin arkasında aynı düşünce var: önce insanı ve onun gerçek ihtiyacını anlamak, sonra ona yakışan biçimi bulmak, en son teknolojiyi seçmek. Beş yüz yıllık bir çizimle bugünün algoritması aynı şeyi arar: karmaşık olanın içindeki düzeni.',
-    git: 'Manifestoyu okuyun', alt: 'Leonardo’nun bir kadın başı çizimi, sağa doğru hesaplanmış noktalara dönüşüyor', kunye: 'Leonardo da Vinci, Meryem’in Başı, 1510–13. The Met, CC0. Nokta ağı, çizimin ışığından hesaplandı.',
   },
   felsefe: {
     baslik: 'Felsefe',
@@ -92,7 +99,7 @@ const tr = {
       ['Gözlem', 'Önce insanlara bakarız, ekrana sonra.'],
       ['Araştırma', 'Renk, kumaş, kâğıt. Her malzemenin bir hafızası vardır.'],
       ['Tasarım', 'Fikir ilk kez bir çizgiye dönüşür.'],
-      ['Mühendislik', 'Çizgi, davranış kazanır. Bu, ana sayfadaki katmanları birleştiren kodun kendisi.'],
+      ['Mühendislik', 'Çizgi, davranış kazanır. Bu, Lab’deki katmanları birleştiren kodun kendisi.'],
       ['Deneyim', 'Ve biri, telefonunda bir davetiye açar.'],
     ],
     soru: 'O gece söylenenler, ertesi sabah nereye gider?',
@@ -107,9 +114,8 @@ const tr = {
   },
   eser: { baslik: 'Eserler ve kaynakları', p: 'Bu sitede klasik sanat süs olarak durmaz. Her eser bir ürünün ya da bir yöntemin çıkış noktasıdır.', rayAd: 'Eserler galerisi' },
   studyo: {
-    baslik: 'Stüdyo', h: 'Bağımsız bir teknoloji ve dijital ürün stüdyosu.',
-    p: 'SRYVERSE; yapay zekâ, mühendislik, veri bilimi, yaratıcı teknoloji ve insan odaklı tasarımı aynı masada birleştirir. Araştırma yapar, teknoloji geliştirir ve kendi ürünlerini üretir. Aynı yöntemle kurumların süreçleri için de çalışır.',
-    k: 'Kurucu: Şule Sıray. Endüstri mühendisliğinden gelir; stüdyonun araştırmalarını ve ürünlerin teknik geliştirmesini yürütür.',
+    baslik: 'Stüdyo', h: 'Kendi ürünlerimizi geliştiriyor, aynı yöntemle kurumlarla çalışıyoruz.',
+    p: 'SRYVERSE bağımsız bir stüdyodur. Araştırmayı, mühendisliği ve tasarımı aynı masada yürütür; bir süreci önce gözlemler, sonra modeller, en son yazılıma dönüştürür.',
     l: [['Kurumsal çözümler', 'corporate'], ['Araştırma ve geliştirme', 'research'], ['Felsefe ve manifesto', 'vision']],
   },
   lab: {
@@ -118,7 +124,7 @@ const tr = {
     g: [
       { b: 'Yayında', p: 'Bugün kullanabileceğiniz ya da bu sitede çalışan işler.', i: [
         { t: 'Düşünen form', s: 'Hesaplamalı tasarım', p: 'İki bin dört yüz yıllık bir mermerin yüksekliği hesaplanır; yüzey önce tel kafese, sonra otuz altı bin noktalık bir buluta çözülür. Ana sayfanın açılışı bu çalışmadır.', canli: true },
-        { t: 'Anlam köprüsü', s: 'Yapay zekâ', p: 'Cümlelerin vektöre dönüşmesini ve anlamca yakın olanların buluşmasını gösteren etkileşimli anlatım. Sayıları açık kaynaklı bir modelle hesaplandı.', anlam: true, href: '#technology' },
+        { t: 'Anlam köprüsü', s: 'Yapay zekâ', p: 'Cümlelerin vektöre dönüşmesini ve anlamca yakın olanların buluşmasını gösteren etkileşimli anlatım. Sayıları açık kaynaklı bir modelle hesaplandı.', anlam: true, },
         { t: 'Hesaplanmış ışık', s: 'Hesaplamalı tasarım', p: 'Memories’teki kapak, kâğıt ve gölgeler gerçek tasarım dosyalarından ışın izlemeyle üretilir.', img: ['/studio/mb-heritage.webp', 700, 900, 'Işın izlemeyle üretilmiş bordo anı defteri kapağı'], href: MEMORY_URL },
       ] },
       { b: 'Prototip', p: 'Çalışıyor, ama henüz ürün değil.', i: [
@@ -162,23 +168,32 @@ const en = {
     metraj: ['Metraj AI | In development | SRYVERSE', 'Metraj AI: a SRYVERSE product in development that reads architectural and structural drawings and computes quantities.'],
   },
   hero: {
-    h: ['Technology with purpose.', 'Design with soul.'], p: 'We build AI systems, intelligent business solutions and human-centred digital products.',
-    urun: 'Explore products', tek: 'Explore our technology',
-    alt: 'Marble grave marker of a veiled woman, seated in thought with her hand to her face',
+    tur: 'Independent technology and product studio', h: 'New ways to understand, redesign and build the world.',
+    p: 'We create human-centred digital products where artificial intelligence, engineering and art meet.', motto: 'Technology with purpose. Design with soul.',
+    yak: 'How we think', urun: 'Products', alt: 'Marble grave marker of a woman seated in thought, with the contour lines of its surface drawn over it',
     kunye: 'Marble stele of a woman, mid-4th century BC. The Met, CC0. The mesh is computed from the height of its surface.',
   },
+  zincir: {
+    merak: { ad: 'Curiosity', oz: 'First, we understand the problem.', p: 'Twenty-four centuries ago, someone carved a person deep in thought. Looking at the same surface today, we see lines: height, slope, rhythm. We begin a product the same way, by looking closely at people and what they really need.', alan: 'Human-centred design', git: ['Our philosophy', 'vision'],
+      alt: 'Contour lines of the statue', not: 'The lines are computed from the height field of the statue. Marble stele of a woman, 4th century BC. The Met, CC0.' },
+    aras: { ad: 'Research', oz: 'Then we study it with method.', p: 'An observation becomes knowledge once it can be measured. A language model describes every sentence with hundreds of numbers. Each wave here is the numbers of one sample sentence from a job post or a CV.', alan: 'Artificial intelligence, data science', git: ['Our research', 'research'],
+      not: 'A real computation: the open-source all-MiniLM-L6-v2 model, sample phrases, the first 48 of 384 dimensions.' },
+    muh: { ad: 'Engineering', oz: 'We turn what we find into a working system.', p: 'When numbers connect, a system appears. We build software that matches skills written in different words, brings approvals to the right person and turns technical drawings into calculations.', alan: 'Software engineering, process automation, enterprise systems', git: ['Corporate solutions', 'corporate'],
+      kip: 'Comparison method', kel: 'By word', anl: 'By meaning', kelSon: 'No words in common, so no link is made.', anlSon: 'Each need finds its counterpart in the CV.', not: 'The numbers are cosine similarities. This experiment explains the method; it is not live SkillMatch output.' },
+    tas: { ad: 'Design', oz: 'We translate the system for people.', p: 'The network becomes a screen that can be read. The reason sits next to the score, and what is missing is written plainly. This is where aesthetics begin: in deciding what is seen first.', alan: 'Experience design, creative technology', git: ['SRYVERSE LAB', 'lab'],
+      a: 'Lines', b: 'Screen', alt: 'Why a candidate matches in SkillMatch: strengths and points to verify in the interview', not: 'A real SkillMatch screen, in Turkish. The candidate is fictional.' },
+  },
   urunler: {
-    baslik: 'We research, design and build our own products.',
+    ad: 'Product', oz: 'And the idea reaches the real world.', git: 'Open',
     l: {
-      skillmatch: { ad: 'SkillMatch AI', p: 'AI-assisted recruitment and talent management.', alt: 'Why a candidate matches in SkillMatch: strengths and points to verify in the interview', b: [['Explore product', '/skillmatch'], ['Open the app', SKILL_APP]] },
-      estatematch: { ad: 'EstateMatch', p: 'Intelligent property matching and portfolio management.', alt: 'Properties suggested to a client in EstateMatch, with the reasons', b: [['Explore (Turkish)', '/estatematch'], ['Open the app', ESTATE_APP]] },
-      memories: { ad: 'Memories', p: 'Virtual and photo invitations, digital memory books, personalised design.', alt: 'Memories invitation designer: choosing a collection', b: [['Explore product', MEMORY_URL + '/'], ['Design an invitation', MEMORY_URL + '/davetiye/tasarla'], ['Design a memory book', MEMORY_URL + '/tasarla']] },
-      metraj: { ad: 'Metraj AI', p: 'Technical drawing analysis and engineering calculation systems.', durum: 'In development', alt: 'Two columns and a wall that Metraj AI extracted from a sample drawing', b: [['View the project', '/metraj'], ['Ask for early access', '#contact']] },
+      skillmatch: { ad: 'SkillMatch AI', kisa: 'AI for recruitment', p: 'AI-assisted recruitment and talent management.', alt: 'Why a candidate matches in SkillMatch: strengths and points to verify in the interview', b: [['Explore product', '/skillmatch'], ['Open the app', SKILL_APP]] },
+      estatematch: { ad: 'EstateMatch', kisa: 'Real estate intelligence', p: 'Intelligent property matching and portfolio management.', alt: 'Properties suggested to a client in EstateMatch, with the reasons', b: [['Explore (Turkish)', '/estatematch'], ['Open the app', ESTATE_APP]] },
+      memories: { ad: 'Memories', kisa: 'Creative digital experiences', p: 'Virtual and photo invitations, digital memory books, personalised design.', alt: 'Memories invitation designer: choosing a collection', b: [['Explore product', MEMORY_URL + '/'], ['Design an invitation', MEMORY_URL + '/davetiye/tasarla'], ['Design a memory book', MEMORY_URL + '/tasarla']] },
+      metraj: { ad: 'Metraj AI', kisa: 'Computational engineering', p: 'Technical drawing analysis and engineering calculation systems.', durum: 'In development', alt: 'Two columns and a wall that Metraj AI extracted from a sample drawing', b: [['View the project', '/metraj'], ['Ask for early access', '#contact']] },
     },
     not: 'The product screens are real; the candidates, clients and listings in them are fictional. The property photograph is representative. Artworks: The Boy Eutyches, AD 100–150; Quarenghi, plan of the Alexander Palace. The Met, CC0.',
   },
   tek: {
-    baslik: 'Technology and engineering', giris: 'Four disciplines and one question: how does something scattered and uncertain become computable, and then usable?',
     anlam: {
       d: 'Artificial intelligence', h: 'Same meaning, different words.',
       p: 'A language model turns each sentence into a vector of hundreds of numbers. Sentences with close meanings have vectors that sit close together. This is how job requirements meet the phrases in a CV.',
@@ -186,11 +201,10 @@ const en = {
       kelSon: 'No words in common. A keyword search cannot find this candidate.', anlSon: 'Each requirement scores highest with its counterpart in the CV.',
       not: 'Similarities and vector strips are real computations: the open-source all-MiniLM-L6-v2 model, sample phrases, the first 48 of 384 dimensions. This is not live SkillMatch output.',
     },
-    veri: { d: 'Data and engineering', h: 'Lines turn into volume.', p: 'Closed lines in a technical drawing are recognised, combined with height, and turned into a model that can be calculated. Metraj AI does this for columns, walls and reinforcement.', a: 'Drawing', b: 'Model' },
     akis: {
       d: 'Digital transformation', h: 'Scattered work, one flow.', p: 'Transformation does not start with installing software. It starts with seeing how work really happens. We observe first, then model. Automation comes last.', a: 'Scattered', b: 'Integrated',
       n: [['Phone call', 'Staffing need'], ['Email chain', 'Approval'], ['Paper form', 'Application'], ['Spreadsheet', 'Evaluation'], ['Diary', 'Interview'], ['Filing cabinet', 'Onboarding']],
-      not: 'A schematic, using recruitment as the example.', git: 'Our corporate methodology',
+      not: 'A schematic, using recruitment as the example.',
     },
     kat: {
       d: 'Creative technology', h: 'Layers turn into an experience.', p: 'An invitation is not a single picture. Paper, ornament, type and behaviour are designed as separate layers. Placed together, they become something you can touch.', a: 'Layers', b: 'Experience',
@@ -198,23 +212,22 @@ const en = {
     },
     surgu: 'Move the transformation by hand',
   },
-  aras: {
-    baslik: 'Research and development', h: 'Our products begin with a research question.',
-    p: 'Why is someone who describes the same skill in other words overlooked? When does a line in a drawing become a column that can be calculated? We frame the question, try the method, and carry what works into a product.',
-    git: 'See the research', alt: 'The columns of the Parthenon turning into a computed mesh of points towards the right', kunye: 'Félix Bonfils, The Parthenon, 1870s. The Met, CC0. The mesh of points is computed from the light in the photograph.',
-  },
+  aras: { baslik: 'Research and development' },
   arasSayfa: {
     h: 'Frame the question, try the method, build the product.', giris: 'At SRYVERSE, research is not a separate department but the first stage of every product. We are working on two questions now.',
     anlam: { d: 'Artificial intelligence', h: 'How do different words find the same meaning?', p: ['In recruitment, candidates and positions are often compared word by word. Someone who describes the same skill differently never makes the list.', 'We compare sentences by what they mean. Switch between the two methods below and see the difference yourself.'], git: 'Explore SkillMatch AI' },
+    vaka: {
+      d: 'Academic case study', ad: 'SkillMatch AI: A Hybrid Semantic Matching Algorithm and End-to-End AI-Powered Recruitment Management System',
+      yazar: 'Şule Sıray', rol: 'Researcher and product developer. Master’s research.',
+      ozet: ['Conventional applicant tracking systems rely on exact keyword matching. Qualified candidates who describe the same skill in other terms are overlooked, and the later stages of hiring get little support.', 'The research joined five components in one system to address this: CV analysis, hybrid matching, interview question generation, offer letters and an HR assistant that works with database context.'],
+      yol: [['Method', 'Design Science Research. The system was designed, tried and corrected over four iterations.'], ['Matching', 'Meaning and keywords are used together. A strong semantic signal is trusted more; when it is weak, the words count for more. The score is scaled by the share of required skills that are met.'], ['Product', 'It was rebuilt at SRYVERSE. Today’s engine differs from the one in the research, and shows its reasons and the evidence in the CV next to each score.']],
+      katB: 'System architecture in the research', kat: [['Presentation', 'Screens for the talent pool, pipeline, interviews, offers and onboarding'], ['Application', 'Services, role-based access, audit log'], ['AI', 'CV analysis, embedding model, question and letter generation, assistant'], ['Data', 'Records for candidates, positions, applications, interviews and offers']],
+      not: 'The method has not yet been validated against real hires with known outcomes, so we publish no success rate here.', git: 'See the product',
+    },
     veri: { d: 'Engineering', h: 'When does a line become a column?', p: 'A technical drawing is clear to a person; to a computer it is only lines. Metraj AI explores how to recognise the element in those lines and calculate its quantity from section and height.', git: 'View Metraj AI' },
     ilkeB: 'How do we work?', ilke: [['Reasons come before scores', 'A result that cannot show why it came out that way is of no use.'], ['People make the decision', 'The system prepares, compares and suggests. A person has the last word.'], ['Limits are written down', 'We do not present a prototype as a product, or a scenario as a result.']],
     acikB: 'What we have not answered yet', acik: ['How closely does matching agree with real hiring outcomes?', 'Can meaning be captured in Turkish as well as it is in English?', 'Can one engine read the drawing habits of different offices?'],
     yaz: 'If you are working on one of these questions, let’s meet.', git: 'Write to us about research',
-  },
-  dusunce: {
-    q1: 'Everything begins with a question.', q2: 'What if it could be different?',
-    p: 'The same thinking sits behind all our products: understand people and what they really need, find the form that suits it, and choose the technology last. A five-hundred-year-old drawing and a present-day algorithm look for the same thing: order within complexity.',
-    git: 'Read the manifesto', alt: 'A drawing of a woman’s head by Leonardo, turning into computed points towards the right', kunye: 'Leonardo da Vinci, The Head of the Virgin, 1510–13. The Met, CC0. The mesh of points is computed from the light in the drawing.',
   },
   felsefe: {
     baslik: 'Philosophy',
@@ -234,7 +247,7 @@ const en = {
   },
   surec: {
     baslik: 'How is a product born?', giris: 'Told through the making of an invitation.',
-    a: [['Curiosity', 'A question comes before its answer.'], ['Observation', 'We look at people first, and at screens later.'], ['Research', 'Colour, cloth, paper. Every material has a memory.'], ['Design', 'The idea becomes a line for the first time.'], ['Engineering', 'The line learns to behave. This is the very code that joins the layers on the home page.'], ['Experience', 'And someone opens an invitation on their phone.']],
+    a: [['Curiosity', 'A question comes before its answer.'], ['Observation', 'We look at people first, and at screens later.'], ['Research', 'Colour, cloth, paper. Every material has a memory.'], ['Design', 'The idea becomes a line for the first time.'], ['Engineering', 'The line learns to behave. This is the very code that joins the layers in our Lab.'], ['Experience', 'And someone opens an invitation on their phone.']],
     soru: 'Where do the words of that night go the next morning?', not: ['Photos stay on phones.', 'The paper book is forgotten on the table.', 'The invitation gets lost in a chat.'],
     renk: tr.surec.renk, kart: ['You are invited', 'The seal is yours to open'], kurumsal: 'Our methodology for corporate projects',
   },
@@ -245,9 +258,8 @@ const en = {
   },
   eser: { baslik: 'The works and their sources', p: 'Classical art is not decoration on this site. Each work is the starting point of a product or a method.', rayAd: 'Gallery of works' },
   studyo: {
-    baslik: 'Studio', h: 'An independent technology and digital product studio.',
-    p: 'SRYVERSE brings artificial intelligence, engineering, data science, creative technology and human-centred design to the same table. It does research, develops technology and makes its own products. It applies the same method to the processes of organisations.',
-    k: 'Founder: Şule Sıray, whose background is in industrial engineering, leads the studio’s research and the technical development of the products.',
+    baslik: 'Studio', h: 'We build our own products, and work with organisations the same way.',
+    p: 'SRYVERSE is an independent studio. Research, engineering and design share one table: we observe a process first, then model it, and turn it into software last.',
     l: [['Corporate solutions', 'corporate'], ['Research and development', 'research'], ['Philosophy and manifesto', 'vision']],
   },
   lab: {
@@ -256,7 +268,7 @@ const en = {
     g: [
       { b: 'Released', p: 'Work you can use today, or that runs on this site.', i: [
         { t: 'Thinking form', s: 'Computational design', p: 'The height of a 2,400-year-old marble is computed; its surface dissolves into a wireframe, then into a cloud of thirty-six thousand points. It opens our home page.', canli: true },
-        { t: 'Bridge of meaning', s: 'Artificial intelligence', p: 'An interactive explanation of how sentences become vectors and how close meanings find each other. Its numbers were computed with an open-source model.', anlam: true, href: '#technology' },
+        { t: 'Bridge of meaning', s: 'Artificial intelligence', p: 'An interactive explanation of how sentences become vectors and how close meanings find each other. Its numbers were computed with an open-source model.', anlam: true, },
         { t: 'Computed light', s: 'Computational design', p: 'The covers, paper and shadows in Memories are ray traced from the real design files.', img: ['/studio/mb-heritage.webp', 700, 900, 'Ray-traced cover of a burgundy memory book'], href: MEMORY_URL },
       ] },
       { b: 'Prototypes', p: 'They work, but they are not products yet.', i: [

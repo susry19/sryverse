@@ -138,7 +138,7 @@ export function Alt() {
   return (
     <footer className="alt" data-ton="koyu">
       <div className="alt__ust">
-        <div className="alt__marka"><img src="/sryverse-badge-white.png" width="328" height="316" alt="SRYVERSE" loading="lazy" /><p>{t.hero.h.join(' ')}</p></div>
+        <div className="alt__marka"><img src="/sryverse-badge-white.png" width="328" height="316" alt="SRYVERSE" loading="lazy" /><p>{t.hero.motto}</p></div>
         <div><h2>{t.alt.urun}</h2><Git sayfa="skillmatch">SkillMatch AI</Git><Git sayfa="estatematch">EstateMatch</Git><Dis href={MEMORY_URL}>Memories</Dis><Git sayfa="metraj">Metraj AI</Git></div>
         <div><h2>{t.alt.studyo}</h2><Git sayfa="research">{t.alt.arastirma}</Git><Git sayfa="vision">{t.alt.felsefe}</Git><Git sayfa="lab">SRYVERSE LAB</Git><Git sayfa="corporate">{t.alt.kurumsal}</Git></div>
         <div><h2>{t.alt.iletisim}</h2><Dis href={wa(dil === 'tr' ? 'Merhaba, SRYVERSE hakkında bilgi almak istiyorum.' : 'Hello, I would like to know more about SRYVERSE.')}>WhatsApp</Dis>{SOSYAL.map(([a, u]) => <Dis key={a} href={u}>{a}</Dis>)}</div>
