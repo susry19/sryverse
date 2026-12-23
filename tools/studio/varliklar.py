@@ -148,9 +148,7 @@ def ag(im, w, adim, yon, bas, gen, koyu, kuvvet=.9, q=80, ad=''):
     kaydet(Image.fromarray(np.clip(a * (1 - m) + n * m, 0, 255).astype(np.uint8)), ad, None, q)
 
 def motif():
-    ag(oran(met(337496), .03, .03, .97, .97), 1100, 13, (1, .3), .74, .3, False, ad='ag-leonardo')
     ag(Image.open(OUT / 'portre-547951.webp'), 760, 11, (1, .25), .56, .22, True, ad='ag-portre')
-    ag(oran(met(262990), .01, .01, .99, .97), 1100, 13, (.9, -.35), .22, .26, False, ad='ag-sutun')
     ag(Image.open(OUT.parent / 'villa/altinkale-960.webp'), 960, 11, (1, .3), .62, .24, True, ad='ag-villa')
 
 def skillmatch():

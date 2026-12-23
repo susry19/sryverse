@@ -2,18 +2,20 @@ import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react'
 import ErrorBoundary from './ErrorBoundary.jsx'
 import { useSkillLang } from './skill/lang.js'
 import { skGo } from './skill/bits.jsx'
-import EstateMatchPage from './EstateMatchPage.jsx'
-import EstateFeaturesPage from './EstateFeaturesPage.jsx'
 import SiteAssistant from './SiteAssistant.jsx'
 import { yol } from './useRoute.js'
 import { MEMORY_URL } from './studio/baglantilar.js'
+import OnEkran from './OnEkran.jsx'
+import { yukle } from './yukle.js'
 import './App.css'
 
 /* Ürün sayfalarının kabuğu: başlık, alt bilgi ve yüzen asistan.
    SkillMatch iki dillidir (skill/lang.js) ve menüsü sayfanın kendi bölümlerine gider. */
 const FONTLAR = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap'
 
-const SkillMatchPage = lazy(() => import('./SkillMatchPage.jsx'))
+const SkillMatchPage = lazy(yukle(() => import('./SkillMatchPage.jsx')))
+const EstateMatchPage = lazy(yukle(() => import('./EstateMatchPage.jsx')))
+const EstateFeaturesPage = lazy(yukle(() => import('./EstateFeaturesPage.jsx')))
 
 export default function UrunKabugu({ page, setPage }) {
   const [scrollY, setScrollY] = useState(0)
@@ -82,11 +84,11 @@ export default function UrunKabugu({ page, setPage }) {
   ]
 
   const skNav = [
-    { label: T('Yaklaşımımız', 'Our Approach'), target: 'yaklasim' },
-    { label: 'Platform', target: 'platform' },
-    { label: 'AI Intelligence', target: 'intelligence' },
+    { label: T('Hikâye', 'The Story'), target: 'hikaye' },
+    { label: T('Nasıl Çalışır?', 'How It Works'), target: 'surec' },
+    { label: T('Yapay Zekâ', 'AI Layer'), target: 'zeka' },
     { label: T('Çözümler', 'Solutions'), target: 'cozumler' },
-    { label: T('Ürün Turu', 'Product Tour'), target: 'tur' },
+    { label: T('Araştırma', 'Research'), target: 'arastirma' },
   ]
   const skGit = (id) => (e) => { e.preventDefault(); setMenuOpen(false); requestAnimationFrame(() => skGo(id)) }
   const skDil = (
@@ -113,16 +115,18 @@ export default function UrunKabugu({ page, setPage }) {
     <div className="site">
       <header className={`hdr${scrollY > 30 ? ' hdr--solid' : ''}${sk ? ' hdr--dark hdr--sk' : ''}${estate ? ' hdr--em' : ''}`}>
         <div className="hdr__in">
+          {/* SkillMatch'te ürün adı öndedir; SRYVERSE yanında, geri dönüş bağlantısı olarak durur */}
+          {sk ? <div className="hdr__logo hdr__urun"><a href="#ust" className="hdr__sm" onClick={skGit('ust')}>SkillMatch AI</a><a href={adres('home')} className="hdr__sry" onClick={git('home')}>SRYVERSE</a></div> : (
           <a href={adres('home')} className="hdr__logo" onClick={git('home')}>
-            <img src={sk ? '/sryverse-badge-white.png' : '/sryverse-badge.png'} alt="SRYVERSE" className="hdr__badge" />
+            <img src="/sryverse-badge.png" alt="SRYVERSE" className="hdr__badge" />
             <span className="hdr__wordwrap">
               <span className="hdr__word">SRYVERSE</span>
               <span className="hdr__tag" lang="en">Technology &amp; Product Studio</span>
             </span>
-          </a>
+          </a>)}
           <nav ref={navRef} id="site-nav" className={`hdr__nav${menuOpen ? ' hdr__nav--open' : ''}`} aria-label="Site gezinmesi">
             {sk
-              ? <>{skNav.map(n => <a key={n.target} href={`#${n.target}`} className="nlink" onClick={skGit(n.target)}>{n.label}</a>)}<a href={adres('home', '#studio')} className="nlink" onClick={git('home', '#studio')}>{T('Stüdyo', 'Studio')}</a><div className="hdr__mob">{skDil}{skDemo}</div></>
+              ? <>{skNav.map(n => <a key={n.target} href={`#${n.target}`} className="nlink" onClick={skGit(n.target)}>{n.label}</a>)}<div className="hdr__mob">{skDil}{skDemo}</div></>
               : page === 'estatematch'
               ? estateNav.map(n => <a key={n.label} href={n.target} className="nlink" onClick={e => { e.preventDefault(); goInPage(n.target) }}>{n.label}</a>)
               : nav.map(n => <a key={n.label} href={n.href} className="nlink" onClick={git(n.page, n.hash)}>{n.label}</a>)}
@@ -137,11 +141,9 @@ export default function UrunKabugu({ page, setPage }) {
       </header>
 
       {sk
-        ? <ErrorBoundary fallback={<main className="sk-fall"><h1>{T('Her insan, doğru fırsatı hak eder.', 'Every person deserves the right opportunity.')}</h1><p>{T('Sayfa yüklenemedi. Yenileyebilir veya bize doğrudan yazabilirsiniz.', 'The page could not load. Refresh, or write to us directly.')}</p><a className="hbtn hbtn--s" href="https://wa.me/905315178170" target="_blank" rel="noopener noreferrer">WhatsApp</a></main>}>
-            <Suspense fallback={<main className="sk-fall" aria-busy="true" />}><SkillMatchPage lang={skLang} /></Suspense>
-          </ErrorBoundary>
-        : page === 'estatematch' ? <EstateMatchPage goBack={git('home')} onFeatures={git('estatematchFeatures')} onDemo={goDemo} />
-        : <EstateFeaturesPage goBack={git('estatematch')} onDemo={goDemo} />}
+        ? <ErrorBoundary fallback={<OnEkran sayfa={page} hata />}><Suspense fallback={<OnEkran sayfa={page} />}><SkillMatchPage lang={skLang} /></Suspense></ErrorBoundary>
+        : <ErrorBoundary key={page} fallback={<OnEkran sayfa={page} hata />}><Suspense fallback={<OnEkran sayfa={page} />}>{page === 'estatematch' ? <EstateMatchPage goBack={git('home')} onFeatures={git('estatematchFeatures')} onDemo={goDemo} />
+        : <EstateFeaturesPage goBack={git('estatematch')} onDemo={goDemo} />}</Suspense></ErrorBoundary>}
 
       {/* Asistanın içeriği Türkçedir; İngilizce görünümde gösterilmez */}
       {dil === 'tr' && <SiteAssistant />}

@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { ara, hareketAz, useSahne } from './kanca.js'
-import { Bel, Git, useSite } from './Kabuk.jsx'
+import { Bel, useSite } from './Kabuk.jsx'
 import { katmanla } from './katman.js'
 import V from './vektor.json'
 
 /* Her anlatım bir dönüşümü gösterir. Kaydırma onu ilerletir; ziyaretçi sürgüye dokunduğu anda
    denetim ona geçer. Hareket istenmiyorsa sonuç hâliyle başlar, sürgü yine çalışır. */
-function useDonusum(ilk = 1) {
+export function useDonusum(ilk = 1, bas = .2, son = .46) {
   const [v, setV] = useState(() => (hareketAz() ? ilk : 0)), elle = useRef(false)
-  const ref = useSahne((p) => { if (!elle.current) setV(Math.round(ara(p, .2, .46) * 200) / 200) }, { gecis: true, acik: !hareketAz() })
+  const ref = useSahne((p) => { if (!elle.current) setV(Math.round(ara(p, bas, son) * 200) / 200) }, { gecis: true, acik: !hareketAz() })
   return [ref, v, useCallback((x) => { elle.current = true; setV(x) }, [])]
 }
-function Surgu({ v, ver, a, b }) {
+export function Surgu({ v, ver, a, b }) {
   const { t } = useSite()
   return <div className="surgu"><span aria-hidden="true">{a}</span><input type="range" min="0" max="100" value={Math.round(v * 100)} aria-label={`${t.tek.surgu}: ${a}, ${b}`} aria-valuetext={v < .5 ? a : b} onChange={e => ver(+e.target.value / 100)} /><span aria-hidden="true">{b}</span></div>
 }
@@ -24,7 +24,7 @@ const Serit = ({ v }) => (
   </svg>
 )
 const Y = (i) => 12.5 + i * 25
-export function Anlam({ yalin }) {
+export function Anlam() {
   const { t, dil } = useSite(), T = t.tek.anlam, ad = useId()
   const [ref, v, ver] = useDonusum(), [sec, setSec] = useState(null), anl = v > .5
   const say = (x) => x.toLocaleString(dil === 'tr' ? 'tr-TR' : 'en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -43,8 +43,7 @@ export function Anlam({ yalin }) {
       <p className="ab__son" role="status">{anl ? T.anlSon : T.kelSon}</p>
     </div>
   )
-  if (yalin) return <div ref={ref} className="tk--yalin">{sema}</div>
-  return <article ref={ref} className="tk tk--anlam" data-ton="acik"><Metin T={T} />{sema}<p className="kunye tk__not">{T.not}</p></article>
+  return <div ref={ref} className="tk--yalin">{sema}</div>
 }
 
 /* ── Veri ve mühendislik: örnek DXF'teki gerçek geometri (m) → aksonometrik hacim ── */
@@ -79,18 +78,6 @@ export function MetrajTablo() {
       <tfoot><tr><th scope="row" colSpan={3}>{M.top}</th><td>{sayi(top, dil)} m³</td></tr></tfoot><caption className="kunye">{M.not}</caption></table>
   )
 }
-function Veri() {
-  const { t } = useSite(), T = t.tek.veri, [ref, v, ver] = useDonusum()
-  return (
-    <article ref={ref} className="tk tk--veri" data-ton="acik">
-      <img className="tk__plan" src="/studio/quarenghi.webp" alt="" width="1400" height="996" loading="lazy" style={{ opacity: .5 - v * .34 }} />
-      <Metin T={T} />
-      <div className="tk__hacim"><Hacim a={v} alt={t.metraj.alt} /><Surgu v={v} ver={ver} a={T.a} b={T.b} /></div>
-      <MetrajTablo />
-    </article>
-  )
-}
-
 /* ── Dijital dönüşüm: aynı altı iş, önce dağınık sonra tek akışta ── */
 const DAGINIK = [[14, 20], [58, 9], [35, 50], [80, 38], [10, 80], [62, 82]], DAR = [[24, 8], [72, 20], [30, 40], [74, 54], [26, 72], [70, 92]]
 const DUGUM = [[0, 2], [1, 4], [2, 3], [3, 0], [4, 5], [5, 1], [0, 1], [2, 5], [1, 3]] // dağınık hâldeki gidip gelmeler
@@ -99,7 +86,7 @@ function useDar() {
   useEffect(() => { const m = matchMedia('(max-width: 820px)'), f = () => setD(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f) }, [])
   return d
 }
-function Akis() {
+export function Akis() {
   const { t } = useSite(), T = t.tek.akis, [ref, v, ver] = useDonusum(), dar = useDar(), n = T.n.length
   const yer = T.n.map((_, i) => {
     const k = ara(v, .08 + i * .06, .62 + i * .06), [a, b] = (dar ? DAR : DAGINIK)[i], [x, y] = dar ? [50, 7 + i * 17.2] : [8.5 + i * (83 / (n - 1)), 50]
@@ -108,7 +95,7 @@ function Akis() {
   const egri = (i, j) => { const [a, b] = yer[i], [c, d] = yer[j]; return `M${a} ${b}Q${(a + c) / 2 + (d - b) * .28} ${(b + d) / 2 - (c - a) * .2} ${c} ${d}` }
   return (
     <article ref={ref} className="tk tk--akis" data-ton="koyu">
-      <Metin T={T}><p><Git sayfa="corporate" className="bag">{T.git}</Git></p></Metin>
+      <Metin T={T} />
       <div className="akis">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           {DUGUM.map(([i, j]) => <path key={`${i}${j}`} d={egri(i, j)} style={{ opacity: .55 * (1 - ara(v, .1, .6)) }} />)}
@@ -123,7 +110,7 @@ function Akis() {
 }
 
 /* ── Yaratıcı teknoloji: tasarım katmanları → dokunulan bir kart ── */
-function Katmanlar() {
+export function Katmanlar() {
   const { t } = useSite(), T = t.tek.kat, [ref, v, ver] = useDonusum(), [bas, setBas] = useState(false)
   const { sahne: s, z, etiket } = katmanla(v, 4)
   const K = [
@@ -139,15 +126,5 @@ function Katmanlar() {
       </div></div>
       <Metin T={T}><Surgu v={v} ver={ver} a={T.a} b={T.b} /><p className="kunye">{T.not}</p></Metin>
     </article>
-  )
-}
-
-export default function Teknoloji() {
-  const { t } = useSite()
-  return (
-    <section id="technology" data-sahne="metraj" data-ton="acik">
-      <header className="tk__bas"><h2 className="dev">{t.tek.baslik}</h2><p className="giris">{t.tek.giris}</p></header>
-      <Anlam /><Veri /><Akis /><Katmanlar />
-    </section>
   )
 }
