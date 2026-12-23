@@ -11,9 +11,9 @@ await p.addStyleTag({content:'.ipucu,.ses,.gec,.sahne-d>button{visibility:hidden
 await p.evaluate(()=>{const f=()=>document.querySelectorAll('button').forEach(e=>{if(/Zarfı yeniden aç/.test(e.innerText))e.style.setProperty('opacity','0','important')});f();setInterval(f,30)});const d='rec/'+name;fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d);
 const box=await p.evaluate(()=>{const r=document.querySelector('.acilis').getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height}});console.log(name,JSON.stringify(box));
 const m=await p.evaluate(()=>{const r=(document.querySelector('.muhur')||document.querySelector('button.sahne')).getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]});
-const s=await c.newCDPSession(p);await s.send('Animation.enable');const R=0.1;await s.send('Animation.setPlaybackRate',{playbackRate:R});
+const s=await c.newCDPSession(p);await s.send('Animation.enable');const R=0.05;await s.send('Animation.setPlaybackRate',{playbackRate:R});
 await p.mouse.click(m[0],m[1]);const t0=Date.now();let n=0,done=0;
 while(n<290&&done<12){const due=t0+n*(1000/30)/R;const w=due-Date.now();if(w>0)await p.waitForTimeout(w);
-const r=await s.send('Page.captureScreenshot',{format:'jpeg',quality:93,clip:{...box,scale:1}});fs.writeFileSync(`${d}/${String(n).padStart(4,'0')}.jpg`,Buffer.from(r.data,'base64'));n++;
+const r=await s.send('Page.captureScreenshot',{format:'jpeg',quality:93,clip:{...box,scale:2.5}});fs.writeFileSync(`${d}/${String(n).padStart(4,'0')}.jpg`,Buffer.from(r.data,'base64'));n++;
 if(n>60&&!(await p.evaluate(()=>document.getAnimations().some(a=>!a.animationName))))done++;}
 console.log(name,n,(Date.now()-t0)/n,'ms/kare');await b.close()})().catch(e=>{console.log(name,e.message);process.exit(1)})

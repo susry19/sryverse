@@ -10,3 +10,5 @@
 @font-face{font-family:Bodoni;src:url(/f/bodoni-moda/files/bodoni-moda-latin-ext-500-normal.woff2);unicode-range:U+0100-0130,U+0132-02FF}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow:hidden;background:#1a070c}
+@font-face{font-family:El;src:url(/f/marck-script/files/marck-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:El;src:url(/f/marck-script/files/marck-script-latin-ext-400-normal.woff2);unicode-range:U+0100-0130,U+0132-02FF}
