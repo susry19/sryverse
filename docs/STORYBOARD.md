@@ -29,7 +29,7 @@ Tek senaryo: Otel A'nın steward ihtiyacı ve kurgusal aday Emre D.
 | 3 | Süreç | İşe alım nasıl yönetilir? | Çizgiler tek hatta toplanır; dokuz adım bu hat üzerindedir |
 | 4 | Yapay zekâ katmanı | Yapay zekâ nerede devreye girer? | Aynı dokuz adımın üzerinde yetenek çubukları |
 | 5 | Kurumsal yapı | Büyük organizasyonda nasıl çalışır? | Grup, otel, departman, pozisyon ağacı |
-| 6 | Araştırma | Nereden geldi? | Dağınık çizgiden düzene |
+| 6 | Yaklaşım | Nasıl düşünüyor? | Dağınık çizgiden düzene |
 | 7 | Film, 8 Demo | İzle, sonra kendi senaryonla gör | |
 
 Ekran görüntüsü yalnızca ziyaretçi isterse büyük açılır. Geliştirme aşamasındaki tek özellik (sesli ön görüşme) ayrı işaretlidir.

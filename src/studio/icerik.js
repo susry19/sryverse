@@ -8,7 +8,7 @@ const tr = {
   ses: { ac: 'Sesi aç', kapa: 'Sesi kapat' },
   seo: {
     home: ['SRYVERSE | Yapay zekâ, mühendislik ve dijital ürün stüdyosu', 'SRYVERSE; yapay zekâ sistemleri, akıllı iş çözümleri ve insan odaklı dijital ürünler geliştiren bağımsız teknoloji stüdyosu. SkillMatch AI, EstateMatch, Memories ve Metraj AI.'],
-    research: ['Araştırma ve Geliştirme | SRYVERSE', 'SRYVERSE’in üzerinde çalıştığı araştırma soruları: anlam tabanlı eşleştirme, çizimden hesaba geçiş ve kararı insanda bırakan yapay zekâ.'],
+    research: ['Araştırma ve Geliştirme | SRYVERSE', 'SRYVERSE’in geliştirdiği yöntemler: anlam tabanlı eşleştirme, çizimden hesaba geçiş ve kararı insanda bırakan yapay zekâ.'],
     lab: ['SRYVERSE LAB | Yapay zekâ, hesaplamalı tasarım ve prototipler', 'SRYVERSE LAB: yayındaki çalışmalar, prototipler ve araştırma aşamasındaki işler. Her çalışma gerçek durumuyla etiketlenir.'],
     corporate: ['Kurumsal Çözümler | SRYVERSE', 'SRYVERSE kurumsal çözümler: süreçleri gözlemleyen, modelleyen ve ölçeklenebilir ürünlere dönüştüren beş adımlı metodoloji.'],
     vision: ['Felsefe ve Manifesto | SRYVERSE', 'SRYVERSE’in felsefesi: teknoloji insan için vardır, estetik işlevin karşıtı değildir, yapay zekâ bir amaç değil araçtır.'],
@@ -63,14 +63,6 @@ const tr = {
   arasSayfa: {
     h: 'Soruyu kur, yöntemi dene, ürüne taşı.', giris: 'SRYVERSE’te araştırma ayrı bir bölüm değil, her ürünün ilk aşaması. Şu anda iki soru üzerinde çalışıyoruz.',
     anlam: { d: 'Yapay zekâ', h: 'Farklı kelimeler aynı anlamı nasıl bulur?', p: ['İşe alımda aday ile pozisyon çoğu zaman kelimelerle karşılaştırılır. Aynı yetkinliği başka türlü anlatan kişi bu yüzden listeye giremez.', 'Biz cümleleri anlamlarına göre karşılaştırıyoruz. Aşağıda iki yöntem arasında geçiş yapıp farkı kendiniz görebilirsiniz.'], git: 'SkillMatch AI’ı keşfet' },
-    vaka: {
-      d: 'Akademik vaka çalışması', ad: 'SkillMatch AI: Hibrit Semantik Eşleştirme Algoritması ve Uçtan Uca Yapay Zekâ Destekli İşe Alım Yönetim Sistemi',
-      yazar: 'Şule Sıray', rol: 'Araştırmacı ve ürün geliştirici. Yüksek lisans araştırması.',
-      ozet: ['Geleneksel aday takip sistemleri birebir kelime eşleştirmesine dayanır. Aynı yetkinliği başka terimlerle anlatan nitelikli adaylar bu yüzden gözden kaçar, sürecin ileri aşamaları da az desteklenir.', 'Araştırma bu sorunu çözmek için beş bileşeni tek sistemde birleştirdi: özgeçmiş analizi, hibrit eşleştirme, mülakat sorusu üretimi, teklif mektubu ve veritabanı bağlamıyla çalışan bir İK asistanı.'],
-      yol: [['Yöntem', 'Tasarım Bilimi Araştırması. Sistem dört yinelemede tasarlandı, denendi ve düzeltildi.'], ['Eşleştirme', 'Anlam ve kelime sinyalleri birlikte kullanılır. Anlamsal sinyal güçlüyse ona, zayıfsa kelimelere daha çok güvenilir. Zorunlu becerilerin ne kadarı karşılanıyorsa puan o oranda kalır.'], ['Ürün', 'SRYVERSE’te yeniden geliştirildi. Bugünkü motor araştırmadakinden farklıdır; puanın yanında gerekçesini ve özgeçmişteki kanıtı da gösterir.']],
-      katB: 'Araştırmadaki sistem mimarisi', kat: [['Sunum', 'Yetenek havuzu, süreç panosu, mülakat, teklif ve işe giriş ekranları'], ['Uygulama', 'Servisler, rol tabanlı erişim, denetim kaydı'], ['Yapay zekâ', 'Özgeçmiş analizi, vektör modeli, soru ve mektup üretimi, asistan'], ['Veri', 'Aday, pozisyon, başvuru, mülakat ve teklif kayıtları']],
-      not: 'Yöntem, sonucu bilinen gerçek işe alımlarla henüz doğrulanmadı. Bu yüzden burada başarı oranı yayımlamıyoruz.', git: 'Ürünü inceleyin',
-    },
     veri: { d: 'Mühendislik', h: 'Bir çizgi ne zaman kolon olur?', p: 'Teknik çizim insan için açıktır, bilgisayar için yalnızca çizgidir. Metraj AI bu çizgilerden elemanı tanımayı, kesit ve yükseklikten miktarını hesaplamayı araştırıyor.', git: 'Metraj AI’ı incele' },
     ilkeB: 'Nasıl çalışıyoruz?', ilke: [['Gerekçe, puandan önce gelir', 'Bir sonuç neden öyle çıktığını gösteremiyorsa işe yaramaz.'], ['Karar insanda kalır', 'Sistem hazırlar, karşılaştırır, önerir. Son sözü kişi söyler.'], ['Sınırlar açıkça yazılır', 'Prototipi ürün, senaryoyu sonuç gibi göstermeyiz.']],
     acikB: 'Henüz yanıtlamadıklarımız', acik: ['Eşleştirme, gerçek işe alım sonuçlarıyla ne kadar örtüşüyor?', 'Türkçe metinlerde anlam, İngilizcedeki kadar iyi yakalanabilir mi?', 'Farklı büroların çizim alışkanlıkları tek bir motorla okunabilir mi?'],
@@ -132,7 +124,7 @@ const tr = {
         { t: 'İZ', s: 'Etkileşim deneyi', p: 'Bir ev arayışını, içinden geçilen bir şehre dönüştüren WebGL anlatısı. EstateMatch için yapıldı. İçindeki ilanlar ve sayılar senaryodur.', img: ['/studio/lab-iz.webp', 1280, 720, 'İZ prototipinden bir kare: sisli bir bina alanı'], href: '/prototip/iz.html' },
       ] },
       { b: 'Araştırma aşamasında', p: 'Soru var, yöntem var, cevap henüz kesin değil.', i: [
-        { t: 'Anlam tabanlı eşleştirme', s: 'Yapay zekâ araştırması', p: 'Aynı yetkinliği başka kelimelerle anlatan insanlar nasıl gözden kaçmaz? SkillMatch AI’ın arkasındaki soru. Gerçek işe alım sonuçlarıyla sınanması sıradaki adım.', img: ['/studio/sm-kriter.webp', 556, 607, 'SkillMatch eşleştirme ölçütleri ve ağırlıkları'], href: '/research' },
+        { t: 'Anlam tabanlı eşleştirme', s: 'Yapay zekâ', p: 'Aynı yetkinliği başka kelimelerle anlatan insanlar nasıl gözden kaçmaz? SkillMatch AI’ın eşleştirme teknolojisini bu yönde geliştiriyoruz. Gerçek işe alım sonuçlarıyla sınanması sıradaki adım.', img: ['/studio/sm-kriter.webp', 556, 607, 'SkillMatch eşleştirme ölçütleri ve ağırlıkları'], href: '/research' },
         { t: 'Kâğıt düzenleyici', s: 'Konsept', p: 'Davetiyenin arka planını, süsünü, fotoğrafını ve yazısını ayrı katmanlarda düzenleyip baskıya hazırlayan bir araç. Henüz yapılmadı.' },
       ] },
     ],
@@ -161,7 +153,7 @@ const en = {
   ses: { ac: 'Sound on', kapa: 'Sound off' },
   seo: {
     home: ['SRYVERSE | AI, engineering and digital product studio', 'SRYVERSE is an independent technology studio building AI systems, intelligent business solutions and human-centred digital products: SkillMatch AI, EstateMatch, Memories and Metraj AI.'],
-    research: ['Research and Development | SRYVERSE', 'The research questions SRYVERSE works on: meaning-based matching, the path from drawing to calculation, and AI that leaves the decision to people.'],
+    research: ['Research and Development | SRYVERSE', 'The methods SRYVERSE is developing: meaning-based matching, the path from drawing to calculation, and AI that leaves the decision to people.'],
     lab: ['SRYVERSE LAB | AI, computational design and prototypes', 'SRYVERSE LAB: released work, prototypes and ongoing research, each labelled with its real status.'],
     corporate: ['Corporate Solutions | SRYVERSE', 'SRYVERSE corporate solutions: a five-step methodology that observes, models and turns processes into scalable products.'],
     vision: ['Philosophy and Manifesto | SRYVERSE', 'The SRYVERSE philosophy: technology exists for people, beauty is not the opposite of function, and AI is a tool rather than a goal.'],
@@ -216,14 +208,6 @@ const en = {
   arasSayfa: {
     h: 'Frame the question, try the method, build the product.', giris: 'At SRYVERSE, research is not a separate department but the first stage of every product. We are working on two questions now.',
     anlam: { d: 'Artificial intelligence', h: 'How do different words find the same meaning?', p: ['In recruitment, candidates and positions are often compared word by word. Someone who describes the same skill differently never makes the list.', 'We compare sentences by what they mean. Switch between the two methods below and see the difference yourself.'], git: 'Explore SkillMatch AI' },
-    vaka: {
-      d: 'Academic case study', ad: 'SkillMatch AI: A Hybrid Semantic Matching Algorithm and End-to-End AI-Powered Recruitment Management System',
-      yazar: 'Şule Sıray', rol: 'Researcher and product developer. Master’s research.',
-      ozet: ['Conventional applicant tracking systems rely on exact keyword matching. Qualified candidates who describe the same skill in other terms are overlooked, and the later stages of hiring get little support.', 'The research joined five components in one system to address this: CV analysis, hybrid matching, interview question generation, offer letters and an HR assistant that works with database context.'],
-      yol: [['Method', 'Design Science Research. The system was designed, tried and corrected over four iterations.'], ['Matching', 'Meaning and keywords are used together. A strong semantic signal is trusted more; when it is weak, the words count for more. The score is scaled by the share of required skills that are met.'], ['Product', 'It was rebuilt at SRYVERSE. Today’s engine differs from the one in the research, and shows its reasons and the evidence in the CV next to each score.']],
-      katB: 'System architecture in the research', kat: [['Presentation', 'Screens for the talent pool, pipeline, interviews, offers and onboarding'], ['Application', 'Services, role-based access, audit log'], ['AI', 'CV analysis, embedding model, question and letter generation, assistant'], ['Data', 'Records for candidates, positions, applications, interviews and offers']],
-      not: 'The method has not yet been validated against real hires with known outcomes, so we publish no success rate here.', git: 'See the product',
-    },
     veri: { d: 'Engineering', h: 'When does a line become a column?', p: 'A technical drawing is clear to a person; to a computer it is only lines. Metraj AI explores how to recognise the element in those lines and calculate its quantity from section and height.', git: 'View Metraj AI' },
     ilkeB: 'How do we work?', ilke: [['Reasons come before scores', 'A result that cannot show why it came out that way is of no use.'], ['People make the decision', 'The system prepares, compares and suggests. A person has the last word.'], ['Limits are written down', 'We do not present a prototype as a product, or a scenario as a result.']],
     acikB: 'What we have not answered yet', acik: ['How closely does matching agree with real hiring outcomes?', 'Can meaning be captured in Turkish as well as it is in English?', 'Can one engine read the drawing habits of different offices?'],
@@ -276,7 +260,7 @@ const en = {
         { t: 'İZ', s: 'Interaction experiment', p: 'A WebGL story that turns the search for a home into a city you travel through. Made for EstateMatch. Its listings and numbers are a scenario.', img: ['/studio/lab-iz.webp', 1280, 720, 'A frame from the İZ prototype: a misty field of buildings'], href: '/prototip/iz.html' },
       ] },
       { b: 'In research', p: 'There is a question and a method; the answer is not settled.', i: [
-        { t: 'Meaning-based matching', s: 'AI research', p: 'How do people who describe the same skill in other words avoid being overlooked? The question behind SkillMatch AI. Testing it against real hiring outcomes is the next step.', img: ['/studio/sm-kriter.webp', 556, 607, 'SkillMatch matching criteria and their weights'], href: '/research' },
+        { t: 'Meaning-based matching', s: 'Artificial intelligence', p: 'How do people who describe the same skill in other words avoid being overlooked? We are developing SkillMatch AI’s matching technology in this direction. Testing it against real hiring outcomes is the next step.', img: ['/studio/sm-kriter.webp', 556, 607, 'SkillMatch matching criteria and their weights'], href: '/research' },
         { t: 'Paper editor', s: 'Concept', p: 'A tool for editing the background, ornament, photo and type of an invitation as separate layers, ready for print. Not built yet.' },
       ] },
     ],

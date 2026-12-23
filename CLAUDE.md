@@ -44,7 +44,7 @@ Old hashes (`#work`, `#process`, `#manifesto`, `#methodology`, `#usecases`) are 
   - `icerik.js`: **all** TR/EN copy.
   - `Ana.jsx`: the home page. `cizgi.js`: its single motif, 96 lines on one canvas that move between the `[data-yer]` boxes (statue contours, contours alone, sentence vectors, network, product screen, index rows). Nothing is pinned. Contours come from `tools/studio/kontur.py` (`public/studio/kontur.bin`).
   - `Teknoloji.jsx`: explainers used on `/research`, `/lab` and `/kurumsal` (`useDonusum`: scroll drives them until the visitor touches the slider).
-  - `Arastirma.jsx`: `/research`, the open research questions and the SkillMatch case study. `Sahneler.jsx`: statue, philosophy page scenes, Metraj.
+  - `Arastirma.jsx`: `/research`, the open development questions and the matching explainer. `Sahneler.jsx`: statue, philosophy page scenes, Metraj.
   - `Sayfalar.jsx`: page composition, SEO, Lab, error boundary. `Kabuk.jsx`: header, products menu, footer, links. `Iletisim.jsx`: contact form (`Git konu={n}` preselects a topic).
   - `kanca.js`: scroll progress (`useSahne`), reveal (`useBel`), motion preference.
   - `heykel.js`: WebGL2 marble, wireframe and point cloud, all computed from `alan-ic.png`. On the home page the face always stays marble.
@@ -60,7 +60,7 @@ Old hashes (`#work`, `#process`, `#manifesto`, `#methodology`, `#usecases`) are 
 3. **No simulated live data, no unsourced metrics.** Say "Geliştirme aşamasında", "Deney", "Konsept" where true.
 4. Never say a message was sent unless a server confirmed it.
 5. Memories: product visuals only. The founder's engagement story and personal photos stay on the Memories site; never show guest messages.
-6. Research: the SkillMatch case study shows title, author, abstract, method and architecture only. No results, percentages, university, supervisor, committee, candidate names or PDF unless the owner approves them.
+6. No personal or academic references on any public page, in either language, metadata or structured data: no founder name or biography, personal story, degree, thesis, university, supervisor or case study. SkillMatch is a professional product developed by SRYVERSE.
 7. Each section owns its background and sets `data-ton` (`koyu`/`acik`) for the header and `data-sahne` for sound.
 
 Colours: forest `#0b3d2e` / `#062b20`, onyx `#0b1310`, stone `#d6d2c6` / `#e9e6dd`, bronze `#7a5a32` on light and `#c9a673` on dark, burgundy `#3a0e18` for Memories only.
@@ -82,7 +82,7 @@ Lazy-loaded page; its sections live in `src/skill/`:
 - `intelligence.jsx` and `operations.jsx` hold the interactive demos. Voice pre-interview is in development and must stay marked so
 - `Lines.jsx`: one 2D canvas behind the first act. The same 104 lines are portrait, CV rings, opportunity network, then strands. Geometry is read from `data-iz` / `data-kisi` / `data-beceri` / `data-firsat` elements
 - The portrait is a metaphor. Never present it as face or appearance analysis
-- `closing.jsx > Research`: only facts the owner has confirmed; details are on `/research#skillmatch`
+- `closing.jsx > Research`: “Karmaşıklıktan, anlamlı bağlantılara”: Anlamak, Bağlamak, Dönüştürmek. Explains the thinking and the technology without tying them to a person or academic work
 - `Portrait.jsx`: line portrait on a 2D canvas, no WebGL. Falls back to a static image
 - `data.js`: fictional candidates and the matching demo. No live data is ever read
 - `bits.jsx`: `SHOTS` with honesty tags (`real`, `rep`, `demo`, `dev`). Every visual must carry the right one

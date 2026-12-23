@@ -88,7 +88,7 @@ export default function UrunKabugu({ page, setPage }) {
     { label: T('Nasıl Çalışır?', 'How It Works'), target: 'surec' },
     { label: T('Yapay Zekâ', 'AI Layer'), target: 'zeka' },
     { label: T('Çözümler', 'Solutions'), target: 'cozumler' },
-    { label: T('Araştırma', 'Research'), target: 'arastirma' },
+    { label: T('Yaklaşım', 'Approach'), target: 'arastirma' },
   ]
   const skGit = (id) => (e) => { e.preventDefault(); setMenuOpen(false); requestAnimationFrame(() => skGo(id)) }
   const skDil = (
