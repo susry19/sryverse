@@ -4,7 +4,7 @@ import { Bag, Bel, Git, Resim, useSite } from './Kabuk.jsx'
 import { Heykel } from './Sahneler.jsx'
 import { Surgu, useDonusum } from './Teknoloji.jsx'
 import { cizgiKur } from './cizgi.js'
-import { Mimari, Olcek } from './Cizim.jsx'
+import { Olcek } from './Cizim.jsx'
 import V from './vektor.json'
 
 /* Ana sayfa tek bir düşünce zinciridir: merak → araştırma → mühendislik → tasarım → ürün.
@@ -12,10 +12,10 @@ import V from './vektor.json'
    Bkz. docs/STORYBOARD.md
    [data-yer] ve [data-satir] kutularının yeri geçişlerin zamanlamasını belirler: süsleme eklerken bu kutuları itmeyin. */
 
-const Halka = ({ T, id, ton, ters, sahne, children, belge }) => (
+const Halka = ({ T, id, ton, ters, sahne, children }) => (
   <section id={id} className={`hk${ters ? ' hk--ters' : ''}`} data-ton={ton} data-sahne={sahne}>
     <Bel className="hk__metin"><h2 className="hk__ad">{T.ad}</h2><p className="hk__oz">{T.oz}</p><p>{T.p}</p>
-      <p className="hk__alan" data-yer-yazi={T.alan}><span>{T.alan}</span></p><p><Git sayfa={T.git[1]} className="bag">{T.git[0]}</Git></p>{belge}</Bel>
+      <p className="hk__alan" data-yer-yazi={T.alan}><span>{T.alan}</span></p><p><Git sayfa={T.git[1]} className="bag">{T.git[0]}</Git></p></Bel>
     {children}
   </section>
 )
@@ -67,16 +67,6 @@ function Ekran() {
   )
 }
 
-/* Araştırma kaydı: arşivdeki belge fişi. Akışı itmez (mutlak konumda), bu yüzden dalga sahnesinin zamanı değişmez. */
-function Belge() {
-  const { t } = useSite(), V = t.arasSayfa.vaka, B = t.zincir.aras.belge
-  return (
-    <Git sayfa="research" hash="#skillmatch" className="belge">
-      <Mimari adlar={V.kat.map(k => k[0])} />
-      <span className="belge__y"><span className="belge__d">{V.d}</span><strong>{V.ad}</strong><span className="belge__k">{B.yontem}</span><span className="belge__g">{B.git}</span></span>
-    </Git>)
-}
-
 /* Sergi dizini. Sağdaki nesne yalnızca üzerine gelme ve klavye odağıyla değişir; kaydırmaya bağlı değildir.
    Dokunmatik ve dar ekranda her satır kendi küçük nesnesini taşır. */
 function Urunler({ sec }) {
@@ -109,7 +99,7 @@ export default function Ana() {
         <div className="zn__tuval" aria-hidden="true"><canvas ref={tuval} /></div>
         <Acilis />
         <Halka id="philosophy" T={Z.merak} ton="koyu" sahne="felsefe"><div className="hk__sahne"><div className="hk__kutu iz" data-yer="iz" role="img" aria-label={Z.merak.alt}><img className="iz__tas" src="/studio/heykel-m.webp" srcSet="/studio/heykel-m.webp 760w, /studio/heykel.webp 1300w" sizes="(max-width: 820px) 64vw, 34vw" width="1300" height="2140" alt="" loading="lazy" /><Olcek /></div><p className="kunye">{Z.merak.not}</p></div></Halka>
-        <Halka id="research" T={Z.aras} ton="koyu" ters sahne="studio" belge={<Belge />}><div className="hk__sahne"><ul className="hk__kutu dl" data-yer="dalga">{[...V.gerek, ...V.cv].map(g => <li key={g} lang="en">{g}</li>)}</ul><p className="kunye">{Z.aras.not}</p></div><Git sayfa="research" hash="#skillmatch" className="belge-kisa"><span>{t.arasSayfa.vaka.d}</span><span>{Z.aras.belge.git}</span></Git></Halka>
+        <Halka id="research" T={Z.aras} ton="koyu" ters sahne="studio"><div className="hk__sahne"><ul className="hk__kutu dl" data-yer="dalga">{[...V.gerek, ...V.cv].map(g => <li key={g} lang="en">{g}</li>)}</ul><p className="kunye">{Z.aras.not}</p></div></Halka>
         <Halka id="technology" T={Z.muh} ton="acik" sahne="metraj"><Ag kipVer={d => c.current?.kip(d)} /></Halka>
         <Halka id="lab" T={Z.tas} ton="acik" ters sahne="lab"><Ekran /></Halka>
         <Urunler sec={n => c.current?.urun(n)} />
