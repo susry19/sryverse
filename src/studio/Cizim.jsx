@@ -12,17 +12,3 @@ export const Olcek = ({ className = '' }) => (
     <g className="olcek__n">{[0, 32, 90, 148, 180, 212, 270, 328].map(d => { const [x, y] = nokta(600, d * Math.PI / 180).split(' '); return <circle key={d} cx={x} cy={y} r="5" /> })}</g>
   </svg>
 )
-
-/** Araştırmadaki dört katmanlı sistem mimarisi, üst üste dört levha. Adlar arasSayfa.vaka.kat'tan gelir. */
-export function Mimari({ adlar }) {
-  return (
-    <svg className="mimari" viewBox="0 0 190 150" role="img" aria-label={adlar.join(', ')}>
-      {[...adlar].reverse().map((ad, k) => {
-        const y = 118 - k * 30
-        return <g key={ad} data-one={k === 1 || undefined}><path className="mimari__l" d={`M6 ${y}L52 ${y - 20}L98 ${y}L52 ${y + 20}Z`} />
-          {[1, 2, 3].map(i => <path key={i} d={`M${6 + 11.5 * i} ${y - 5 * i}l46 20`} />)}
-          {k < 3 && <path className="mimari__b" d={`M6 ${y}v-30M98 ${y}v-30M52 ${y + 20}v-30`} />}
-          <path d={`M98 ${y}h16`} /><circle cx="98" cy={y} r="1.6" /><text x="118" y={y + 3.4}>{ad}</text></g>
-      })}
-    </svg>)
-}
