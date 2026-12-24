@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Resim, secili, useSite } from './Kabuk.jsx'
+import { Olcek } from './Cizim.jsx'
 import { wa } from './baglantilar.js'
 
 /* SkillMatch demo formuyla aynı uç noktaya gider (api/demo.js). Yalnızca açık bir JSON onayı
@@ -41,7 +42,7 @@ export default function Iletisim() {
   )
   return (
     <section id="contact" className="ile" data-ton="koyu" data-sahne="contact">
-      <figure className="ile__el"><Resim src="/studio/rodin-el.webp" w={1500} h={1112} alt="" /></figure>
+      <figure className="ile__el"><Olcek /><Resim src="/studio/rodin-el.webp" w={1500} h={1112} alt="" /></figure>
       <div className="ile__ic">
         <h2 className="dev">{T.baslik}</h2>
         <form ref={form} className="form" onSubmit={gonder} noValidate>
